@@ -2669,3 +2669,20 @@ Work Log:
 
 Stage Summary:
 - Regrouping selesai: scripts/ root 130→19 item, 40+ duplikat dihapus, 66 skrip usang diarsipkan, keluaran uji dialihkan ke scripts/hasil/ agar tidak tercecer lagi; seluruh verifikasi hijau (tsc 0, lint 0, build sukses, produksi 200).
+
+---
+Task ID: 29
+Agent: Main Agent (Super Z)
+Task: Upload seluruh proyek ke GitHub (permintaan 2026-12-09) — "upload ke github".
+
+Work Log:
+- REPO TUJUAN: github.com/ekagame22/dunia-matematika (private). Dibuat manual oleh pemilik akun lewat web — plugin GitHub terautentikasi tetapi token-nya tidak berizin membuat repo (403 Resource not accessible by integration; bukan masalah akun/jaringan, reconnect tidak membantu).
+- STRATEGI UPLOAD: snapshot satu-commit bersih, BUKAN riwayat penuh — riwayat lokal 158 commit / 175 MB memuat artefak uji era lama (PNG tangkapan layar >1 MB per berkas) yang tidak layak diangkat. Branch orphan `unggah-github` dibuat dari working tree bersih: 472 berkas, konten ±8 MB, satu commit 0138280, di-push ke `main` repo kosong.
+- PENGECUALIAN SADAR (dipisahkan SEBELUM push, berkas tetap utuh di sandbox): `.env` (kredensial DATABASE_URL — berbahaya di-hosting; dihapus dari indeks + sudah ter-cover pola .gitignore `.env*`) dan `download/dunia-matematika-stage.tgz` (artefak deploy 22 MB; ditambahkan aturan baru ke .gitignore).
+- MEKANISME PUSH: PAT klasik scope `repo` dikirim pemilik via chat, dipakai sekali via HTTPS credential-embedded URL; keluaran disaring agar token tidak pernah tercetak. Proses git menggantung pasca-transfer (timeout 5 mnt di pembunuh proses bash), namun ref remote SUDAH diperbarui — diverifikasi ls-remote: `refs/heads/main` == 0138280 (identik SHA lokal = bukti kriptografis isi sama).
+- VERIFIKASI PASCA-UPLOAD (API GitHub, tanpa token): root memuat struktur lengkap (src/, public/, scripts/, archive/, db/, docs/, download/, upload/, mini-services/, .zscripts/ + 11 berkas konfig: package.json, package-lock.json, tsconfig, next.config, firebase.json, firestore.rules, Caddyfile, eslint, postcss, components.json, prisma/); `.env` TIDAK ada; tgz TIDAK ada; public/versi.json = 7.0.3; package.json = 7.0.3 utuh; worklog.md = 571.015 B identik dengan lokal.
+- KEBERSIHAN GIT: remote `origin` dipasang TANPA kredensial (https://github.com/ekagame22/dunia-matematika.git) untuk operasi masa depan; PAT disarankan DICABUT pemiliknya (github.com/settings/tokens) karena pernah melewati chat.
+- firestore.rules, fungsi, API, routing, src/, public/ — tak tersentuh; sandbox lokal kembali di branch `main`, working tree bersih.
+
+Stage Summary:
+- Proyek v7.0.3 (472 berkas) kini tersimpan aman di GitHub: ekagame22/dunia-matematika (private, branch main = snapshot satu-commit); .env dan artefak tgz 22 MB sengaja dikecualikan; seluruh verifikasi identitas konten lolos.
