@@ -1,0 +1,1985 @@
+{
+  "createdAt": "2026-10-03T04:32:03.785Z",
+  "collections": {
+    "materi": [
+      {
+        "__id": "cmu6e5ugv0000oif005431yva",
+        "updatedAt": {
+          "__ts": 1790991874692
+        },
+        "kelas": 7,
+        "title": "Bilangan Bulat",
+        "published": true,
+        "order": 1,
+        "sections": "[]",
+        "createdAt": {
+          "__ts": 1789701664640
+        },
+        "htmlFull": "<h2>1. Pengertian Bilangan Bulat</h2>\n<p>\nBilangan bulat adalah bilangan yang terdiri dari <b>bilangan bulat negatif, nol, dan bilangan bulat positif</b>.\nBilangan bulat tidak memiliki bagian pecahan atau desimal.\n</p>\n\n<h3>Penjelasan / Pengertian</h3>\n<p>\nBilangan bulat negatif adalah bilangan yang nilainya kurang dari nol, seperti −1, −2, −3, dan seterusnya.\n</p>\n\n<p>\nBilangan bulat positif adalah bilangan yang nilainya lebih dari nol, seperti 1, 2, 3, dan seterusnya.\nBilangan <b>0</b> bukan bilangan positif maupun negatif.\n</p>\n\n<div class=\"dm-rumus\">\n  <span class=\"dm-label\">Rumus Penting</span>\n  <p>Bilangan bulat = bilangan negatif + 0 + bilangan positif</p>\n  <p>Contoh: ..., −3, −2, −1, 0, 1, 2, 3, ...</p>\n</div>\n\n<div class=\"dm-soal\">\n  <span class=\"dm-label\">Contoh Soal</span>\n  <p>Tuliskan lima bilangan bulat yang lebih besar dari −3!</p>\n  <ol>\n    <li>Mulai dari −3 dan bergerak ke kanan.</li>\n    <li>Lima bilangan berikutnya adalah −2, −1, 0, 1, dan 2.</li>\n  </ol>\n  <span class=\"dm-jawaban\">Jawaban: −2, −1, 0, 1, 2</span>\n</div>\n\n<div class=\"dm-penting\">\n  Penting: 0 bukan bilangan positif dan bukan bilangan negatif.\n</div>\n\n\n<h2>2. Garis Bilangan</h2>\n\n<h3>Penjelasan / Pengertian</h3>\n<p>\nGaris bilangan adalah garis yang digunakan untuk menunjukkan letak suatu bilangan.\nPada garis bilangan, semakin ke kanan nilai bilangan semakin besar, sedangkan semakin ke kiri nilainya semakin kecil.\n</p>\n\n<p>\nMisalnya, posisi 3 berada di sebelah kanan 1. Artinya, <b>3 lebih besar daripada 1</b>.\nSebaliknya, −4 berada di sebelah kiri −2 sehingga −4 lebih kecil daripada −2.\n</p>\n\n<div class=\"dm-rumus\">\n  <span class=\"dm-label\">Konsep Penting</span>\n  <p>Bergerak ke kanan → nilai semakin besar</p>\n  <p>Bergerak ke kiri → nilai semakin kecil</p>\n  <p>Semakin jauh bilangan negatif dari 0 → nilainya semakin kecil</p>\n</div>\n\n<div class=\"dm-soal\">\n  <span class=\"dm-label\">Contoh Soal</span>\n  <p>Manakah yang lebih besar, −5 atau −2?</p>\n  <ol>\n    <li>Pada garis bilangan, −2 berada di sebelah kanan −5.</li>\n    <li>Bilangan yang lebih kanan memiliki nilai lebih besar.</li>\n  </ol>\n  <span class=\"dm-jawaban\">Jawaban: −2 lebih besar daripada −5.</span>\n</div>\n\n<blockquote>\n  Tips: bayangkan garis bilangan seperti jalan. Semakin ke kanan, angkanya semakin besar.\n</blockquote>\n\n\n<h2>3. Membandingkan Bilangan Bulat</h2>\n\n<h3>Penjelasan / Pengertian</h3>\n<p>\nMembandingkan bilangan bulat berarti menentukan bilangan mana yang lebih besar, lebih kecil, atau sama.\nUntuk membandingkannya kita dapat menggunakan tanda <b>&gt;</b>, <b>&lt;</b>, dan <b>=</b>.\n</p>\n\n<div class=\"dm-rumus\">\n  <span class=\"dm-label\">Tanda Perbandingan</span>\n  <p>a &gt; b → a lebih besar daripada b</p>\n  <p>a &lt; b → a lebih kecil daripada b</p>\n  <p>a = b → a sama dengan b</p>\n</div>\n\n<div class=\"dm-soal\">\n  <span class=\"dm-label\">Contoh Soal</span>\n  <p>Isilah dengan tanda yang tepat: −7 ... −3</p>\n  <ol>\n    <li>−7 berada di sebelah kiri −3.</li>\n    <li>Jadi, −7 lebih kecil daripada −3.</li>\n  </ol>\n  <span class=\"dm-jawaban\">Jawaban: −7 &lt; −3</span>\n</div>\n\n<h3>Latihan</h3>\n<p>Tentukan tanda yang tepat!</p>\n<ol>\n  <li>5 ... 8</li>\n  <li>−2 ... 4</li>\n  <li>−9 ... −5</li>\n  <li>7 ... 7</li>\n  <li>−3 ... −8</li>\n</ol>\n\n\n<h2>4. Penjumlahan Bilangan Bulat</h2>\n\n<h3>Penjelasan / Pengertian</h3>\n<p>\nPenjumlahan bilangan bulat dapat dilakukan dengan memperhatikan tanda bilangan.\nJika kedua bilangan memiliki tanda yang sama, jumlahkan nilainya dan gunakan tanda tersebut.\n</p>\n\n<p>\nJika tandanya berbeda, kurangkan nilai yang lebih besar dengan nilai yang lebih kecil.\nTanda hasil mengikuti bilangan yang memiliki nilai mutlak lebih besar.\n</p>\n\n<div class=\"dm-rumus\">\n  <span class=\"dm-label\">Aturan Penjumlahan</span>\n  <p>(+) + (+) → jumlahkan, hasil positif</p>\n  <p>(−) + (−) → jumlahkan, hasil negatif</p>\n  <p>(+) + (−) → kurangkan nilai mutlak</p>\n  <p>(−) + (+) → kurangkan nilai mutlak</p>\n</div>\n\n<div class=\"dm-soal\">\n  <span class=\"dm-label\">Contoh Soal</span>\n  <p>Hitunglah −12 + 7!</p>\n  <ol>\n    <li>Nilai mutlak 12 lebih besar daripada 7.</li>\n    <li>12 − 7 = 5.</li>\n    <li>Tanda mengikuti −12.</li>\n  </ol>\n  <span class=\"dm-jawaban\">Jawaban: −5</span>\n</div>\n\n<div class=\"dm-soal\">\n  <span class=\"dm-label\">Contoh Soal</span>\n  <p>Hitunglah −8 + (−6)!</p>\n  <ol>\n    <li>Kedua bilangan bernilai negatif.</li>\n    <li>8 + 6 = 14.</li>\n    <li>Karena keduanya negatif, hasilnya negatif.</li>\n  </ol>\n  <span class=\"dm-jawaban\">Jawaban: −14</span>\n</div>\n\n\n<h2>5. Pengurangan Bilangan Bulat</h2>\n\n<h3>Penjelasan / Pengertian</h3>\n<p>\nPengurangan bilangan bulat dapat diubah menjadi penjumlahan dengan menggunakan <b>lawan bilangan</b>.\nLawan dari bilangan positif adalah bilangan negatif, sedangkan lawan dari bilangan negatif adalah bilangan positif.\n</p>\n\n<div class=\"dm-rumus\">\n  <span class=\"dm-label\">Rumus Penting</span>\n  <p>a − b = a + (−b)</p>\n  <p>Contoh: 7 − 3 = 7 + (−3)</p>\n  <p>Contoh: 7 − (−3) = 7 + 3</p>\n</div>\n\n<div class=\"dm-soal\">\n  <span class=\"dm-label\">Contoh Soal</span>\n  <p>Hitunglah 9 − (−4)!</p>\n  <ol>\n    <li>Ubah pengurangan menjadi penjumlahan.</li>\n    <li>9 − (−4) = 9 + 4.</li>\n    <li>9 + 4 = 13.</li>\n  </ol>\n  <span class=\"dm-jawaban\">Jawaban: 13</span>\n</div>\n\n\n<h2>6. Perkalian Bilangan Bulat</h2>\n\n<h3>Penjelasan / Pengertian</h3>\n<p>\nPada perkalian bilangan bulat, kita dapat menentukan tanda hasil dengan melihat tanda kedua bilangan.\nSetelah menentukan tanda, kalikan nilai bilangannya seperti biasa.\n</p>\n\n<div class=\"dm-rumus\">\n  <span class=\"dm-label\">Aturan Tanda Perkalian</span>\n  <p>Positif × positif = positif</p>\n  <p>Negatif × negatif = positif</p>\n  <p>Positif × negatif = negatif</p>\n  <p>Negatif × positif = negatif</p>\n</div>\n\n<div class=\"dm-soal\">\n  <span class=\"dm-label\">Contoh Soal</span>\n  <p>Hitunglah −7 × 6!</p>\n  <ol>\n    <li>7 × 6 = 42.</li>\n    <li>Negatif × positif menghasilkan negatif.</li>\n  </ol>\n  <span class=\"dm-jawaban\">Jawaban: −42</span>\n</div>\n\n\n<h2>7. Pembagian Bilangan Bulat</h2>\n\n<h3>Penjelasan / Pengertian</h3>\n<p>\nAturan tanda pada pembagian sama seperti aturan tanda pada perkalian.\nKita terlebih dahulu membagi nilai bilangannya, kemudian menentukan tanda hasil.\n</p>\n\n<div class=\"dm-rumus\">\n  <span class=\"dm-label\">Aturan Tanda Pembagian</span>\n  <p>Positif ÷ positif = positif</p>\n  <p>Negatif ÷ negatif = positif</p>\n  <p>Positif ÷ negatif = negatif</p>\n  <p>Negatif ÷ positif = negatif</p>\n</div>\n\n<div class=\"dm-soal\">\n  <span class=\"dm-label\">Contoh Soal</span>\n  <p>Hitunglah −56 ÷ 7!</p>\n  <ol>\n    <li>56 ÷ 7 = 8.</li>\n    <li>Negatif ÷ positif menghasilkan negatif.</li>\n  </ol>\n  <span class=\"dm-jawaban\">Jawaban: −8</span>\n</div>\n\n\n<h2>8. Sifat Operasi Bilangan Bulat</h2>\n\n<h3>Penjelasan / Pengertian</h3>\n<p>\nBilangan bulat memiliki beberapa sifat operasi yang dapat membantu kita dalam melakukan perhitungan.\nSifat yang perlu dipahami antara lain <b>komutatif, asosiatif, dan distributif</b>.\n</p>\n\n<div class=\"dm-rumus\">\n  <span class=\"dm-label\">Sifat-Sifat Operasi</span>\n  <p><b>Komutatif:</b> a + b = b + a</p>\n  <p><b>Komutatif:</b> a × b = b × a</p>\n  <p><b>Asosiatif:</b> (a + b) + c = a + (b + c)</p>\n  <p><b>Asosiatif:</b> (a × b) × c = a × (b × c)</p>\n  <p><b>Distributif:</b> a × (b + c) = (a × b) + (a × c)</p>\n</div>\n\n<div class=\"dm-soal\">\n  <span class=\"dm-label\">Contoh Soal</span>\n  <p>Gunakan sifat distributif untuk menghitung 5 × (10 + 2)!</p>\n  <ol>\n    <li>5 × (10 + 2) = (5 × 10) + (5 × 2).</li>\n    <li>= 50 + 10.</li>\n    <li>= 60.</li>\n  </ol>\n  <span class=\"dm-jawaban\">Jawaban: 60</span>\n</div>\n\n\n<h2>9. Operasi Hitung Campuran</h2>\n\n<h3>Penjelasan / Pengertian</h3>\n<p>\nOperasi hitung campuran adalah perhitungan yang memiliki lebih dari satu jenis operasi.\nAgar mendapatkan hasil yang benar, kita harus mengikuti urutan pengerjaan.\n</p>\n\n<div class=\"dm-rumus\">\n  <span class=\"dm-label\">Urutan Operasi</span>\n  <p>1. Kerjakan operasi di dalam tanda kurung.</p>\n  <p>2. Kerjakan perkalian dan pembagian.</p>\n  <p>3. Kerjakan penjumlahan dan pengurangan.</p>\n</div>\n\n<div class=\"dm-soal\">\n  <span class=\"dm-label\">Contoh Soal</span>\n  <p>Hitunglah −5 + 4 × 3!</p>\n  <ol>\n    <li>Kerjakan perkalian terlebih dahulu.</li>\n    <li>4 × 3 = 12.</li>\n    <li>−5 + 12 = 7.</li>\n  </ol>\n  <span class=\"dm-jawaban\">Jawaban: 7</span>\n</div>\n\n<div class=\"dm-soal\">\n  <span class=\"dm-label\">Contoh Soal</span>\n  <p>Hitunglah (−6 + 2) × 4!</p>\n  <ol>\n    <li>Kerjakan yang berada dalam kurung.</li>\n    <li>−6 + 2 = −4.</li>\n    <li>−4 × 4 = −16.</li>\n  </ol>\n  <span class=\"dm-jawaban\">Jawaban: −16</span>\n</div>\n\n\n<h2>10. Bilangan Bulat dalam Kehidupan Sehari-hari</h2>\n\n<h3>Penjelasan / Pengertian</h3>\n<p>\nBilangan bulat sering digunakan untuk menggambarkan keadaan dalam kehidupan sehari-hari.\nContohnya adalah suhu, ketinggian, keuntungan, kerugian, dan posisi lantai.\n</p>\n\n<table>\n  <tr>\n    <th>Situasi</th>\n    <th>Bilangan</th>\n  </tr>\n  <tr>\n    <td>Suhu 5°C di atas 0°C</td>\n    <td>+5</td>\n  </tr>\n  <tr>\n    <td>Suhu 4°C di bawah 0°C</td>\n    <td>−4</td>\n  </tr>\n  <tr>\n    <td>Keuntungan Rp50.000</td>\n    <td>+50.000</td>\n  </tr>\n  <tr>\n    <td>Kerugian Rp20.000</td>\n    <td>−20.000</td>\n  </tr>\n  <tr>\n    <td>3 meter di atas permukaan laut</td>\n    <td>+3</td>\n  </tr>\n  <tr>\n    <td>6 meter di bawah permukaan laut</td>\n    <td>−6</td>\n  </tr>\n</table>\n\n<div class=\"dm-soal\">\n  <span class=\"dm-label\">Contoh Soal</span>\n  <p>\n    Suhu sebuah daerah pada pagi hari adalah −3°C. Pada siang hari suhu naik 8°C.\n    Berapa suhu pada siang hari?\n  </p>\n  <ol>\n    <li>Suhu awal = −3°C.</li>\n    <li>Kenaikan suhu = +8°C.</li>\n    <li>−3 + 8 = 5.</li>\n  </ol>\n  <span class=\"dm-jawaban\">Jawaban: 5°C</span>\n</div>\n\n<h2>11. Soal Cerita</h2>\n\n<h3>Soal 1</h3>\n<p>\nSebuah lift berada di lantai 4. Lift tersebut turun 7 lantai.\nDi lantai berapakah lift tersebut berhenti?\n</p>\n\n<div class=\"dm-soal\">\n  <span class=\"dm-label\">Pembahasan</span>\n  <ol>\n    <li>Posisi awal = +4.</li>\n    <li>Turun 7 lantai = −7.</li>\n    <li>4 + (−7) = −3.</li>\n  </ol>\n  <span class=\"dm-jawaban\">Jawaban: Lantai −3.</span>\n</div>\n\n\n<h3>Soal 2</h3>\n<p>\nSeorang penyelam berada 8 meter di bawah permukaan laut.\nKemudian ia naik 5 meter. Berapa posisi penyelam sekarang?\n</p>\n\n<div class=\"dm-soal\">\n  <span class=\"dm-label\">Pembahasan</span>\n  <ol>\n    <li>Posisi awal = −8 meter.</li>\n    <li>Naik 5 meter = +5 meter.</li>\n    <li>−8 + 5 = −3.</li>\n  </ol>\n  <span class=\"dm-jawaban\">Jawaban: 3 meter di bawah permukaan laut.</span>\n</div>\n\n\n<h3>Soal 3</h3>\n<p>\nBudi memiliki uang Rp75.000. Ia membeli buku seharga Rp28.000\ndan alat tulis seharga Rp12.000. Berapa sisa uang Budi?\n</p>\n\n<div class=\"dm-soal\">\n  <span class=\"dm-label\">Pembahasan</span>\n  <ol>\n    <li>Uang awal = Rp75.000.</li>\n    <li>Total pengeluaran = Rp28.000 + Rp12.000 = Rp40.000.</li>\n    <li>Sisa uang = Rp75.000 − Rp40.000.</li>\n    <li>Sisa uang = Rp35.000.</li>\n  </ol>\n  <span class=\"dm-jawaban\">Jawaban: Rp35.000</span>\n</div>\n\n<h4>Bagian Penutup</h4>\n<p>\nBilangan bulat merupakan dasar penting dalam matematika. Dengan memahami garis bilangan,\nperbandingan, serta operasi penjumlahan, pengurangan, perkalian, dan pembagian,\nkamu akan lebih mudah mempelajari materi matematika berikutnya.\n</p>"
+      },
+      {
+        "__id": "i1qWxiClydNhAUDNrnUo",
+        "order": 1,
+        "kelas": 8,
+        "title": "Bilangan Berpangkat",
+        "createdAt": {
+          "__ts": 1790333507751
+        },
+        "htmlFull": null,
+        "published": true,
+        "updatedAt": {
+          "__ts": 1790333507751
+        },
+        "sections": "[{\"judul\":\"Pengertian Bilangan Berpangkat\",\"penjelasan\":\"Bilangan berpangkat adalah cara singkat untuk menuliskan bilangan yang dikalikan berulang kali oleh dirinya sendiri. Misalnya, 2 × 2 × 2 × 2 dapat ditulis sebagai 2⁴. Bilangan berpangkat terdiri dari basis (angka yang dikalikan) dan eksponen (jumlah pengali). Konsep ini penting karena memudahkan perhitungan bilangan yang sangat besar atau sangat kecil. Bayangkan kamu menghitung berapa kali 10 × 10 × 10 × 10 × 10 × 10 × 10, lebih mudah ditulis 10⁷ bukan? Dalam kehidupan sehari-hari, kita bisa menerapkan konsep ini untuk menghitung luas persegi atau volume kubus.\",\"rumus\":[\"aⁿ = a × a × ... × a (n kali) — rumus dasar bilangan berpangkat\",\"a¹ = a — setiap bilangan pangkat satu sama dengan dirinya sendiri\"],\"contoh\":[{\"soal\":\"Tuliskan bentuk perkalian dari 5³\",\"langkah\":[\"5³ = 5 × 5 × 5\",\"5 × 5 = 25\",\"25 × 5 = 125\"],\"jawaban\":\"5 × 5 × 5\"},{\"soal\":\"Sebuah kotak berbentuk kubus memiliki panjang sisi 4 cm. Berapa volume kotak tersebut?\",\"langkah\":[\"Volume kubus = s³\",\"s = 4 cm\",\"Volume = 4³ = 4 × 4 × 4\",\"4 × 4 = 16\",\"16 × 4 = 64\"],\"jawaban\":\"64 cm³\"}]},{\"judul\":\"Aturan Perkalian Bilangan Berpangkat\",\"penjelasan\":\"Aturan perkalian bilangan berpangkat berlaku ketika kita mengalikan dua bilangan dengan basis yang sama. Aturannya adalah: kita menjumlahkan eksponennya sementara basisnya tetap. Misalnya, 2³ × 2⁴ = 2³⁺⁴ = 2⁷. Mengapa begitu? Karena 2³ berarti 2 × 2 × 2 dan 2⁴ berarti 2 × 2 × 2 × 2, jika dikalikan menjadi 2 × 2 × 2 × 2 × 2 × 2 × 2 yang sama dengan 2⁷. Dalam kehidupan sehari-hari, aturan ini mirip dengan menggabungkan kelompok yang sama, misalnya 3 kantong berisi 2 apel dan 2 kantong berisi 3 apel, jika digabungkan menjadi 5 kantong dengan basis apel yang sama.\",\"rumus\":[\"aᵐ × aⁿ = aᵐ⁺ⁿ — mengalikan bilangan dengan basis sama, jumlahkan eksponennya\"],\"contoh\":[{\"soal\":\"Hitung hasil dari 3² × 3³\",\"langkah\":[\"3² × 3³ = 3²⁺³\",\"2 + 3 = 5\",\"3² × 3³ = 3⁵\",\"3⁵ = 3 × 3 × 3 × 3 × 3\",\"3 × 3 × 3 × 3 × 3 = 243\"],\"jawaban\":\"243\"},{\"soal\":\"Sebuah toko memiliki 2 rak buku dengan 4³ buku di setiap rak dan 3 rak buku dengan 4² buku di setiap rak. Berapa total buku yang dimiliki toko?\",\"langkah\":[\"Buku dari rak pertama = 2 × 4³\",\"Buku dari rak kedua = 3 × 4²\",\"Total buku = 2 × 4³ + 3 × 4²\",\"4³ = 64, 4² = 16\",\"Total buku = 2 × 64 + 3 × 16 = 128 + 48\",\"128 + 48 = 176\"],\"jawaban\":\"176 buku\"}]},{\"judul\":\"Aturan Pembagian Bilangan Berpangkat\",\"penjelasan\":\"Aturan pembagian bilangan berpangkat berlaku ketika kita membagi dua bilangan dengan basis yang sama. Aturannya adalah: kita mengurangkan eksponen bilangan pembilang dengan eksponen bilangan penyebut. Misalnya, 5⁵ ÷ 5³ = 5⁵⁻³ = 5². Mengapa begitu? Karena 5⁵ berarti 5 × 5 × 5 × 5 × 5 dan 5³ berarti 5 × 5 × 5, jika dibagi menjadi (5 × 5 × 5 × 5 × 5) ÷ (5 × 5 × 5) = 5 × 5 = 5². Dalam kehidupan sehari-hari, ini mirip dengan membagi kelompok yang sama, misalnya 10 permen dibagi kepada 2 orang, masing-masing dapat 5 permen.\",\"rumus\":[\"aᵐ ÷ aⁿ = aᵐ⁻ⁿ — membagi bilangan dengan basis sama, kurangkan eksponennya\"],\"contoh\":[{\"soal\":\"Hitung hasil dari 7⁵ ÷ 7³\",\"langkah\":[\"7⁵ ÷ 7³ = 7⁵⁻³\",\"5 - 3 = 2\",\"7⁵ ÷ 7³ = 7²\",\"7² = 7 × 7\",\"7 × 7 = 49\"],\"jawaban\":\"49\"},{\"soal\":\"Sebuah kelompok memiliki 6⁴ lembar kertas dan membaginya kepada 6² orang. Berapa lembar kertas yang didapat setiap orang?\",\"langkah\":[\"Kertas per orang = 6⁴ ÷ 6²\",\"6⁴ ÷ 6² = 6⁴⁻²\",\"4 - 2 = 2\",\"6⁴ ÷ 6² = 6²\",\"6² = 6 × 6 = 36\"],\"jawaban\":\"36 lembar kertas\"}]},{\"judul\":\"Pangkat Nol dan Pangkat Negatif\",\"penjelasan\":\"Ada dua aturan penting dalam bilangan berpangkat yang sering membingungkan: pangkat nol dan pangkat negatif. Pertama, setiap bilangan (kecuali nol) yang dipangkatkan nol hasilnya adalah 1. Misalnya, 5⁰ = 1. Mengapa begitu? Karena jika kita membagi bilangan dengan dirinya sendiri, hasilnya selalu 1, dan aturan pembagian bilangan berpangkat mengharuskan kita mengurangkan eksponen yang sama, sehingga 5³ ÷ 5³ = 5³⁻³ = 5⁰ = 1. Kedua, bilangan berpangkat negatif berarti kebalikan dari bilangan tersebut. Misalnya, 3⁻² = 1/3² = 1/9. Dalam kehidupan sehari-hari, ini seperti memiliki 'utang' dalam matematika, di mana kita harus mengembalikan nilai tersebut.\",\"rumus\":[\"a⁰ = 1 — setiap bilangan (kecuali nol) pangkat nol sama dengan 1\",\"a⁻ⁿ = 1/aⁿ — bilangan berpangkat negatif adalah kebalikan dari bilangan tersebut\"],\"contoh\":[{\"soal\":\"Hitung hasil dari 10⁰ + 2⁻²\",\"langkah\":[\"10⁰ = 1\",\"2⁻² = 1/2² = 1/4\",\"10⁰ + 2⁻² = 1 + 1/4\",\"1 + 1/4 = 4/4 + 1/4 = 5/4\"],\"jawaban\":\"5/4\"},{\"soal\":\"Sebuah pesawat terbang terbang dengan ketinggian 10⁻² km dari permukaan tanah. Berapa ketinggian tersebut dalam meter?\",\"langkah\":[\"10⁻² = 1/10² = 1/100\",\"1/100 km = 0,01 km\",\"0,01 km × 1000 = 10 meter\"],\"jawaban\":\"10 meter\"}]},{\"judul\":\"Pangkat Pecahan dan Akar\",\"penjelasan\":\"Pangkat pecahan adalah cara menuliskan akar dalam bentuk pangkat. Aturannya adalah: a^(m/n) = ⁿ√aᵐ. Artinya, akar pangkat n dari aᵐ sama dengan a dipangkatkan m/n. Misalnya, 4^(1/2) = √4 = 2, atau 8^(2/3) = ³√8² = ³√64 = 4. Mengapa begitu? Karena akar kuadrat (pangkat 1/2) adalah kebalikan dari kuadrat, begitu juga dengan akar pangkat lainnya. Dalam kehidupan sehari-hari, ini seperti mencari sisi persegi jika diketahui luasnya, di mana kita menggunakan akar kuadrat.\",\"rumus\":[\"a^(1/n) = ⁿ√a — pangkat 1/n sama dengan akar pangkat n dari a\",\"a^(m/n) = ⁿ√aᵐ — pangkat pecahan m/n sama dengan akar pangkat n dari aᵐ\"],\"contoh\":[{\"soal\":\"Hitung hasil dari 16^(1/4)\",\"langkah\":[\"16^(1/4) = ⁴√16\",\"⁴√16 = x berarti x⁴ = 16\",\"2⁴ = 2 × 2 × 2 × 2 = 16\",\"Jadi ⁴√16 = 2\"],\"jawaban\":\"2\"},{\"soal\":\"Sebuah kubus memiliki volume 125 cm³. Berapa panjang sisi kubus tersebut?\",\"langkah\":[\"s³ = 125\",\"s = 125^(1/3)\",\"125^(1/3) = ³√125\",\"³√125 = x berarti x³ = 125\",\"5³ = 5 × 5 × 5 = 125\",\"Jadi s = 5 cm\"],\"jawaban\":\"5 cm\"}]},{\"judul\":\"Kesalahan Umum dalam Menghitung Bilangan Berpangkat\",\"penjelasan\":\"Ada beberapa kesalahan umum yang sering dilakukan siswa saat menghitung bilangan berpangkat. Pertama, mengalikan basis saat seharusnya menjumlahkannya. Misalnya, 2³ × 2⁴ bukanlah 4⁷ melainkan 2⁷. Kedua, mengabaikan tanda negatif pada eksponen. Misalnya, 3⁻² bukanlah -9 melainkan 1/9. Ketiga, mengalikan eksponen saat seharusnya menjumlahkannya. Misalnya, (2³)⁴ bukanlah 2¹² melainkan 2¹²? Tunggu, ini benar! Mari kita perbaiki: kesalahan yang benar adalah mengalikan basis yang berbeda. Misalnya, 2³ × 3³ bukanlah 6³ melainkan 8 × 27 = 216. Untuk menghindari kesalahan ini, selalu periksa apakah basisnya sama atau tidak.\",\"contoh\":[{\"soal\":\"Tentukan mana yang benar: 2³ × 2⁴ = 4⁷ atau 2³ × 2⁴ = 2⁷\",\"langkah\":[\"Aturan perkalian: aᵐ × aⁿ = aᵐ⁺ⁿ\",\"2³ × 2⁴ = 2³⁺⁴\",\"2³ × 2⁴ = 2⁷\",\"2⁷ = 128\",\"4⁷ = 16384\",\"Jadi 2³ × 2⁴ = 2⁷ adalah benar\"],\"jawaban\":\"2³ × 2⁴ = 2⁷\"},{\"soal\":\"Tentukan mana yang benar: 3⁻² = -9 atau 3⁻² = 1/9\",\"langkah\":[\"Aturan pangkat negatif: a⁻ⁿ = 1/aⁿ\",\"3⁻² = 1/3²\",\"3² = 9\",\"3⁻² = 1/9\",\"-9 tidak sama dengan 1/9\"],\"jawaban\":\"3⁻² = 1/9\"}]}]"
+      }
+    ],
+    "latihan": [
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5",
+        "closeAt": null,
+        "title": "Latihan Operasi Bilangan Bulat",
+        "kelas": 7,
+        "target": "umum",
+        "difficulty": "sedang",
+        "items": "[{\"prompt\":\"15 + (-8) = ...\",\"options\":[\"-23\",\"-7\",\"7\",\"23\"],\"answerIndex\":2,\"steps\":[]},{\"prompt\":\"-17 - 9 = ...\",\"options\":[\"-26\",\"-8\",\"8\",\"26\"],\"answerIndex\":0,\"steps\":[]},{\"prompt\":\"-12 + 20 = ...\",\"options\":[\"-32\",\"-8\",\"8\",\"32\"],\"answerIndex\":2,\"steps\":[]},{\"prompt\":\"32 - (-14) = ...\",\"options\":[\"18\",\"46\",\"-18\",\"-46\"],\"answerIndex\":1,\"steps\":[]},{\"prompt\":\"(-8) x 7 = ...\",\"options\":[\"-56\",\"-15\",\"15\",\"56\"],\"answerIndex\":0,\"steps\":[]},{\"prompt\":\"(-9) x (-6) = ...\",\"options\":[\"-54\",\"-15\",\"15\",\"54\"],\"answerIndex\":3,\"steps\":[]},{\"prompt\":\"96 : (-12) = ...\",\"options\":[\"-12\",\"-8\",\"8\",\"12\"],\"answerIndex\":1,\"steps\":[]},{\"prompt\":\"(-84) : (-7) = ...\",\"options\":[\"-12\",\"-11\",\"11\",\"12\"],\"answerIndex\":3,\"steps\":[]},{\"prompt\":\"12 + 8 x (-3) = ...\",\"options\":[\"-60\",\"-12\",\"12\",\"36\"],\"answerIndex\":1,\"steps\":[]},{\"prompt\":\"25 - 6 x 4 = ...\",\"options\":[\"-1\",\"1\",\"49\",\"76\"],\"answerIndex\":1,\"steps\":[]},{\"prompt\":\"(-18) + 36 : (-6) = ...\",\"options\":[\"-24\",\"-12\",\"12\",\"24\"],\"answerIndex\":0,\"steps\":[]},{\"prompt\":\"(15 - 23) x 4 = ...\",\"options\":[\"-32\",\"-8\",\"8\",\"32\"],\"answerIndex\":0,\"steps\":[]},{\"prompt\":\"Suhu suatu daerah mula-mula 6 °C. Pada malam hari suhu turun 14°C. Suhu daerah tersebut menjadi ....\",\"options\":[\"20°C\",\"8°C\",\"-8°C\",\"-20°C\"],\"answerIndex\":2,\"steps\":[]},{\"prompt\":\"Dalam sebuah permainan, jawaban benar mendapat 5 poin dan jawaban salah mendapat −2 poin. Jika Budi menjawab benar 8 soal dan salah 3 soal, skor Budi adalah ....\",\"options\":[\"30\",\"34\",\"36\",\"46\"],\"answerIndex\":1,\"steps\":[]},{\"prompt\":\"Suhu di dalam sebuah ruangan mengalami penurunan sebesar 24°C selama 6 jam dengan penurunan yang sama setiap jam. Penurunan suhu setiap jam adalah ....\",\"options\":[\"-3°C\",\"-4°C\",\"4°C\",\"-6°C\"],\"answerIndex\":1,\"steps\":[]}]",
+        "timeLimit": null,
+        "openAt": null,
+        "accessCode": "SZZR",
+        "order": 2,
+        "createdAt": {
+          "__ts": 1790909206095
+        },
+        "published": true,
+        "kind": "latihan",
+        "briefing": null,
+        "updatedAt": {
+          "__ts": 1790909613564
+        }
+      },
+      {
+        "__id": "j7yf0c1mcn0RzHumcLAp",
+        "timeLimit": null,
+        "title": "Latihan — Bilangan Bulat",
+        "kelas": 7,
+        "closeAt": null,
+        "openAt": null,
+        "items": "[{\"prompt\":\"Hasil dari -5 + 8 adalah\",\"options\":[\"3\",\"13\",\"-3\",\"-13\"],\"answerIndex\":0,\"steps\":[\"Langkah 1: Kita memiliki operasi -5 + 8\",\"Langkah 2: Karena 8 > 5, hasilnya positif dengan nilai 8 - 5 = 3\"]},{\"prompt\":\"Bilangan yang berada di antara -10 dan -7 adalah\",\"options\":[\"-6\",\"-11\",\"-12\",\"-8\"],\"answerIndex\":3,\"steps\":[\"Langkah 1: Bilangan di antara -10 dan -7 adalah bilangan yang lebih besar dari -10 dan lebih kecil dari -7\",\"Langkah 2: Bilangan yang memenuhi adalah -9 dan -8\"]},{\"prompt\":\"Dalam suhu -3°C, jika dinaikkan 5°C, suhu menjadi\",\"context\":\"Suhu udara di pagi hari adalah -3°C.\",\"options\":[\"8°C\",\"-2°C\",\"2°C\",\"-8°C\"],\"answerIndex\":2,\"steps\":[\"Langkah 1: Suhu awal adalah -3°C\",\"Langkah 2: Naik 5°C berarti kita menambahkan 5: -3 + 5 = 2°C\"]},{\"prompt\":\"Hasil dari 4 × (-3) adalah\",\"options\":[\"7\",\"12\",\"-12\",\"-7\"],\"answerIndex\":2,\"steps\":[\"Langkah 1: Kita mengalikan bilangan positif 4 dengan bilangan negatif -3\",\"Langkah 2: Hasil perkalian bilangan positif dan negatif adalah negatif, dengan nilai 4 × 3 = 12\"]},{\"prompt\":\"Bilangan bulat yang paling kecil di antara pilihan berikut adalah\",\"options\":[\"0\",\"1\",\"-2\",\"-1\"],\"answerIndex\":2,\"steps\":[\"Langkah 1: Kita bandingkan semua bilangan: -2, -1, 0, dan 1\",\"Langkah 2: Pada garis bilangan, dari kiri ke kanan: -2 < -1 < 0 < 1, sehingga -2 adalah yang paling kecil\"]}]",
+        "difficulty": "mudah",
+        "updatedAt": {
+          "__ts": 1790909315975
+        },
+        "published": false,
+        "createdAt": {
+          "__ts": 1790307147585
+        },
+        "order": 1,
+        "kind": "latihan",
+        "accessCode": "KFVT",
+        "target": "umum",
+        "briefing": null
+      }
+    ],
+    "attempts": [
+      {
+        "__id": "1Y17GcoU1yBKj7PEXcDE",
+        "deviceId": "5d0904ed-25c5-4460-ae8b-440820c3e1aa",
+        "correct": 13,
+        "score": 86.67,
+        "studentName": "Arifatul kaela",
+        "durationMin": 14.2,
+        "finishedAt": {
+          "__ts": 1790919989911
+        },
+        "studentKelas": "7C",
+        "total": 15,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "answers": "[{\"outcome\":\"correct\",\"chosen\":\"7\",\"correct\":\"7\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-26\",\"correct\":\"-26\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"46\",\"correct\":\"46\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-56\",\"correct\":\"-56\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"54\",\"correct\":\"54\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8\",\"correct\":\"-8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"12\",\"correct\":\"12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-12\",\"correct\":\"-12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"1\",\"correct\":\"1\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"24\",\"correct\":\"-24\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-32\",\"correct\":\"-32\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8°C\",\"correct\":\"-8°C\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"34\",\"correct\":\"34\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"4°C\",\"correct\":\"-4°C\",\"points\":0}]"
+      },
+      {
+        "__id": "5tfIc2hXpNVnaqSNyTLq",
+        "answers": "[{\"outcome\":\"wrong\",\"chosen\":\"-7\",\"correct\":\"7\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-26\",\"correct\":\"-26\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"-18\",\"correct\":\"46\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-56\",\"correct\":\"-56\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"-15\",\"correct\":\"54\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"-12\",\"correct\":\"-8\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"-12\",\"correct\":\"12\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-12\",\"correct\":\"-12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"1\",\"correct\":\"1\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-24\",\"correct\":\"-24\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-32\",\"correct\":\"-32\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"8°C\",\"correct\":\"-8°C\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"30\",\"correct\":\"34\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"-3°C\",\"correct\":\"-4°C\",\"points\":0}]",
+        "deviceId": "d9de90f1-3c6a-4d0d-ab5b-82325ac316e5",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "studentKelas": "7c",
+        "total": 15,
+        "score": 46.67,
+        "correct": 7,
+        "studentName": "Mesya amanda",
+        "durationMin": 10.3,
+        "finishedAt": {
+          "__ts": 1790990269462
+        }
+      },
+      {
+        "__id": "5xgqtzs7uoX5kQP9g932",
+        "studentName": "Muhammad Ilham",
+        "durationMin": 10,
+        "finishedAt": {
+          "__ts": 1790930208674
+        },
+        "answers": "[{\"outcome\":\"wrong\",\"chosen\":\"23\",\"correct\":\"7\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"-8\",\"correct\":\"-26\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"46\",\"correct\":\"46\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"56\",\"correct\":\"-56\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"54\",\"correct\":\"54\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8\",\"correct\":\"-8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"12\",\"correct\":\"12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-12\",\"correct\":\"-12\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"76\",\"correct\":\"1\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-24\",\"correct\":\"-24\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-32\",\"correct\":\"-32\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8°C\",\"correct\":\"-8°C\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"34\",\"correct\":\"34\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"4°C\",\"correct\":\"-4°C\",\"points\":0}]",
+        "deviceId": "e8b0133c-7bec-43cb-ae4d-ad0b84002bfe",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "studentKelas": "7C",
+        "correct": 10,
+        "score": 66.67,
+        "total": 15
+      },
+      {
+        "__id": "8LgTLPRIF0NdrBTGlIUn",
+        "finishedAt": {
+          "__ts": 1790930844570
+        },
+        "studentKelas": "7C",
+        "durationMin": 332.2,
+        "studentName": "DIFA MARDINI",
+        "score": 66.67,
+        "correct": 10,
+        "total": 15,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "deviceId": "f609978b-ad8e-46b3-9a4e-66512805247d",
+        "answers": "[{\"outcome\":\"correct\",\"chosen\":\"7\",\"correct\":\"7\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-26\",\"correct\":\"-26\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"-46\",\"correct\":\"46\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-56\",\"correct\":\"-56\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"-54\",\"correct\":\"54\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"8\",\"correct\":\"-8\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"12\",\"correct\":\"12\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"-60\",\"correct\":\"-12\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"76\",\"correct\":\"1\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-24\",\"correct\":\"-24\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-32\",\"correct\":\"-32\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8°C\",\"correct\":\"-8°C\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"34\",\"correct\":\"34\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-4°C\",\"correct\":\"-4°C\",\"points\":6.67}]"
+      },
+      {
+        "__id": "C5lGuBt9Q2Cly1rsDsZr",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "total": 15,
+        "answers": "[{\"outcome\":\"wrong\",\"chosen\":\"-7\",\"correct\":\"7\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"8\",\"correct\":\"-26\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"46\",\"correct\":\"46\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-56\",\"correct\":\"-56\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"54\",\"correct\":\"54\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8\",\"correct\":\"-8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"12\",\"correct\":\"12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-12\",\"correct\":\"-12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"1\",\"correct\":\"1\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-24\",\"correct\":\"-24\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-32\",\"correct\":\"-32\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8°C\",\"correct\":\"-8°C\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"34\",\"correct\":\"34\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-4°C\",\"correct\":\"-4°C\",\"points\":6.67}]",
+        "score": 86.67,
+        "deviceId": "b1615f9b-cc69-4007-88a7-e227207780f4",
+        "finishedAt": {
+          "__ts": 1790931380205
+        },
+        "studentKelas": "7 C",
+        "durationMin": 17.8,
+        "studentName": "Saifa Jiya",
+        "correct": 13
+      },
+      {
+        "__id": "EQnuf1yAwftzWl3GqYeF",
+        "durationMin": 8.1,
+        "studentName": "Rafi ikram adiatma",
+        "answers": "[{\"outcome\":\"wrong\",\"chosen\":\"-7\",\"correct\":\"7\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-26\",\"correct\":\"-26\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"-46\",\"correct\":\"46\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-56\",\"correct\":\"-56\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"-15\",\"correct\":\"54\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"-12\",\"correct\":\"-8\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"12\",\"correct\":\"12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-12\",\"correct\":\"-12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"1\",\"correct\":\"1\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"24\",\"correct\":\"-24\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-32\",\"correct\":\"-32\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8°C\",\"correct\":\"-8°C\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"34\",\"correct\":\"34\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"-3°C\",\"correct\":\"-4°C\",\"points\":0}]",
+        "score": 60,
+        "total": 15,
+        "studentKelas": "7c",
+        "deviceId": "ce859f5e-d8ff-4c4d-be51-b96815f26767",
+        "correct": 9,
+        "finishedAt": {
+          "__ts": 1790912150106
+        },
+        "latihanId": "V6kGfLFkBtl7mUxukiA5"
+      },
+      {
+        "__id": "F7eyjfdlWjhsW1YiTzvG",
+        "studentKelas": "7c",
+        "deviceId": "d9de90f1-3c6a-4d0d-ab5b-82325ac316e5",
+        "correct": 14,
+        "finishedAt": {
+          "__ts": 1790990604540
+        },
+        "durationMin": 5.5,
+        "studentName": "Mesya amanda",
+        "total": 15,
+        "answers": "[{\"outcome\":\"correct\",\"chosen\":\"7\",\"correct\":\"7\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-26\",\"correct\":\"-26\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"46\",\"correct\":\"46\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-56\",\"correct\":\"-56\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"54\",\"correct\":\"54\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8\",\"correct\":\"-8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"12\",\"correct\":\"12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-12\",\"correct\":\"-12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"1\",\"correct\":\"1\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-24\",\"correct\":\"-24\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-32\",\"correct\":\"-32\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"8°C\",\"correct\":\"-8°C\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"34\",\"correct\":\"34\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-4°C\",\"correct\":\"-4°C\",\"points\":6.67}]",
+        "score": 93.33,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5"
+      },
+      {
+        "__id": "FrEyq0dc6KMwyIusZJHN",
+        "total": 15,
+        "answers": "[{\"outcome\":\"correct\",\"chosen\":\"7\",\"correct\":\"7\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-26\",\"correct\":\"-26\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"18\",\"correct\":\"46\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-56\",\"correct\":\"-56\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"15\",\"correct\":\"54\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"-12\",\"correct\":\"-8\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"-11\",\"correct\":\"12\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-12\",\"correct\":\"-12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"1\",\"correct\":\"1\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"24\",\"correct\":\"-24\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-32\",\"correct\":\"-32\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8°C\",\"correct\":\"-8°C\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"46\",\"correct\":\"34\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"-6°C\",\"correct\":\"-4°C\",\"points\":0}]",
+        "score": 53.33,
+        "durationMin": 11.9,
+        "studentName": "Julfarsya nabila",
+        "finishedAt": {
+          "__ts": 1790915241910
+        },
+        "correct": 8,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "studentKelas": "7B",
+        "deviceId": "cee2154e-1c0c-4fff-9967-1a638392858c"
+      },
+      {
+        "__id": "KPIPdhyzjQUeTLnw1PmM",
+        "durationMin": 7.4,
+        "studentName": "Rafi ikram adiatma",
+        "correct": 11,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "studentKelas": "7c",
+        "deviceId": "ce859f5e-d8ff-4c4d-be51-b96815f26767",
+        "finishedAt": {
+          "__ts": 1790913958385
+        },
+        "answers": "[{\"outcome\":\"correct\",\"chosen\":\"7\",\"correct\":\"7\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-26\",\"correct\":\"-26\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"18\",\"correct\":\"46\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"-15\",\"correct\":\"-56\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"54\",\"correct\":\"54\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8\",\"correct\":\"-8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"12\",\"correct\":\"12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-12\",\"correct\":\"-12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"1\",\"correct\":\"1\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-24\",\"correct\":\"-24\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-32\",\"correct\":\"-32\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8°C\",\"correct\":\"-8°C\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"36\",\"correct\":\"34\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"-6°C\",\"correct\":\"-4°C\",\"points\":0}]",
+        "total": 15,
+        "score": 73.33
+      },
+      {
+        "__id": "N2EQwP09veH37Wa6bmv5",
+        "studentName": "Julfarsya nabila",
+        "durationMin": 14.8,
+        "total": 15,
+        "score": 53.33,
+        "correct": 8,
+        "deviceId": "cee2154e-1c0c-4fff-9967-1a638392858c",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "finishedAt": {
+          "__ts": 1790916140465
+        },
+        "studentKelas": "7B",
+        "answers": "[{\"outcome\":\"wrong\",\"chosen\":\"-23\",\"correct\":\"7\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"-8\",\"correct\":\"-26\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"18\",\"correct\":\"46\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-56\",\"correct\":\"-56\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"54\",\"correct\":\"54\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8\",\"correct\":\"-8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"12\",\"correct\":\"12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-12\",\"correct\":\"-12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"1\",\"correct\":\"1\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"-12\",\"correct\":\"-24\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-32\",\"correct\":\"-32\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"20°C\",\"correct\":\"-8°C\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"36\",\"correct\":\"34\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"-6°C\",\"correct\":\"-4°C\",\"points\":0}]"
+      },
+      {
+        "__id": "OdUMsTOFx5EZwT4OGRzD",
+        "deviceId": "32dfc00c-39ca-4d54-ba4e-f96a9114dea2",
+        "score": 86.67,
+        "correct": 13,
+        "total": 15,
+        "finishedAt": {
+          "__ts": 1790938858531
+        },
+        "studentName": "hulwa azzahwa mahendra",
+        "durationMin": 7.4,
+        "studentKelas": "7C",
+        "answers": "[{\"outcome\":\"correct\",\"chosen\":\"7\",\"correct\":\"7\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-26\",\"correct\":\"-26\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"46\",\"correct\":\"46\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-56\",\"correct\":\"-56\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"54\",\"correct\":\"54\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8\",\"correct\":\"-8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"12\",\"correct\":\"12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-12\",\"correct\":\"-12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"1\",\"correct\":\"1\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-24\",\"correct\":\"-24\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-32\",\"correct\":\"-32\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"-20°C\",\"correct\":\"-8°C\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"34\",\"correct\":\"34\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"4°C\",\"correct\":\"-4°C\",\"points\":0}]",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5"
+      },
+      {
+        "__id": "OnNVdVQuWV1ggPD2ylwp",
+        "correct": 15,
+        "studentKelas": "7C",
+        "finishedAt": {
+          "__ts": 1790922558192
+        },
+        "score": 100,
+        "total": 15,
+        "deviceId": "715c8a44-d94d-4e26-b368-88174da9f485",
+        "answers": "[{\"outcome\":\"correct\",\"chosen\":\"7\",\"correct\":\"7\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-26\",\"correct\":\"-26\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"46\",\"correct\":\"46\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-56\",\"correct\":\"-56\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"54\",\"correct\":\"54\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8\",\"correct\":\"-8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"12\",\"correct\":\"12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-12\",\"correct\":\"-12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"1\",\"correct\":\"1\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-24\",\"correct\":\"-24\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-32\",\"correct\":\"-32\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8°C\",\"correct\":\"-8°C\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"34\",\"correct\":\"34\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-4°C\",\"correct\":\"-4°C\",\"points\":6.67}]",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "durationMin": 33.3,
+        "studentName": "Nayla Anindya Thafana"
+      },
+      {
+        "__id": "cP1NwAWMNoQ2pV7ZJbaj",
+        "studentKelas": "7C",
+        "durationMin": 12.5,
+        "studentName": "Lidiya jumatul asmi",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "deviceId": "f8a83815-961e-467c-99ee-0b1eac759309",
+        "correct": 13,
+        "score": 86.67,
+        "total": 15,
+        "answers": "[{\"outcome\":\"correct\",\"chosen\":\"7\",\"correct\":\"7\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"26\",\"correct\":\"-26\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"46\",\"correct\":\"46\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-56\",\"correct\":\"-56\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"54\",\"correct\":\"54\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8\",\"correct\":\"-8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"12\",\"correct\":\"12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-12\",\"correct\":\"-12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"1\",\"correct\":\"1\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-24\",\"correct\":\"-24\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-32\",\"correct\":\"-32\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"8°C\",\"correct\":\"-8°C\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"34\",\"correct\":\"34\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-4°C\",\"correct\":\"-4°C\",\"points\":6.67}]",
+        "finishedAt": {
+          "__ts": 1790940977331
+        }
+      },
+      {
+        "__id": "hMdJ8GToBQtTG36Z5oqL",
+        "finishedAt": {
+          "__ts": 1790922870875
+        },
+        "durationMin": 2.1,
+        "studentName": "lutfhia azzahra",
+        "score": 100,
+        "total": 15,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "answers": "[{\"outcome\":\"correct\",\"chosen\":\"7\",\"correct\":\"7\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-26\",\"correct\":\"-26\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"46\",\"correct\":\"46\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-56\",\"correct\":\"-56\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"54\",\"correct\":\"54\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8\",\"correct\":\"-8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"12\",\"correct\":\"12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-12\",\"correct\":\"-12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"1\",\"correct\":\"1\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-24\",\"correct\":\"-24\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-32\",\"correct\":\"-32\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8°C\",\"correct\":\"-8°C\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"34\",\"correct\":\"34\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-4°C\",\"correct\":\"-4°C\",\"points\":6.67}]",
+        "deviceId": "c426b8d4-9583-408c-89c1-e83d5790bf60",
+        "studentKelas": "7C",
+        "correct": 15
+      },
+      {
+        "__id": "jjHOoh64doQaByCpddBK",
+        "correct": 4,
+        "studentKelas": "7C",
+        "total": 15,
+        "score": 26.67,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "finishedAt": {
+          "__ts": 1790913606543
+        },
+        "durationMin": 7.6,
+        "studentName": "AQINA SEHSA",
+        "deviceId": "b19ac2c7-f9af-4661-a85a-cc48903f1f58",
+        "answers": "[{\"outcome\":\"wrong\",\"chosen\":\"-7\",\"correct\":\"7\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-26\",\"correct\":\"-26\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"32\",\"correct\":\"8\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"-18\",\"correct\":\"46\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"-15\",\"correct\":\"-56\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"54\",\"correct\":\"54\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"-12\",\"correct\":\"-8\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"12\",\"correct\":\"12\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"12\",\"correct\":\"-12\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"1\",\"correct\":\"1\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"24\",\"correct\":\"-24\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"8\",\"correct\":\"-32\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"20°C\",\"correct\":\"-8°C\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"30\",\"correct\":\"34\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"4°C\",\"correct\":\"-4°C\",\"points\":0}]"
+      },
+      {
+        "__id": "jwnlnNWuf3p4litLQp1y",
+        "correct": 11,
+        "deviceId": "aa44203a-9966-4a74-a2cc-fb4cde4d596a",
+        "finishedAt": {
+          "__ts": 1790918166102
+        },
+        "studentKelas": "7c",
+        "durationMin": 41.9,
+        "studentName": "agung brilliant Nugraha",
+        "score": 73.33,
+        "total": 15,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "answers": "[{\"outcome\":\"wrong\",\"chosen\":\"-7\",\"correct\":\"7\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-26\",\"correct\":\"-26\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"46\",\"correct\":\"46\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"56\",\"correct\":\"-56\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"54\",\"correct\":\"54\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8\",\"correct\":\"-8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"12\",\"correct\":\"12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-12\",\"correct\":\"-12\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"49\",\"correct\":\"1\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-24\",\"correct\":\"-24\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-32\",\"correct\":\"-32\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8°C\",\"correct\":\"-8°C\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"34\",\"correct\":\"34\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"4°C\",\"correct\":\"-4°C\",\"points\":0}]"
+      },
+      {
+        "__id": "kEmoxzyrOdnCY965WbiD",
+        "deviceId": "4566daf2-6423-4b99-a04d-ae1dbab262bc",
+        "finishedAt": {
+          "__ts": 1790930779308
+        },
+        "total": 15,
+        "score": 73.33,
+        "correct": 11,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "studentName": "Gio firnanda",
+        "durationMin": 17.7,
+        "studentKelas": "7c",
+        "answers": "[{\"outcome\":\"correct\",\"chosen\":\"7\",\"correct\":\"7\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-26\",\"correct\":\"-26\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"46\",\"correct\":\"46\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"56\",\"correct\":\"-56\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"15\",\"correct\":\"54\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-8\",\"correct\":\"-8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"12\",\"correct\":\"12\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"36\",\"correct\":\"-12\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"1\",\"correct\":\"1\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-24\",\"correct\":\"-24\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-32\",\"correct\":\"-32\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8°C\",\"correct\":\"-8°C\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"34\",\"correct\":\"34\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"4°C\",\"correct\":\"-4°C\",\"points\":0}]"
+      },
+      {
+        "__id": "lW5o5ZEDuUbfthGTMafm",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "finishedAt": {
+          "__ts": 1790922724583
+        },
+        "score": 93.33,
+        "correct": 14,
+        "total": 15,
+        "deviceId": "c426b8d4-9583-408c-89c1-e83d5790bf60",
+        "studentName": "lutfhia azzahra",
+        "durationMin": 7.1,
+        "studentKelas": "7C",
+        "answers": "[{\"outcome\":\"correct\",\"chosen\":\"7\",\"correct\":\"7\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"-8\",\"correct\":\"-26\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"46\",\"correct\":\"46\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-56\",\"correct\":\"-56\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"54\",\"correct\":\"54\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8\",\"correct\":\"-8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"12\",\"correct\":\"12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-12\",\"correct\":\"-12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"1\",\"correct\":\"1\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-24\",\"correct\":\"-24\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-32\",\"correct\":\"-32\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8°C\",\"correct\":\"-8°C\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"34\",\"correct\":\"34\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-4°C\",\"correct\":\"-4°C\",\"points\":6.67}]"
+      },
+      {
+        "__id": "mTaNwUNcX22izvNUSE6j",
+        "finishedAt": {
+          "__ts": 1790912685453
+        },
+        "answers": "[{\"outcome\":\"wrong\",\"chosen\":\"-7\",\"correct\":\"7\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-26\",\"correct\":\"-26\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"46\",\"correct\":\"46\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-56\",\"correct\":\"-56\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"54\",\"correct\":\"54\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8\",\"correct\":\"-8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"12\",\"correct\":\"12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-12\",\"correct\":\"-12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"1\",\"correct\":\"1\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-24\",\"correct\":\"-24\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-32\",\"correct\":\"-32\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8°C\",\"correct\":\"-8°C\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"34\",\"correct\":\"34\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"4°C\",\"correct\":\"-4°C\",\"points\":0}]",
+        "studentName": "Sifa Andri Putri",
+        "durationMin": 6,
+        "total": 15,
+        "score": 86.67,
+        "correct": 13,
+        "deviceId": "1c7c306e-2bd2-4046-b00a-1f2d98f627f8",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "studentKelas": "7C"
+      },
+      {
+        "__id": "pBWlnsL3qC4EUUhzd3UI",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "studentName": "AQINA SEHSA",
+        "durationMin": 5,
+        "correct": 8,
+        "deviceId": "b19ac2c7-f9af-4661-a85a-cc48903f1f58",
+        "answers": "[{\"outcome\":\"correct\",\"chosen\":\"7\",\"correct\":\"7\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-26\",\"correct\":\"-26\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"-32\",\"correct\":\"8\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"46\",\"correct\":\"46\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-56\",\"correct\":\"-56\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"-54\",\"correct\":\"54\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"8\",\"correct\":\"-8\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"12\",\"correct\":\"12\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"36\",\"correct\":\"-12\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"49\",\"correct\":\"1\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"-12\",\"correct\":\"-24\",\"points\":0},{\"outcome\":\"wrong\",\"chosen\":\"32\",\"correct\":\"-32\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-8°C\",\"correct\":\"-8°C\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"34\",\"correct\":\"34\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-4°C\",\"correct\":\"-4°C\",\"points\":6.67}]",
+        "studentKelas": "7C",
+        "finishedAt": {
+          "__ts": 1790913910605
+        },
+        "total": 15,
+        "score": 53.33
+      },
+      {
+        "__id": "pjjTRYSLoTwdez6qSI7E",
+        "finishedAt": {
+          "__ts": 1790930648638
+        },
+        "studentName": "Muhammad Ilham",
+        "durationMin": 7.3,
+        "total": 15,
+        "correct": 13,
+        "score": 86.67,
+        "deviceId": "e8b0133c-7bec-43cb-ae4d-ad0b84002bfe",
+        "answers": "[{\"outcome\":\"correct\",\"chosen\":\"7\",\"correct\":\"7\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-26\",\"correct\":\"-26\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"46\",\"correct\":\"46\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"56\",\"correct\":\"-56\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"54\",\"correct\":\"54\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8\",\"correct\":\"-8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"12\",\"correct\":\"12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-12\",\"correct\":\"-12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"1\",\"correct\":\"1\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-24\",\"correct\":\"-24\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"-8\",\"correct\":\"-32\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-8°C\",\"correct\":\"-8°C\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"34\",\"correct\":\"34\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-4°C\",\"correct\":\"-4°C\",\"points\":6.67}]",
+        "studentKelas": "7C",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5"
+      },
+      {
+        "__id": "uNuX9OyYyJpMOu3SnkLy",
+        "deviceId": "5d0904ed-25c5-4460-ae8b-440820c3e1aa",
+        "correct": 15,
+        "score": 100,
+        "total": 15,
+        "finishedAt": {
+          "__ts": 1790920195307
+        },
+        "studentKelas": "7C",
+        "answers": "[{\"outcome\":\"correct\",\"chosen\":\"7\",\"correct\":\"7\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-26\",\"correct\":\"-26\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"46\",\"correct\":\"46\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-56\",\"correct\":\"-56\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"54\",\"correct\":\"54\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8\",\"correct\":\"-8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"12\",\"correct\":\"12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-12\",\"correct\":\"-12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"1\",\"correct\":\"1\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-24\",\"correct\":\"-24\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-32\",\"correct\":\"-32\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8°C\",\"correct\":\"-8°C\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"34\",\"correct\":\"34\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-4°C\",\"correct\":\"-4°C\",\"points\":6.67}]",
+        "durationMin": 3.1,
+        "studentName": "Arifatul kaela",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5"
+      },
+      {
+        "__id": "vH3unsbJ23dpkhTdniKA",
+        "answers": "[{\"outcome\":\"correct\",\"chosen\":\"7\",\"correct\":\"7\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-26\",\"correct\":\"-26\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"18\",\"correct\":\"46\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-56\",\"correct\":\"-56\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"54\",\"correct\":\"54\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8\",\"correct\":\"-8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"12\",\"correct\":\"12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-12\",\"correct\":\"-12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"1\",\"correct\":\"1\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"24\",\"correct\":\"-24\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-32\",\"correct\":\"-32\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8°C\",\"correct\":\"-8°C\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"34\",\"correct\":\"34\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-4°C\",\"correct\":\"-4°C\",\"points\":6.67}]",
+        "finishedAt": {
+          "__ts": 1790931424004
+        },
+        "deviceId": "f609978b-ad8e-46b3-9a4e-66512805247d",
+        "studentKelas": "7C",
+        "correct": 13,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "total": 15,
+        "score": 86.67,
+        "studentName": "DIFA MARDINI",
+        "durationMin": 9.3
+      },
+      {
+        "__id": "z9ELfJJhXnFHblGDEkBQ",
+        "answers": "[{\"outcome\":\"correct\",\"chosen\":\"7\",\"correct\":\"7\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-26\",\"correct\":\"-26\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"46\",\"correct\":\"46\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-56\",\"correct\":\"-56\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"54\",\"correct\":\"54\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8\",\"correct\":\"-8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"12\",\"correct\":\"12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-12\",\"correct\":\"-12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"1\",\"correct\":\"1\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-24\",\"correct\":\"-24\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-32\",\"correct\":\"-32\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8°C\",\"correct\":\"-8°C\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"34\",\"correct\":\"34\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"4°C\",\"correct\":\"-4°C\",\"points\":0}]",
+        "deviceId": "63d4a9af-df08-4614-bc1d-b3c9971017b5",
+        "finishedAt": {
+          "__ts": 1790914348759
+        },
+        "studentKelas": "7C",
+        "durationMin": 10.4,
+        "studentName": "Sela Puspita Sari",
+        "correct": 14,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "total": 15,
+        "score": 93.33
+      },
+      {
+        "__id": "zXGJ17O7s4b1aFd8Yhxk",
+        "finishedAt": {
+          "__ts": 1790914552108
+        },
+        "deviceId": "b65fdf0b-b2ee-42d6-b9f8-df8456f028f3",
+        "correct": 11,
+        "studentKelas": "7C",
+        "score": 73.33,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "total": 15,
+        "durationMin": 39.5,
+        "studentName": "Qurratul Maura Aprilia",
+        "answers": "[{\"outcome\":\"correct\",\"chosen\":\"7\",\"correct\":\"7\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"26\",\"correct\":\"-26\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"-46\",\"correct\":\"46\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-56\",\"correct\":\"-56\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"54\",\"correct\":\"54\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8\",\"correct\":\"-8\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"12\",\"correct\":\"12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-12\",\"correct\":\"-12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"1\",\"correct\":\"1\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-24\",\"correct\":\"-24\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-32\",\"correct\":\"-32\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"-20°C\",\"correct\":\"-8°C\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"34\",\"correct\":\"34\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"4°C\",\"correct\":\"-4°C\",\"points\":0}]"
+      },
+      {
+        "__id": "zlVPE7wpopvq1YB245s8",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "correct": 11,
+        "score": 73.33,
+        "total": 15,
+        "deviceId": "37acc1a7-ab1b-4528-a188-1052280b4fe1",
+        "studentName": "M. Fathir al hajj",
+        "durationMin": 12.4,
+        "studentKelas": "7c",
+        "finishedAt": {
+          "__ts": 1790996856827
+        },
+        "answers": "[{\"outcome\":\"correct\",\"chosen\":\"7\",\"correct\":\"7\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"8\",\"correct\":\"-26\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"8\",\"correct\":\"8\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"18\",\"correct\":\"46\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-56\",\"correct\":\"-56\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"-15\",\"correct\":\"54\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-8\",\"correct\":\"-8\",\"points\":6.67},{\"outcome\":\"wrong\",\"chosen\":\"-12\",\"correct\":\"12\",\"points\":0},{\"outcome\":\"correct\",\"chosen\":\"-12\",\"correct\":\"-12\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"1\",\"correct\":\"1\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-24\",\"correct\":\"-24\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-32\",\"correct\":\"-32\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-8°C\",\"correct\":\"-8°C\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"34\",\"correct\":\"34\",\"points\":6.67},{\"outcome\":\"correct\",\"chosen\":\"-4°C\",\"correct\":\"-4°C\",\"points\":6.67}]"
+      }
+    ],
+    "attemptState": [
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__d_1c7c306e-2bd2-4046-b00a-1f2d98f627f8",
+        "count": 1,
+        "scope": "device",
+        "updatedAt": {
+          "__ts": 1790912689519
+        },
+        "best": 86.66666666666667,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5"
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__d_32dfc00c-39ca-4d54-ba4e-f96a9114dea2",
+        "best": 86.66666666666667,
+        "updatedAt": {
+          "__ts": 1790938859391
+        },
+        "count": 1,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "scope": "device"
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__d_37acc1a7-ab1b-4528-a188-1052280b4fe1",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "best": 73.33333333333333,
+        "updatedAt": {
+          "__ts": 1790996861406
+        },
+        "scope": "device",
+        "count": 1
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__d_4566daf2-6423-4b99-a04d-ae1dbab262bc",
+        "updatedAt": {
+          "__ts": 1790930784749
+        },
+        "best": 73.33333333333333,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "count": 1,
+        "scope": "device"
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__d_5d0904ed-25c5-4460-ae8b-440820c3e1aa",
+        "updatedAt": {
+          "__ts": 1790920197238
+        },
+        "count": 2,
+        "best": 100,
+        "scope": "device",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5"
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__d_63d4a9af-df08-4614-bc1d-b3c9971017b5",
+        "updatedAt": {
+          "__ts": 1790914350662
+        },
+        "scope": "device",
+        "count": 1,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "best": 93.33333333333333
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__d_715c8a44-d94d-4e26-b368-88174da9f485",
+        "best": 100,
+        "count": 1,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "scope": "device",
+        "updatedAt": {
+          "__ts": 1790922562150
+        }
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__d_aa44203a-9966-4a74-a2cc-fb4cde4d596a",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "count": 1,
+        "best": 73.33333333333333,
+        "scope": "device",
+        "updatedAt": {
+          "__ts": 1790918169382
+        }
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__d_b1615f9b-cc69-4007-88a7-e227207780f4",
+        "count": 1,
+        "scope": "device",
+        "updatedAt": {
+          "__ts": 1790931383357
+        },
+        "best": 86.66666666666667,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5"
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__d_b19ac2c7-f9af-4661-a85a-cc48903f1f58",
+        "scope": "device",
+        "updatedAt": {
+          "__ts": 1790913912629
+        },
+        "count": 2,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "best": 53.333333333333336
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__d_b65fdf0b-b2ee-42d6-b9f8-df8456f028f3",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "scope": "device",
+        "updatedAt": {
+          "__ts": 1790914554958
+        },
+        "count": 1,
+        "best": 73.33333333333333
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__d_c426b8d4-9583-408c-89c1-e83d5790bf60",
+        "scope": "device",
+        "updatedAt": {
+          "__ts": 1790922873753
+        },
+        "count": 2,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "best": 100
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__d_cee2154e-1c0c-4fff-9967-1a638392858c",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "scope": "device",
+        "best": 53.333333333333336,
+        "count": 2,
+        "updatedAt": {
+          "__ts": 1790916140649
+        }
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__d_d9de90f1-3c6a-4d0d-ab5b-82325ac316e5",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "scope": "device",
+        "updatedAt": {
+          "__ts": 1790990606939
+        },
+        "best": 93.33333333333333,
+        "count": 2
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__d_e8b0133c-7bec-43cb-ae4d-ad0b84002bfe",
+        "count": 2,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "best": 86.66666666666667,
+        "scope": "device",
+        "updatedAt": {
+          "__ts": 1790930652345
+        }
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__d_f609978b-ad8e-46b3-9a4e-66512805247d",
+        "count": 2,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "scope": "device",
+        "best": 86.66666666666667,
+        "updatedAt": {
+          "__ts": 1790931427058
+        }
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__d_f8a83815-961e-467c-99ee-0b1eac759309",
+        "updatedAt": {
+          "__ts": 1790940981686
+        },
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "best": 86.66666666666667,
+        "scope": "device",
+        "count": 1
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__n_agung brilliant nugraha__7C",
+        "updatedAt": {
+          "__ts": 1790918169103
+        },
+        "name": "agung brilliant nugraha",
+        "kelas": "7C",
+        "best": 73.33333333333333,
+        "count": 1,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "scope": "name"
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__n_aqina sehsa__7C",
+        "scope": "name",
+        "updatedAt": {
+          "__ts": 1790913912139
+        },
+        "count": 2,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "best": 53.333333333333336,
+        "name": "aqina sehsa",
+        "kelas": "7C"
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__n_arifatul kaela__7C",
+        "count": 2,
+        "name": "arifatul kaela",
+        "updatedAt": {
+          "__ts": 1790920197060
+        },
+        "best": 100,
+        "scope": "name",
+        "kelas": "7C",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5"
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__n_difa mardini__7C",
+        "kelas": "7C",
+        "name": "difa mardini",
+        "best": 86.66666666666667,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "count": 2,
+        "scope": "name",
+        "updatedAt": {
+          "__ts": 1790931426888
+        }
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__n_gio firnanda__7C",
+        "kelas": "7C",
+        "updatedAt": {
+          "__ts": 1790930784551
+        },
+        "best": 73.33333333333333,
+        "name": "gio firnanda",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "count": 1,
+        "scope": "name"
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__n_hulwa azzahwa mahendra__7C",
+        "name": "hulwa azzahwa mahendra",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "kelas": "7C",
+        "best": 86.66666666666667,
+        "count": 1,
+        "updatedAt": {
+          "__ts": 1790938859253
+        },
+        "scope": "name"
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__n_julfarsya nabila__7B",
+        "count": 2,
+        "name": "julfarsya nabila",
+        "best": 53.333333333333336,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "scope": "name",
+        "kelas": "7B",
+        "updatedAt": {
+          "__ts": 1790916140373
+        }
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__n_lidiya jumatul asmi__7C",
+        "kelas": "7C",
+        "best": 86.66666666666667,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "name": "lidiya jumatul asmi",
+        "count": 1,
+        "updatedAt": {
+          "__ts": 1790940980582
+        },
+        "scope": "name"
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__n_lutfhia azzahra__7C",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "kelas": "7C",
+        "best": 100,
+        "name": "lutfhia azzahra",
+        "updatedAt": {
+          "__ts": 1790922873529
+        },
+        "count": 2,
+        "scope": "name"
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__n_m. fathir al hajj__7C",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "scope": "name",
+        "count": 1,
+        "updatedAt": {
+          "__ts": 1790996861105
+        },
+        "name": "m. fathir al hajj",
+        "kelas": "7C",
+        "best": 73.33333333333333
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__n_mesya amanda__7C",
+        "kelas": "7C",
+        "best": 93.33333333333333,
+        "updatedAt": {
+          "__ts": 1790990606797
+        },
+        "name": "mesya amanda",
+        "count": 2,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "scope": "name"
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__n_muhammad ilham__7C",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "kelas": "7C",
+        "best": 86.66666666666667,
+        "updatedAt": {
+          "__ts": 1790930652144
+        },
+        "scope": "name",
+        "name": "muhammad ilham",
+        "count": 2
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__n_nayla anindya thafana__7C",
+        "count": 1,
+        "name": "nayla anindya thafana",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "best": 100,
+        "scope": "name",
+        "kelas": "7C",
+        "updatedAt": {
+          "__ts": 1790922561717
+        }
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__n_qurratul maura aprilia__7C",
+        "kelas": "7C",
+        "updatedAt": {
+          "__ts": 1790914554653
+        },
+        "best": 73.33333333333333,
+        "name": "qurratul maura aprilia",
+        "count": 1,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "scope": "name"
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__n_rafi ikram adiatma__7C",
+        "scope": "name",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "count": 1,
+        "name": "rafi ikram adiatma",
+        "best": 73.33333333333333,
+        "updatedAt": {
+          "__ts": 1790913972345
+        },
+        "kelas": "7C"
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__n_saifa jiya__7 C",
+        "updatedAt": {
+          "__ts": 1790931383070
+        },
+        "kelas": "7 C",
+        "scope": "name",
+        "name": "saifa jiya",
+        "count": 1,
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "best": 86.66666666666667
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__n_sela puspita sari__7C",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "count": 1,
+        "scope": "name",
+        "best": 93.33333333333333,
+        "name": "sela puspita sari",
+        "updatedAt": {
+          "__ts": 1790914350528
+        },
+        "kelas": "7C"
+      },
+      {
+        "__id": "V6kGfLFkBtl7mUxukiA5__n_sifa andri putri__7C",
+        "scope": "name",
+        "latihanId": "V6kGfLFkBtl7mUxukiA5",
+        "count": 1,
+        "updatedAt": {
+          "__ts": 1790912689290
+        },
+        "best": 86.66666666666667,
+        "kelas": "7C",
+        "name": "sifa andri putri"
+      }
+    ],
+    "visits": [
+      {
+        "__id": "0JgzHyXUDltkKuHl25p8",
+        "deviceId": "096fb8fd-8d42-41d2-9bc1-ee35ea9914b9",
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790642475564
+        },
+        "kelas": null
+      },
+      {
+        "__id": "0xjRUQlggwl3RVhe6OTk",
+        "visitedAt": {
+          "__ts": 1789787423410
+        },
+        "screen": "home",
+        "deviceId": "84e8bfb7-ffa4-4d56-acd1-fa91399fbc71",
+        "kelas": null
+      },
+      {
+        "__id": "3zJHCZhZMCOy6kidrZMM",
+        "visitedAt": {
+          "__ts": 1790951334380
+        },
+        "kelas": null,
+        "deviceId": "32dfc00c-39ca-4d54-ba4e-f96a9114dea2",
+        "screen": "home"
+      },
+      {
+        "__id": "4mrNQy2yo3aoyJiEPIqM",
+        "screen": "home",
+        "kelas": null,
+        "deviceId": "5d0904ed-25c5-4460-ae8b-440820c3e1aa",
+        "visitedAt": {
+          "__ts": 1790920142842
+        }
+      },
+      {
+        "__id": "5WBg0jrq3tGSUNThhVU0",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790910727700
+        },
+        "deviceId": "f609978b-ad8e-46b3-9a4e-66512805247d",
+        "screen": "home"
+      },
+      {
+        "__id": "7YJ3AW18UrFDTeZ5rQPK",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790989633284
+        },
+        "deviceId": "d9de90f1-3c6a-4d0d-ab5b-82325ac316e5",
+        "screen": "home"
+      },
+      {
+        "__id": "8fxHvwHg4MibvIIEo18j",
+        "kelas": null,
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1789795994135
+        },
+        "deviceId": "a3d939e2-fffb-42f7-a337-d72767a9a56a"
+      },
+      {
+        "__id": "9ZImQKtpOF6vRH1TUX4J",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790919828560
+        },
+        "screen": "home",
+        "deviceId": "5d0904ed-25c5-4460-ae8b-440820c3e1aa"
+      },
+      {
+        "__id": "A4xUrp0322ub72EZXdoY",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790995492492
+        },
+        "deviceId": "37acc1a7-ab1b-4528-a188-1052280b4fe1",
+        "screen": "home"
+      },
+      {
+        "__id": "AcBoNOh1RpL1ttOQz90i",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790926669046
+        },
+        "screen": "home",
+        "deviceId": "f609978b-ad8e-46b3-9a4e-66512805247d"
+      },
+      {
+        "__id": "BRIAnrOFuktyLZhZrhDu",
+        "deviceId": "715c8a44-d94d-4e26-b368-88174da9f485",
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790920368486
+        },
+        "kelas": null
+      },
+      {
+        "__id": "BmUPgfyKtD1zIMRpQOSv",
+        "kelas": null,
+        "deviceId": "63d4a9af-df08-4614-bc1d-b3c9971017b5",
+        "visitedAt": {
+          "__ts": 1790911287066
+        },
+        "screen": "home"
+      },
+      {
+        "__id": "Bso9KdBsAFcAqWxanZqZ",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790911214644
+        },
+        "screen": "home",
+        "deviceId": "63d4a9af-df08-4614-bc1d-b3c9971017b5"
+      },
+      {
+        "__id": "BwXzjlPP6nLcLR3N1VPc",
+        "visitedAt": {
+          "__ts": 1790572228045
+        },
+        "screen": "home",
+        "kelas": null,
+        "deviceId": "096fb8fd-8d42-41d2-9bc1-ee35ea9914b9"
+      },
+      {
+        "__id": "C1vWLC4mrVv1lYFKw3US",
+        "screen": "home",
+        "kelas": null,
+        "deviceId": "4566daf2-6423-4b99-a04d-ae1dbab262bc",
+        "visitedAt": {
+          "__ts": 1790929692174
+        }
+      },
+      {
+        "__id": "CS9UPXoycAg2al8gk9pc",
+        "deviceId": "640877e9-5d95-40ea-a155-861638612471",
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790909305330
+        },
+        "kelas": null
+      },
+      {
+        "__id": "D34ivcnJHlP5rOXnwTW7",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790313130508
+        },
+        "deviceId": "ad9ef810-9eae-4ec8-8c74-ca117b2a6d58",
+        "screen": "home"
+      },
+      {
+        "__id": "D6RORuTJ013dwWVghooU",
+        "screen": "home",
+        "kelas": null,
+        "deviceId": "ef4b3b12-07bd-46a0-9f9f-bd26087ff01d",
+        "visitedAt": {
+          "__ts": 1789949217682
+        }
+      },
+      {
+        "__id": "DS3S6yNTB025qTD0WBz3",
+        "deviceId": "5d0904ed-25c5-4460-ae8b-440820c3e1aa",
+        "visitedAt": {
+          "__ts": 1790919111060
+        },
+        "kelas": null,
+        "screen": "home"
+      },
+      {
+        "__id": "EGj4nUYVADcxvOidhhRf",
+        "deviceId": "b65fdf0b-b2ee-42d6-b9f8-df8456f028f3",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790911699489
+        },
+        "screen": "home"
+      },
+      {
+        "__id": "EWKqtH61dtlnflHVGuqi",
+        "kelas": null,
+        "screen": "home",
+        "deviceId": "640877e9-5d95-40ea-a155-861638612471",
+        "visitedAt": {
+          "__ts": 1790910931165
+        }
+      },
+      {
+        "__id": "EbL7LbG2VsyoxUdE6vvj",
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1789949140449
+        },
+        "kelas": null,
+        "deviceId": "ad705c54-0157-4406-a85e-860e76ac9e88"
+      },
+      {
+        "__id": "EnHsg5PCWKw6eGmzG3Cj",
+        "deviceId": "d42fad10-97fd-4f2e-bfe5-74afc4983487",
+        "kelas": null,
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790313974699
+        }
+      },
+      {
+        "__id": "F3hfMd9j41XZ0gJFaZxi",
+        "kelas": null,
+        "deviceId": "aa44203a-9966-4a74-a2cc-fb4cde4d596a",
+        "visitedAt": {
+          "__ts": 1790914720920
+        },
+        "screen": "home"
+      },
+      {
+        "__id": "F575JsFTPhy1bJf4Zmtr",
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790915914189
+        },
+        "deviceId": "213a36ec-a3fc-4db2-b64b-939923633adf",
+        "kelas": null
+      },
+      {
+        "__id": "Faqq2EwZLafyeOCNddLF",
+        "screen": "home",
+        "kelas": null,
+        "deviceId": "63d4a9af-df08-4614-bc1d-b3c9971017b5",
+        "visitedAt": {
+          "__ts": 1790911162361
+        }
+      },
+      {
+        "__id": "FwPIfDGHp7qwQkVHI1pL",
+        "kelas": null,
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790300336774
+        },
+        "deviceId": "ad705c54-0157-4406-a85e-860e76ac9e88"
+      },
+      {
+        "__id": "G3ngzJY8STO8wuQjhniE",
+        "visitedAt": {
+          "__ts": 1789717492208
+        },
+        "kelas": null,
+        "deviceId": "2b238745-a092-449c-b004-d389c6cb5987",
+        "screen": "home"
+      },
+      {
+        "__id": "G8Rpmcsd2p0jEITTmJDv",
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790940114135
+        },
+        "kelas": null,
+        "deviceId": "f8a83815-961e-467c-99ee-0b1eac759309"
+      },
+      {
+        "__id": "HozzrK7ldmDcmEt4Syiw",
+        "visitedAt": {
+          "__ts": 1790310091373
+        },
+        "deviceId": "verify-anon-ping",
+        "screen": null,
+        "kelas": null
+      },
+      {
+        "__id": "HzeBmLhE2QZd4QUwqwFv",
+        "screen": "home",
+        "deviceId": "63d4a9af-df08-4614-bc1d-b3c9971017b5",
+        "visitedAt": {
+          "__ts": 1790913680987
+        },
+        "kelas": null
+      },
+      {
+        "__id": "IGxc3cmuoC9zZ4ZA5M9T",
+        "deviceId": "ec63f430-438a-4f82-9271-d795e8076d31",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1789706376334
+        },
+        "screen": "home"
+      },
+      {
+        "__id": "IOKmUv7yzsbaNQG1rohm",
+        "deviceId": "32dfc00c-39ca-4d54-ba4e-f96a9114dea2",
+        "kelas": null,
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790938303543
+        }
+      },
+      {
+        "__id": "KWez5m3JrXMUQUmqTVdu",
+        "deviceId": "01c98166-6a30-45d9-b7cd-dc78bb6fb3c8",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790302200624
+        },
+        "screen": "home"
+      },
+      {
+        "__id": "LI7ehyoufFgkrusL4lPV",
+        "visitedAt": {
+          "__ts": 1790907604343
+        },
+        "deviceId": "85d8a50a-a6ec-43b5-9a0c-c75b15f8d5da",
+        "screen": "home",
+        "kelas": null
+      },
+      {
+        "__id": "LW7HEx57GJNye5P9cGEc",
+        "kelas": null,
+        "deviceId": "37acc1a7-ab1b-4528-a188-1052280b4fe1",
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790996081121
+        }
+      },
+      {
+        "__id": "LnKjXg8QpI13JnLGuHsU",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1789783325708
+        },
+        "deviceId": "6e0d3ec2-9556-400a-9185-d16c38601122",
+        "screen": "home"
+      },
+      {
+        "__id": "Lvvcy3NrvX5QrJ3qrh5W",
+        "screen": "home",
+        "deviceId": "096fb8fd-8d42-41d2-9bc1-ee35ea9914b9",
+        "visitedAt": {
+          "__ts": 1790987607180
+        },
+        "kelas": null
+      },
+      {
+        "__id": "Mk9NvAXneMbHGPBxrJVN",
+        "screen": "home",
+        "deviceId": "63d4a9af-df08-4614-bc1d-b3c9971017b5",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790913681270
+        }
+      },
+      {
+        "__id": "MysaG9smWxEItWxk6UOt",
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790949405715
+        },
+        "deviceId": "d9de90f1-3c6a-4d0d-ab5b-82325ac316e5",
+        "kelas": null
+      },
+      {
+        "__id": "NBgAK7peDdXGgpDtDhvi",
+        "visitedAt": {
+          "__ts": 1790922959125
+        },
+        "deviceId": "c426b8d4-9583-408c-89c1-e83d5790bf60",
+        "kelas": null,
+        "screen": "home"
+      },
+      {
+        "__id": "P2v0OikHAwVzwn8hUfeL",
+        "kelas": null,
+        "screen": "home",
+        "deviceId": "4566daf2-6423-4b99-a04d-ae1dbab262bc",
+        "visitedAt": {
+          "__ts": 1790929520724
+        }
+      },
+      {
+        "__id": "PG9HhUX3PNWWByLngAVi",
+        "visitedAt": {
+          "__ts": 1790910201424
+        },
+        "kelas": null,
+        "deviceId": "640877e9-5d95-40ea-a155-861638612471",
+        "screen": "home"
+      },
+      {
+        "__id": "PNAToZTFjukY0GF00LlX",
+        "screen": "home",
+        "deviceId": "ad705c54-0157-4406-a85e-860e76ac9e88",
+        "visitedAt": {
+          "__ts": 1789794131759
+        },
+        "kelas": null
+      },
+      {
+        "__id": "Pg9WKsQ5BhYO7eA7dFy5",
+        "kelas": null,
+        "screen": "home",
+        "deviceId": "9a778ba0-edd3-4178-935e-053fff0eb511",
+        "visitedAt": {
+          "__ts": 1789949251350
+        }
+      },
+      {
+        "__id": "Q3l6CcFJuryCoKoCDZKZ",
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790993146823
+        },
+        "deviceId": "640877e9-5d95-40ea-a155-861638612471",
+        "kelas": null
+      },
+      {
+        "__id": "R34vXOLtuJbbbFWimlDr",
+        "deviceId": "f609978b-ad8e-46b3-9a4e-66512805247d",
+        "kelas": null,
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790993731263
+        }
+      },
+      {
+        "__id": "SQrxvQLWoVAoCsO8XX7O",
+        "kelas": null,
+        "deviceId": "b08b2ce6-c830-4e0d-aed0-e1e86df4e4f9",
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790867331543
+        }
+      },
+      {
+        "__id": "SR8V6sg7Jkeaai7M9otb",
+        "kelas": null,
+        "deviceId": "ef4b3b12-07bd-46a0-9f9f-bd26087ff01d",
+        "visitedAt": {
+          "__ts": 1789783129843
+        },
+        "screen": "home"
+      },
+      {
+        "__id": "Sw5mZu7ZgkFkNKd8YA3F",
+        "screen": "kelas",
+        "deviceId": "cad26a16-f51b-4d65-8c46-1dd142cc0bd4",
+        "kelas": 7,
+        "visitedAt": {
+          "__ts": 1790912875932
+        }
+      },
+      {
+        "__id": "TAvreLcYkPVN6xwdB942",
+        "deviceId": "ad705c54-0157-4406-a85e-860e76ac9e88",
+        "visitedAt": {
+          "__ts": 1789784441705
+        },
+        "screen": "home",
+        "kelas": null
+      },
+      {
+        "__id": "TCBlWnOKF6wrUQio8Uoi",
+        "visitedAt": {
+          "__ts": 1789794208787
+        },
+        "screen": "home",
+        "kelas": null,
+        "deviceId": "ef4b3b12-07bd-46a0-9f9f-bd26087ff01d"
+      },
+      {
+        "__id": "TNlvfcIBHEfoixL9rb1m",
+        "deviceId": "0beabe0a-b8c8-4917-8cfc-c5abb645ed69",
+        "visitedAt": {
+          "__ts": 1789704886312
+        },
+        "screen": "home",
+        "kelas": null
+      },
+      {
+        "__id": "Tcpxwmtk9Pf7YZWvz5va",
+        "screen": "home",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790941001988
+        },
+        "deviceId": "640877e9-5d95-40ea-a155-861638612471"
+      },
+      {
+        "__id": "TogHduVzN2R1vYGcp8tw",
+        "kelas": null,
+        "deviceId": "ce859f5e-d8ff-4c4d-be51-b96815f26767",
+        "visitedAt": {
+          "__ts": 1790911557746
+        },
+        "screen": "home"
+      },
+      {
+        "__id": "TrqxPC5gAjPO1F7qw77D",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790314567762
+        },
+        "screen": "home",
+        "deviceId": "640877e9-5d95-40ea-a155-861638612471"
+      },
+      {
+        "__id": "Tz43RlwrNab4QY6JKkAN",
+        "deviceId": "640877e9-5d95-40ea-a155-861638612471",
+        "visitedAt": {
+          "__ts": 1790951319560
+        },
+        "kelas": null,
+        "screen": "home"
+      },
+      {
+        "__id": "TzMgd0ky4qyJ8DgMhos0",
+        "visitedAt": {
+          "__ts": 1790301735932
+        },
+        "screen": "home",
+        "deviceId": "ef4b3b12-07bd-46a0-9f9f-bd26087ff01d",
+        "kelas": null
+      },
+      {
+        "__id": "VBhsaSSgBlqobaGcBAJJ",
+        "kelas": null,
+        "deviceId": "01b4a845-792d-4bce-ac94-78d97cd3ecb0",
+        "visitedAt": {
+          "__ts": 1791000279298
+        },
+        "screen": "home"
+      },
+      {
+        "__id": "VZJykrSxsKUQiYBVDaPG",
+        "visitedAt": {
+          "__ts": 1790989593288
+        },
+        "deviceId": "d9de90f1-3c6a-4d0d-ab5b-82325ac316e5",
+        "screen": "home",
+        "kelas": null
+      },
+      {
+        "__id": "VsuFrvxvV37SB8pn9dpW",
+        "kelas": null,
+        "screen": "home",
+        "deviceId": "c426b8d4-9583-408c-89c1-e83d5790bf60",
+        "visitedAt": {
+          "__ts": 1790922260177
+        }
+      },
+      {
+        "__id": "VvwJpxkIdljoop1URIil",
+        "kelas": null,
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790935002792
+        },
+        "deviceId": "ecc06d9c-a159-4350-9e8f-a06cc34cfe70"
+      },
+      {
+        "__id": "YOJx9hEFkD59ZmyOkgyh",
+        "kelas": null,
+        "deviceId": "1b02ef41-5374-4e82-b402-b836c9adb8ce",
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790420988324
+        }
+      },
+      {
+        "__id": "Ylz8eHI2g0f5SKh4Ueze",
+        "kelas": null,
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790306196510
+        },
+        "deviceId": "8670df3e-e607-4adc-9cb1-01d6eefe087e"
+      },
+      {
+        "__id": "ZCSvQixwQeR3uKVLnGpA",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790989387985
+        },
+        "deviceId": "d9de90f1-3c6a-4d0d-ab5b-82325ac316e5",
+        "screen": "home"
+      },
+      {
+        "__id": "ZIdVBsrQ1N2cDSsHkMRz",
+        "visitedAt": {
+          "__ts": 1790914176456
+        },
+        "screen": "home",
+        "kelas": null,
+        "deviceId": "cee2154e-1c0c-4fff-9967-1a638392858c"
+      },
+      {
+        "__id": "ZXDpyo11wRkIWtzmPRVV",
+        "deviceId": "aa44203a-9966-4a74-a2cc-fb4cde4d596a",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790914174243
+        },
+        "screen": "home"
+      },
+      {
+        "__id": "bBRqqbQg1wxFjx8VmRzB",
+        "deviceId": "b08b2ce6-c830-4e0d-aed0-e1e86df4e4f9",
+        "screen": "home",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790641361717
+        }
+      },
+      {
+        "__id": "cYEDMdmNTWum9gv5diZ8",
+        "visitedAt": {
+          "__ts": 1790395979541
+        },
+        "screen": "home",
+        "kelas": null,
+        "deviceId": "b08b2ce6-c830-4e0d-aed0-e1e86df4e4f9"
+      },
+      {
+        "__id": "ce6lCT0WApvDZXAAGqPx",
+        "kelas": null,
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790949252591
+        },
+        "deviceId": "d9de90f1-3c6a-4d0d-ab5b-82325ac316e5"
+      },
+      {
+        "__id": "e6BadEyVfDmr50VgCkU1",
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790384904972
+        },
+        "deviceId": "096fb8fd-8d42-41d2-9bc1-ee35ea9914b9",
+        "kelas": null
+      },
+      {
+        "__id": "e9eIKghyPMe2To980UGB",
+        "kelas": null,
+        "deviceId": "18951867-0b35-43ef-ae7a-59c8953a37e6",
+        "visitedAt": {
+          "__ts": 1789704870585
+        },
+        "screen": "home"
+      },
+      {
+        "__id": "ePDHxKacl8gNuq5sBAxd",
+        "deviceId": "1b02ef41-5374-4e82-b402-b836c9adb8ce",
+        "visitedAt": {
+          "__ts": 1790332833417
+        },
+        "screen": "home",
+        "kelas": null
+      },
+      {
+        "__id": "eRG3GnG5lBEdyZoSiekv",
+        "kelas": null,
+        "deviceId": "ef4b3b12-07bd-46a0-9f9f-bd26087ff01d",
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790305857127
+        }
+      },
+      {
+        "__id": "eiNuCFb6uspDROFxyRMW",
+        "screen": null,
+        "kelas": null,
+        "deviceId": "verify-anon-ping",
+        "visitedAt": {
+          "__ts": 1790308671606
+        }
+      },
+      {
+        "__id": "fG10IlQV2ZWXQLYyNWvd",
+        "kelas": null,
+        "deviceId": "verify-anon-ping",
+        "visitedAt": {
+          "__ts": 1791000270643
+        },
+        "screen": null
+      },
+      {
+        "__id": "fm3VmQ23HxKly2BxHezJ",
+        "visitedAt": {
+          "__ts": 1790913812641
+        },
+        "deviceId": "f609978b-ad8e-46b3-9a4e-66512805247d",
+        "kelas": null,
+        "screen": "home"
+      },
+      {
+        "__id": "gVCdx0tui7h5em0bJoco",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790951178499
+        },
+        "screen": "home",
+        "deviceId": "640877e9-5d95-40ea-a155-861638612471"
+      },
+      {
+        "__id": "gpnhMOyX26i3j8XR8wGx",
+        "deviceId": "verify-anon-ping",
+        "kelas": null,
+        "screen": null,
+        "visitedAt": {
+          "__ts": 1791000525186
+        }
+      },
+      {
+        "__id": "hT1YNGZ3W3vEpTnMZYSX",
+        "screen": "home",
+        "deviceId": "640877e9-5d95-40ea-a155-861638612471",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790987460459
+        }
+      },
+      {
+        "__id": "i17BoIAKfEumQ3M8Pm5p",
+        "kelas": null,
+        "screen": "home",
+        "deviceId": "b08b2ce6-c830-4e0d-aed0-e1e86df4e4f9",
+        "visitedAt": {
+          "__ts": 1790986959883
+        }
+      },
+      {
+        "__id": "ieEDBnCc5IwRHbmmTycK",
+        "kelas": null,
+        "deviceId": "e8b0133c-7bec-43cb-ae4d-ad0b84002bfe",
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790930687655
+        }
+      },
+      {
+        "__id": "j4hxTAd12Iq2GTCWPlgq",
+        "kelas": null,
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790910718183
+        },
+        "deviceId": "c426b8d4-9583-408c-89c1-e83d5790bf60"
+      },
+      {
+        "__id": "jEFGy7UgNcKdGi1vY4Vt",
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790913075445
+        },
+        "deviceId": "b19ac2c7-f9af-4661-a85a-cc48903f1f58",
+        "kelas": null
+      },
+      {
+        "__id": "lZMlU7RAEA1M6Zv5rbwu",
+        "visitedAt": {
+          "__ts": 1790940204793
+        },
+        "deviceId": "f8a83815-961e-467c-99ee-0b1eac759309",
+        "screen": "home",
+        "kelas": null
+      },
+      {
+        "__id": "lg3zTFE4fxHLc2Ts60HZ",
+        "kelas": null,
+        "deviceId": "e8b0133c-7bec-43cb-ae4d-ad0b84002bfe",
+        "visitedAt": {
+          "__ts": 1790929900404
+        },
+        "screen": "home"
+      },
+      {
+        "__id": "lxKZHRdZv7mHc5GIuOSl",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790307928389
+        },
+        "deviceId": "verify-anon-ping",
+        "screen": null
+      },
+      {
+        "__id": "m6LLstEKdV2AGY2dbX0o",
+        "deviceId": "c6fbdb10-2c57-4342-87af-6e7bd47be55a",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790313628406
+        },
+        "screen": "home"
+      },
+      {
+        "__id": "mDHWyGf4GX2T930BHqjc",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790913730233
+        },
+        "deviceId": "b65fdf0b-b2ee-42d6-b9f8-df8456f028f3",
+        "screen": "home"
+      },
+      {
+        "__id": "mabFLzAMFr50aMMIYRBy",
+        "kelas": null,
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790314431899
+        },
+        "deviceId": "f0d16fed-1d1f-42b8-b47f-dfc728c07e2d"
+      },
+      {
+        "__id": "ml591SnmHmNSLYA4SpLt",
+        "deviceId": "920980d3-41a5-48ff-89fe-2fb9611b91b0",
+        "kelas": null,
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790308094130
+        }
+      },
+      {
+        "__id": "muqTm61o2WMSkO0dpBXM",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790912226769
+        },
+        "deviceId": "1c7c306e-2bd2-4046-b00a-1f2d98f627f8",
+        "screen": "home"
+      },
+      {
+        "__id": "nm8mPOLHNVy4UfAuR6DW",
+        "kelas": null,
+        "screen": "home",
+        "deviceId": "ef4b3b12-07bd-46a0-9f9f-bd26087ff01d",
+        "visitedAt": {
+          "__ts": 1789718172034
+        }
+      },
+      {
+        "__id": "nu197daBZBy50lg5yju1",
+        "screen": "home",
+        "kelas": null,
+        "deviceId": "5d0904ed-25c5-4460-ae8b-440820c3e1aa",
+        "visitedAt": {
+          "__ts": 1790919026616
+        }
+      },
+      {
+        "__id": "oYh2XVjdzmFiBmI3jdy9",
+        "visitedAt": {
+          "__ts": 1790934981066
+        },
+        "deviceId": "cad26a16-f51b-4d65-8c46-1dd142cc0bd4",
+        "kelas": null,
+        "screen": "home"
+      },
+      {
+        "__id": "pake30oRd7SC8av4W6WZ",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790929547739
+        },
+        "deviceId": "e8b0133c-7bec-43cb-ae4d-ad0b84002bfe",
+        "screen": "home"
+      },
+      {
+        "__id": "q5Za4iiCbehQHSk2MIga",
+        "deviceId": "cee2154e-1c0c-4fff-9967-1a638392858c",
+        "visitedAt": {
+          "__ts": 1790915928135
+        },
+        "screen": "home",
+        "kelas": null
+      },
+      {
+        "__id": "rUeprCBA8NCRWstfMNOD",
+        "screen": "home",
+        "kelas": null,
+        "deviceId": "cee2154e-1c0c-4fff-9967-1a638392858c",
+        "visitedAt": {
+          "__ts": 1790914930361
+        }
+      },
+      {
+        "__id": "rg3p41Z1zEAtlM1fX87L",
+        "screen": "home",
+        "kelas": null,
+        "deviceId": "b08b2ce6-c830-4e0d-aed0-e1e86df4e4f9",
+        "visitedAt": {
+          "__ts": 1790929058766
+        }
+      },
+      {
+        "__id": "rjnpZvNPTh8WtbxLDWFL",
+        "screen": "home",
+        "kelas": null,
+        "deviceId": "ce859f5e-d8ff-4c4d-be51-b96815f26767",
+        "visitedAt": {
+          "__ts": 1790913449774
+        }
+      },
+      {
+        "__id": "sW6hzL1agursBXhCMHxu",
+        "kelas": null,
+        "screen": "home",
+        "deviceId": "b65fdf0b-b2ee-42d6-b9f8-df8456f028f3",
+        "visitedAt": {
+          "__ts": 1790912398457
+        }
+      },
+      {
+        "__id": "sjgzQuS2B7BX3kXh4wwJ",
+        "deviceId": "4566daf2-6423-4b99-a04d-ae1dbab262bc",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790929573773
+        },
+        "screen": "home"
+      },
+      {
+        "__id": "tWNvFysMPIbQaU1nyf7K",
+        "visitedAt": {
+          "__ts": 1790314533114
+        },
+        "deviceId": "c2512e95-6c59-41b1-957f-bb31a17d62e5",
+        "kelas": null,
+        "screen": "home"
+      },
+      {
+        "__id": "tX4xyfwqgq7FQDVNGNwK",
+        "deviceId": "f8a83815-961e-467c-99ee-0b1eac759309",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790940436637
+        },
+        "screen": "home"
+      },
+      {
+        "__id": "uFCJPe0ysMXb0TY0Z3OV",
+        "screen": "home",
+        "deviceId": "ef4b3b12-07bd-46a0-9f9f-bd26087ff01d",
+        "visitedAt": {
+          "__ts": 1790305857127
+        },
+        "kelas": null
+      },
+      {
+        "__id": "uiHJNbq1kaVEl0CqgxnK",
+        "kelas": null,
+        "visitedAt": {
+          "__ts": 1790937674434
+        },
+        "screen": "home",
+        "deviceId": "32dfc00c-39ca-4d54-ba4e-f96a9114dea2"
+      },
+      {
+        "__id": "v2cREce3n9UsqUIMsM3L",
+        "kelas": null,
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790305857127
+        },
+        "deviceId": "ef4b3b12-07bd-46a0-9f9f-bd26087ff01d"
+      },
+      {
+        "__id": "v47DHo7k9PFBtZVwn9f2",
+        "visitedAt": {
+          "__ts": 1790319495523
+        },
+        "kelas": null,
+        "screen": "home",
+        "deviceId": "20f3a14f-1438-4bfa-96b5-c93a6b068270"
+      },
+      {
+        "__id": "vCXuegFPQdIXHYeXQqZR",
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790912012086
+        },
+        "deviceId": "b65fdf0b-b2ee-42d6-b9f8-df8456f028f3",
+        "kelas": null
+      },
+      {
+        "__id": "vmkxOCl9VSMT7BeKoV5B",
+        "visitedAt": {
+          "__ts": 1790930199915
+        },
+        "screen": "home",
+        "deviceId": "b1615f9b-cc69-4007-88a7-e227207780f4",
+        "kelas": null
+      },
+      {
+        "__id": "wiQOD2pJ2A00gScW4r8g",
+        "kelas": null,
+        "deviceId": "94bf5be8-84d3-40fc-8c0c-cfd06c189cc2",
+        "visitedAt": {
+          "__ts": 1790912866812
+        },
+        "screen": "home"
+      },
+      {
+        "__id": "xHxg5zMBIqbxUKYtXALH",
+        "screen": "home",
+        "deviceId": "bd1aad74-5226-4aa6-8760-2723eaa0c1ac",
+        "visitedAt": {
+          "__ts": 1790313337109
+        },
+        "kelas": null
+      },
+      {
+        "__id": "xucLCQcH3x7RYiG0DAzP",
+        "kelas": null,
+        "deviceId": "b08b2ce6-c830-4e0d-aed0-e1e86df4e4f9",
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790910315429
+        }
+      },
+      {
+        "__id": "yAbvWUM4OfJaH0duu7wT",
+        "kelas": null,
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790913680987
+        },
+        "deviceId": "63d4a9af-df08-4614-bc1d-b3c9971017b5"
+      },
+      {
+        "__id": "yXiwsxdZu0cVSq42TdP9",
+        "deviceId": "e6536045-4e9f-4383-8a2d-f64c4c67fa25",
+        "kelas": null,
+        "screen": "home",
+        "visitedAt": {
+          "__ts": 1790998618324
+        }
+      },
+      {
+        "__id": "zJWMink3VElIADnELGzA",
+        "screen": "home",
+        "kelas": null,
+        "deviceId": "640877e9-5d95-40ea-a155-861638612471",
+        "visitedAt": {
+          "__ts": 1790929284908
+        }
+      },
+      {
+        "__id": "zsI5dKOY9nGEzDgwvS8u",
+        "visitedAt": {
+          "__ts": 1790912827049
+        },
+        "deviceId": "1c7c306e-2bd2-4046-b00a-1f2d98f627f8",
+        "screen": "home",
+        "kelas": null
+      }
+    ],
+    "kkm": [],
+    "resetLog": [
+      {
+        "__id": "2AC8F5D8ZlNR2UtaeWXU",
+        "materi": "Latihan: Latihan — Bilangan Bulat",
+        "studentKelas": "7A",
+        "deletedCount": 1,
+        "studentName": "Hafidz",
+        "guruEmail": "guru@duniamatematika.id",
+        "action": "reset",
+        "resetAt": {
+          "__ts": 1790909757467
+        }
+      },
+      {
+        "__id": "L8MW7hMrSLXuZK6328xx",
+        "studentKelas": "7",
+        "deletedCount": 1,
+        "materi": "Latihan: Latihan Operasi Bilangan Bulat",
+        "studentName": "Dian",
+        "guruEmail": "guru@duniamatematika.id",
+        "resetAt": {
+          "__ts": 1790910158189
+        },
+        "action": "reset"
+      },
+      {
+        "__id": "hDBZ4dE3FSh41rQ6oekT",
+        "action": "reset",
+        "materi": "Latihan: Latihan Operasi Bilangan Bulat",
+        "resetAt": {
+          "__ts": 1790909757467
+        },
+        "guruEmail": "guru@duniamatematika.id",
+        "studentName": "dian",
+        "deletedCount": 1,
+        "studentKelas": "7"
+      },
+      {
+        "__id": "yjeMuOXTPmQHmpFO7Gr8",
+        "guruEmail": "guru@duniamatematika.id",
+        "resetAt": {
+          "__ts": 1790909757467
+        },
+        "action": "reset",
+        "studentName": "Eka",
+        "deletedCount": 2,
+        "studentKelas": "7A",
+        "materi": "Latihan: Latihan — Bilangan Bulat"
+      }
+    ],
+    "appMeta": [
+      {
+        "__id": "seed",
+        "seededAt": {
+          "__ts": 1790306380581
+        },
+        "version": 1,
+        "source": "migrasi-sqlite"
+      }
+    ],
+    "kelasSettings": {
+      "__error": "permission-denied"
+    },
+    "dokumenGuru": {
+      "__error": "permission-denied"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Termometer menunjukkan suhu di bawah 0°C saat bersalju — contoh bilangan bulat negatif di kehidupan nyata.

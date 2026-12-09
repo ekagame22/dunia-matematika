@@ -1,0 +1,30 @@
+(server dev 3100)
+LOLOS halaman #/kelas/7 termuat (HTTP 200) — status 200
+LOLOS [375] halaman kelas tanpa gulir horizontal — scrollWidth 360
+LOLOS [375] pil tindakan di kartu latihan siswa — Mulai 78x36
+LOLOS [375] "Cara Mengerjakan" tertutup secara bawaan — tinggi 80px
+LOLOS [375] "Cara Mengerjakan" tetap bisa dibuka — tinggi 510px
+LOLOS halaman #/ termuat (HTTP 200) — status 200
+LOLOS [375] lencana hero satu baris — tinggi 26px (satu baris = 26px; dua baris ≈ 42px)
+LOLOS [375] lencana hero tidak melewati tepi kanan — kanan 336 / 375
+LOLOS halaman #/guru termuat (HTTP 200) — status 200
+LOLOS [375] gradasi petunjuk tampil karena ada tab tersembunyi — 4 tab tersembunyi; wadah 767/360; anak nav 3, terakhir "pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradi", posisi nav sticky
+LOLOS [375] tab "Pengaturan" masuk layar setelah dipilih
+LOLOS [375] memilih tab tidak menggulir halaman — scrollY 0
+LOLOS [375] gradasi hilang saat semua tab sudah terlihat
+LOLOS [375] semua tombol tab Materi ≥ 24px — pratinjau 24px (min-height 24px, dalam main: true)
+LOLOS halaman #/kelas/7/materi/cmu6e5ugv0000oif005431yva termuat (HTTP 200) — status 200
+LOLOS [375] tombol "Salin tautan" utuh & tanpa gulir horizontal — 128x36, scrollWidth 360
+LOLOS halaman #/kelas/7 termuat (HTTP 200) — status 200
+LOLOS [1440] pil tindakan di kartu latihan siswa — Mulai 78x36
+LOLOS [1440] "Cara Mengerjakan" tertutup secara bawaan — tinggi 64px
+LOLOS halaman #/ termuat (HTTP 200) — status 200
+LOLOS [1440] lencana hero satu baris — tinggi 26px (satu baris = 26px; dua baris ≈ 42px)
+LOLOS [1440] lencana hero tidak melewati tepi kanan — kanan 456 / 1440
+LOLOS halaman #/guru termuat (HTTP 200) — status 200
+LOLOS [1440] tidak ada tab tersembunyi & tanpa gradasi
+LOLOS [1440] semua tombol tab Materi ≥ 24px — pratinjau 24px (min-height 24px, dalam main: true)
+LOLOS halaman #/kelas/7/materi/cmu6e5ugv0000oif005431yva termuat (HTTP 200) — status 200
+LOLOS [1440] tombol "Salin tautan" utuh & tanpa gulir horizontal — 128x36, scrollWidth 1425
+
+27/27 pemeriksaan lulus

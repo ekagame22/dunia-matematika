@@ -1,0 +1,29 @@
+(server dev 3100)
+LOLOS halaman #/ termuat (HTTP 200) — status 200
+LOLOS [375] penanda View Transition terpasang di <html>
+LOLOS [375] skrip identitytoolkit (Google Auth) tidak diminta di beranda — 0 permintaan
+LOLOS [375] tidak ada View Transition saat muat halaman pertama — startViewTransition dipanggil 0x
+LOLOS [375] daftar materi beranda tampil (Firestore malas tetap jalan)
+LOLOS [375] judul hero 36px (tipe fluida, titik bawah) — 36.0px
+LOLOS [375] tanpa error konsol di beranda — 0
+LOLOS [375] klik "Cara Pakai" → View Transition dijalankan — startViewTransition 2x, hash #/panduan
+LOLOS [375] layar panduan terbuka & halaman di atas — scrollY 0
+LOLOS [375] layar panduan berisi konten panduan — Panduan Belajar  Dunia Matematika · SMP Kelas 7–9  PANDUAN S
+LOLOS [375] garis progres baca hadir di layar panduan
+LOLOS [375] progres baca terisi saat digulir (scroll-driven animation) — scaleX 0.60
+LOLOS [375] tanpa error konsol setelah navigasi — 0
+LOLOS [375] tombol kembali → View Transition dijalankan lagi — startViewTransition 3x
+LOLOS [375] kembali ke beranda: gulir di atas & tanpa garis progres — scrollY 0
+LOLOS halaman #/ termuat (HTTP 200) — status 200
+LOLOS [375 gerak-minim] penanda VT tidak dipasang
+LOLOS [375 gerak-minim] fade layar dinonaktifkan browser (aturan @media) — lb-screen-in
+LOLOS [375 gerak-minim] navigasi tanpa View Transition navigasi (≤1 reveal, animasi dimatikan CSS) — startViewTransition 1x
+LOLOS [375 gerak-minim] tanpa error konsol — 0
+LOLOS halaman #/ termuat (HTTP 200) — status 200
+LOLOS [768] judul hero 60px (tipe fluida) — 60.0px
+LOLOS [768] beranda tanpa gulir horizontal — scrollWidth 753
+LOLOS halaman #/ termuat (HTTP 200) — status 200
+LOLOS [1440] judul hero 70.4px (tipe fluida) — 70.4px
+LOLOS [1440] beranda tanpa gulir horizontal — scrollWidth 1425
+
+HASIL: 26/26 lolos

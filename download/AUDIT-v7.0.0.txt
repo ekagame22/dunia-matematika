@@ -1,0 +1,88 @@
+Audit v7.0.0 (audit-v600.mjs) — setiap baris: run, overflow (negatif = aman), kontrasGAGAL, teks<12px, a11y, konsol/pageerror/permintaan gagal
+
+### v7-akhir-375
+[home-375|light] run=34 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[kelas7-375|light] run=31 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[kelas8-375|light] run=21 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[kelas9-375|light] run=31 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[panduan-375|light] run=131 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[analisa-375|light] run=246 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[guru-login-375|light] run=12 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[guru-nilai-375|light] run=244 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[guru-generateai-375|light] run=31 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-materi-375|light] run=26 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-latihan-375|light] run=36 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-analisabutir-375|light] run=238 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-statistik-375|light] run=88 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-pengaturan-375|light] run=29 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[home-375|dark] run=34 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[kelas7-375|dark] run=31 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[kelas8-375|dark] run=21 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[kelas9-375|dark] run=31 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[panduan-375|dark] run=131 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[analisa-375|dark] run=246 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[guru-login-375|dark] run=12 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[guru-nilai-375|dark] run=14 overflow=-15 kontrasGAGAL=1(1 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-generateai-375|dark] run=31 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-materi-375|dark] run=26 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-latihan-375|dark] run=36 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-analisabutir-375|dark] run=238 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-statistik-375|dark] run=88 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-pengaturan-375|dark] run=29 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+exit 0
+
+### v7-akhir-768
+[home-768|light] run=36 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[kelas7-768|light] run=31 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[kelas8-768|light] run=21 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[kelas9-768|light] run=31 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[panduan-768|light] run=131 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[analisa-768|light] run=247 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[guru-login-768|light] run=12 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[guru-nilai-768|light] run=251 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[guru-generateai-768|light] run=32 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-materi-768|light] run=27 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-latihan-768|light] run=37 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-analisabutir-768|light] run=239 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-statistik-768|light] run=86 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-pengaturan-768|light] run=30 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+
+### v7-akhir-1440
+[home-1440|light] run=36 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[kelas7-1440|light] run=31 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[kelas8-1440|light] run=21 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[kelas9-1440|light] run=31 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[panduan-1440|light] run=131 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[analisa-1440|light] run=247 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[guru-login-1440|light] run=10 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[guru-nilai-1440|light] run=251 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[guru-generateai-1440|light] run=32 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-materi-1440|light] run=27 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-latihan-1440|light] run=37 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-analisabutir-1440|light] run=239 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-statistik-1440|light] run=86 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-pengaturan-1440|light] run=30 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[home-1440|dark] run=36 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[kelas7-1440|dark] run=31 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[kelas8-1440|dark] run=21 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[kelas9-1440|dark] run=31 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[panduan-1440|dark] run=131 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[analisa-1440|dark] run=247 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[guru-login-1440|dark] run=10 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[guru-nilai-1440|dark] run=239 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-generateai-1440|dark] run=32 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-materi-1440|dark] run=27 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-latihan-1440|dark] run=37 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-analisabutir-1440|dark] run=239 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-statistik-1440|dark] run=86 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-pengaturan-1440|dark] run=30 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+exit 0
+
+### v7-ulang-nilai (audit ulang panel guru 375px gelap tanpa beban paralel — pembanding untuk 1 run “Ekspor”)
+[guru-nilai-375|dark] run=244 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=1
+[guru-generateai-375|dark] run=31 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-materi-375|dark] run=26 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-latihan-375|dark] run=36 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-analisabutir-375|dark] run=238 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-statistik-375|dark] run=88 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-pengaturan-375|dark] run=29 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0

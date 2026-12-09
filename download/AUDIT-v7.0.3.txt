@@ -1,0 +1,98 @@
+[home-375|light] run=34 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[kelas7-375|light] run=31 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[kelas8-375|light] run=21 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[kelas9-375|light] run=31 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[panduan-375|light] run=131 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[analisa-375|light] run=246 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-login-375|light] run=12 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-nilai-375|light] run=244 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-generateai-375|light] run=31 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-materi-375|light] run=26 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-latihan-375|light] run=36 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-analisabutir-375|light] run=238 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-statistik-375|light] run=88 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-pengaturan-375|light] run=29 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[home-375|dark] run=34 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[kelas7-375|dark] run=31 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[kelas8-375|dark] run=21 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[kelas9-375|dark] run=31 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[panduan-375|dark] run=131 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[analisa-375|dark] run=246 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-login-375|dark] run=12 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-nilai-375|dark] run=244 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-generateai-375|dark] run=31 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-materi-375|dark] run=26 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-latihan-375|dark] run=36 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-analisabutir-375|dark] run=238 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-statistik-375|dark] run=88 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-pengaturan-375|dark] run=29 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[home-1440|light] run=36 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[kelas7-1440|light] run=31 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[kelas8-1440|light] run=21 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[kelas9-1440|light] run=31 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[panduan-1440|light] run=131 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[analisa-1440|light] run=247 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-login-1440|light] run=10 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-nilai-1440|light] run=251 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-generateai-1440|light] run=32 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-materi-1440|light] run=27 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-latihan-1440|light] run=37 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-analisabutir-1440|light] run=239 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-statistik-1440|light] run=86 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-pengaturan-1440|light] run=30 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[home-1440|dark] run=36 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[kelas7-1440|dark] run=31 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[kelas8-1440|dark] run=21 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[kelas9-1440|dark] run=31 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[panduan-1440|dark] run=131 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[analisa-1440|dark] run=247 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-login-1440|dark] run=10 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-nilai-1440|dark] run=15 overflow=-15 kontrasGAGAL=1(1 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-generateai-1440|dark] run=32 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-materi-1440|dark] run=27 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-latihan-1440|dark] run=37 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-analisabutir-1440|dark] run=239 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-statistik-1440|dark] run=86 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+[guru-pengaturan-1440|dark] run=30 overflow=-15 kontrasGAGAL=0(0 kombinasi) teks<12px=0 a11y(nama=0 label=0 imgAlt=0 idGanda=0 lompatJudul=0) tertempeli=12 console/pageerr/req=0
+
+════════ RINGKASAN AUDIT v6.0 ════════
+Layar diukur: 56 · gagal muat: 0
+
+KONTRAS: 1 run teks gagal (1 kombinasi warna unik). Teratas:
+     1x  #757d8a di #0f1725 = 4.32:1  [guru-nilai-1440]  "Ekspor Nilai"  <span.hidden.sm:inline>
+
+TEKS < 12px menurut ukuran:
+
+TOKEN warnaTeks: 56 variasi — #9dabc2(493) · #48566e(459) · #374357(400) · #b6c2d5(332) · #dbe3ee(288) · #283343(267) · #5d6c83(263) · #0f1725(226) · #edf1f6(226) · #ffffff(177) · #8493ab(170) · #1565c0(166) · #1a2331(136) · #64b5f6(130)
+
+TOKEN ukuran: 12 variasi — 12(2542) · 13(829) · 14(496) · 15(462) · 16(145) · 18(66) · 20(18) · 24(8) · 30.0575(4) · 44(4) · 36.0325(2) · 70.4(2)
+
+TOKEN font: 3 variasi — Inter(4482) · Geist Mono(84) · Plus Jakarta Sans(12)
+
+TOKEN berat: 5 variasi — 600(2972) · 700(978) · 500(316) · 400(244) · 800(68)
+
+TOKEN latar: 73 variasi — #ffffff(358) · #0f1725(196) · #1a2331(170) · #bbdefb(112) · #edf1f6(106) · #dcf0fc(84) · #2196f3(68) · #e9eff7(60) · #1976d2(56) · #283343(54) · #f1f6fc(52) · #072a5c(52) · #07295d(52) · #0a2a43(40)
+
+TOKEN border: 53 variasi — #1a2331 1px solid(263) · #dbe3ee 1px solid(157) · #edf1f6 1px solid(110) · #dbe3ed 1px solid(74) · #283343 1px solid(50) · #1b2330 1px solid(30) · #283343 2px solid(26) · #dbe3ee 2px solid(24) · #c9d5e5 1px solid(18) · #556a90 1px solid(18) · #64b5f6 1px solid(16) · #000000 1px solid(12) · #c3cddc 1px solid(12) · #c3cddc 2px dashed(12)
+
+TOKEN radius: 7 variasi — 16px(1536) · 3.35544e+07px(644) · 10px(168) · 12px(120) · 4px(80) · 3px(12) · 9999px(4)
+
+TOKEN bayangan: 5 variasi — rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0(136) · rgba(16, 42, 92, 0.08) 0px 4px 8px -4px, rgba(16, 42, 92, 0.18) 0px 16px 36px -10px(56) · rgba(16, 42, 92, 0.08) 0px 2px 4px -2px, rgba(16, 42, 92, 0.14) 0px 8px 20px -6px(12) · rgba(16, 42, 92, 0.06) 0px 1px 2px 0px, rgba(16, 42, 92, 0.22) 0px 8px 18px -10px(6) · rgba(0, 0, 0, 0.4) 0px 1px 2px 0px, rgba(0, 0, 0, 0.5) 0px 8px 18px -10px(6)
+
+A11Y:
+  kontrol tanpa nama aksesibel: 0
+  input tanpa label: 0
+  input bernama lewat placeholder saja: 0
+  gambar tanpa alt: 0
+  id ganda: 0
+  lompatan tingkat judul: 0
+  target sentuh < 24px (viewport ≤ 480): 0 · 24–32px: 58
+  jumlah H1 ≠ 1: tidak ada
+  kelas tertempeli di DOM: ADA → skip-link · anim-screen · min-h-dvh · overflow-x-clip · top-0 · overflow-hidden · -top-6 · anim-drop-in · wrap-app · gap-2
+
+KONSOL / JARINGAN / OVERFLOW:
+  bersih — 0 error/warning console, 0 request gagal
+  overflow: 0 layar
+
+Rincian lengkap: /tmp/audit-v703/hasil.json
+audit exit 0

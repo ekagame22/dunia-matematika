@@ -1,0 +1,431 @@
+{
+ "judul": "Fixture Uji Analisa Butir",
+ "soal": [
+  {
+   "no": 1,
+   "jenis": "pg",
+   "kunci": "C",
+   "jumlahOpsi": 4,
+   "skorMaks": 1,
+   "teks": "Operasi bilangan bulat"
+  },
+  {
+   "no": 2,
+   "jenis": "pg",
+   "kunci": "A",
+   "jumlahOpsi": 4,
+   "skorMaks": 1,
+   "teks": "Pecahan senilai"
+  },
+  {
+   "no": 3,
+   "jenis": "pg",
+   "kunci": "D",
+   "jumlahOpsi": 4,
+   "skorMaks": 1,
+   "teks": "Himpunan"
+  },
+  {
+   "no": 4,
+   "jenis": "pg",
+   "kunci": "B",
+   "jumlahOpsi": 4,
+   "skorMaks": 1,
+   "teks": "Soal jebakan (uji negatif)"
+  },
+  {
+   "no": 5,
+   "jenis": "bs",
+   "kunci": "B",
+   "skorMaks": 1,
+   "teks": "Benar salah pecahan"
+  },
+  {
+   "no": 6,
+   "jenis": "esai",
+   "kunci": null,
+   "skorMaks": 5,
+   "teks": "Uraian FPB/KPK"
+  }
+ ],
+ "siswa": [
+  {
+   "nama": "Siswa Uji 01",
+   "kelas": "7-A",
+   "jawaban": [
+    "A",
+    "B",
+    "C",
+    "B",
+    "S",
+    1
+   ]
+  },
+  {
+   "nama": "Siswa Uji 02",
+   "kelas": "7-B",
+   "jawaban": [
+    "D",
+    "B",
+    "A",
+    "B",
+    "B",
+    0
+   ]
+  },
+  {
+   "nama": "Siswa Uji 03",
+   "kelas": "7-C",
+   "jawaban": [
+    "C",
+    "D",
+    "B",
+    "B",
+    "S",
+    2
+   ]
+  },
+  {
+   "nama": "Siswa Uji 04",
+   "kelas": "7-A",
+   "jawaban": [
+    "C",
+    "D",
+    "B",
+    "B",
+    "S",
+    2
+   ]
+  },
+  {
+   "nama": "Siswa Uji 05",
+   "kelas": "7-B",
+   "jawaban": [
+    "C",
+    "A",
+    "B",
+    "A",
+    "S",
+    0
+   ]
+  },
+  {
+   "nama": "Siswa Uji 06",
+   "kelas": "7-C",
+   "jawaban": [
+    "B",
+    "A",
+    "C",
+    "C",
+    "S",
+    1
+   ]
+  },
+  {
+   "nama": "Siswa Uji 07",
+   "kelas": "7-A",
+   "jawaban": [
+    "A",
+    "C",
+    "A",
+    "C",
+    "B",
+    2
+   ]
+  },
+  {
+   "nama": "Siswa Uji 08",
+   "kelas": "7-B",
+   "jawaban": [
+    "B",
+    "A",
+    "C",
+    "B",
+    "S",
+    2
+   ]
+  },
+  {
+   "nama": "Siswa Uji 09",
+   "kelas": "7-C",
+   "jawaban": [
+    "D",
+    "D",
+    "A",
+    "C",
+    "S",
+    2
+   ]
+  },
+  {
+   "nama": "Siswa Uji 10",
+   "kelas": "7-A",
+   "jawaban": [
+    "C",
+    "D",
+    "A",
+    "B",
+    "B",
+    2
+   ]
+  },
+  {
+   "nama": "Siswa Uji 11",
+   "kelas": "7-B",
+   "jawaban": [
+    "C",
+    "A",
+    "D",
+    "D",
+    "B",
+    4
+   ]
+  },
+  {
+   "nama": "Siswa Uji 12",
+   "kelas": "7-C",
+   "jawaban": [
+    "C",
+    "A",
+    "B",
+    "B",
+    "B",
+    4
+   ]
+  },
+  {
+   "nama": "Siswa Uji 13",
+   "kelas": "7-A",
+   "jawaban": [
+    "D",
+    "A",
+    "C",
+    "A",
+    "S",
+    3
+   ]
+  },
+  {
+   "nama": "Siswa Uji 14",
+   "kelas": "7-B",
+   "jawaban": [
+    "C",
+    "A",
+    "A",
+    "A",
+    "S",
+    4
+   ]
+  },
+  {
+   "nama": "Siswa Uji 15",
+   "kelas": "7-C",
+   "jawaban": [
+    "C",
+    "A",
+    "D",
+    "D",
+    "B",
+    4
+   ]
+  },
+  {
+   "nama": "Siswa Uji 16",
+   "kelas": "7-A",
+   "jawaban": [
+    "C",
+    "D",
+    "C",
+    "C",
+    "S",
+    3
+   ]
+  },
+  {
+   "nama": "Siswa Uji 17",
+   "kelas": "7-B",
+   "jawaban": [
+    "C",
+    "A",
+    "D",
+    "D",
+    "S",
+    4
+   ]
+  },
+  {
+   "nama": "Siswa Uji 18",
+   "kelas": "7-C",
+   "jawaban": [
+    "C",
+    "A",
+    "D",
+    "D",
+    "B",
+    3
+   ]
+  },
+  {
+   "nama": "Siswa Uji 19",
+   "kelas": "7-A",
+   "jawaban": [
+    "C",
+    "A",
+    "D",
+    "D",
+    "S",
+    5
+   ]
+  },
+  {
+   "nama": "Siswa Uji 20",
+   "kelas": "7-B",
+   "jawaban": [
+    "C",
+    "D",
+    "D",
+    "C",
+    "S",
+    4
+   ]
+  }
+ ],
+ "expected": {
+  "jumlahSiswa": 20,
+  "jumlahSoal": 6,
+  "ukuranKelompok": 5,
+  "rTabel": 0.444,
+  "reliabilitas": 0.455,
+  "metode": "Cronbach's Alpha",
+  "butir": [
+   {
+    "no": 1,
+    "p": 0.65,
+    "dp": 0.8,
+    "r": 0.687,
+    "kesukaran": "Sedang",
+    "dayaPembeda": "Sangat Baik",
+    "pengecoh": {
+     "A": {
+      "jumlah": 2,
+      "persen": 10.0
+     },
+     "B": {
+      "jumlah": 2,
+      "persen": 10.0
+     },
+     "C": {
+      "jumlah": 13,
+      "persen": 65.0
+     },
+     "D": {
+      "jumlah": 3,
+      "persen": 15.0
+     }
+    },
+    "jumlahBenar": 13
+   },
+   {
+    "no": 2,
+    "p": 0.55,
+    "dp": 0.6,
+    "r": 0.505,
+    "kesukaran": "Sedang",
+    "dayaPembeda": "Baik",
+    "pengecoh": {
+     "A": {
+      "jumlah": 11,
+      "persen": 55.0
+     },
+     "B": {
+      "jumlah": 2,
+      "persen": 10.0
+     },
+     "C": {
+      "jumlah": 1,
+      "persen": 5.0
+     },
+     "D": {
+      "jumlah": 6,
+      "persen": 30.0
+     }
+    },
+    "jumlahBenar": 11
+   },
+   {
+    "no": 3,
+    "p": 0.3,
+    "dp": 0.8,
+    "r": 0.745,
+    "kesukaran": "Sedang",
+    "dayaPembeda": "Sangat Baik",
+    "pengecoh": {
+     "A": {
+      "jumlah": 5,
+      "persen": 25.0
+     },
+     "B": {
+      "jumlah": 4,
+      "persen": 20.0
+     },
+     "C": {
+      "jumlah": 5,
+      "persen": 25.0
+     },
+     "D": {
+      "jumlah": 6,
+      "persen": 30.0
+     }
+    },
+    "jumlahBenar": 6
+   },
+   {
+    "no": 4,
+    "p": 0.35,
+    "dp": -0.2,
+    "r": -0.217,
+    "kesukaran": "Sedang",
+    "dayaPembeda": "Negatif",
+    "pengecoh": {
+     "A": {
+      "jumlah": 3,
+      "persen": 15.0
+     },
+     "B": {
+      "jumlah": 7,
+      "persen": 35.0
+     },
+     "C": {
+      "jumlah": 5,
+      "persen": 25.0
+     },
+     "D": {
+      "jumlah": 5,
+      "persen": 25.0
+     }
+    },
+    "jumlahBenar": 7
+   },
+   {
+    "no": 5,
+    "p": 0.35,
+    "dp": 0.4,
+    "r": 0.348,
+    "kesukaran": "Sedang",
+    "dayaPembeda": "Cukup",
+    "pengecoh": {},
+    "jumlahBenar": 7
+   },
+   {
+    "no": 6,
+    "p": 0.52,
+    "dp": 0.68,
+    "r": 0.893,
+    "kesukaran": "Sedang",
+    "dayaPembeda": "Sangat Baik",
+    "pengecoh": {},
+    "jumlahBenar": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,176 @@
+rules_version = '2';
+
+// ============================================================
+// DUNIA MATEMATIKA — Firestore Security Rules (diperketat)
+// ============================================================
+// Model keamanan:
+//  • SISWA (tanpa login) : membaca materi/latihan/KKM, mengirim
+//    hasil pengerjaan (attempts) + penghitung pengerjaannya
+//    sendiri (attemptState).
+//  • GURU (login Firebase Auth, email dipatok): membaca nilai
+//    siswa & statistik, mengubah materi/latihan/KKM, atur ulang
+//    kesempatan, hapus data.
+//  • Akun email lain yang mendaftar sendiri TIDAK BISA menulis
+//    (write dipatok ke email guru utama di bawah).
+//
+// PENGUATAN vs versi lama:
+//  • attempts  : field terpatok (hasOnly) + batas ukuran/rentang
+//    nilai + correct tidak boleh melebihi total + finishedAt
+//    wajib timestamp — mencegah sampah/penyalahgunaan field.
+//  • attemptState : hanya count/best/updatedAt yang boleh berubah
+//    (identitas latihan/scope/nama/kelas terkunci), count tidak
+//    boleh MENGURANGI (anti buka-batasan sendiri), best 0–100.
+//  • v3.2: koleksi VISITS DIPENSIUNKAN: CREATE DITOLAK total
+//    (pelacakan kunjungan berhenti — aplikasi tak lagi menulis).
+//    Guru tetap boleh MEMBACA/MENGHAPUS sisa data lama lewat
+//    skrip scripts/hapus-visits-firestore.mjs (pembersihan sekali).
+//
+// Cara pasang: Firebase Console → Firestore Database → Rules →
+// tempel seluruh isi file ini → Publish. (Lihat FIREBASE-SETUP.md)
+// ============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Akun guru utama — email dipatok: pendaftaran akun baru
+    // tidak pernah mendapat hak tulis.
+    function isGuru() {
+      return request.auth != null
+        && request.auth.token.email == 'guru@duniamatematika.id';
+    }
+
+    // ---------- MATERI ----------
+    // Publik dibaca (siswa belajar); hanya guru yang menulis.
+    match /materi/{id} {
+      allow read: if true;
+      allow write: if isGuru();
+    }
+
+    // ---------- LATIHAN / ULANGAN ----------
+    // Publik dibaca (siswa mengerjakan); hanya guru yang menulis.
+    match /latihan/{id} {
+      allow read: if true;
+      allow write: if isGuru();
+    }
+
+    // ---------- KKM per kelas ----------
+    match /kkm/{kelas} {
+      allow read: if true;
+      allow write: if isGuru();
+    }
+
+    // ---------- Marker auto-seed & pengaturan aplikasi ----------
+    match /appMeta/{id} {
+      allow read: if true;
+      allow write: if isGuru();
+    }
+
+    // ---------- Penghitung pengerjaan (batas 2x / 1x) ----------
+    // Publik dibaca & dibuat/diperbarui siswa — NAMUN terkunci:
+    // identitas dokumen (latihanId/scope/nama/kelas) tidak boleh
+    // diubah, hanya penghitung yang boleh NAIK (anti-rollback),
+    // dan best dibatasi 0–100. Guru bebas (atur ulang/rebuild).
+    //
+    // v3.14.1 PENGUATAN PRIVASI: read dipecah — hanya GET (baca satu
+    // dokumen ber-ID yang diketahui klien) yang publik. LIST (kueri
+    // rentang) hanya guru — tanpa ini siapa pun dengan config publik
+    // bisa meng-enumerasi NAMA + KELAS + NILAI TERBAIK seluruh siswa.
+    // v3.14.1: field lastAttemptId (idempotensi penghitung — mencegah
+    // kirim ulang antrian menaikkan count dua kali).
+    match /attemptState/{id} {
+      allow get: if true;
+      allow list: if isGuru();
+      allow create: if request.resource.data.keys()
+                      .hasOnly(['latihanId','count','best','updatedAt','scope','name','kelas','lastAttemptId'])
+                    && request.resource.data.latihanId is string
+                    && request.resource.data.latihanId.size() >= 1
+                    && request.resource.data.count is number
+                    && request.resource.data.count >= 0
+                    && request.resource.data.count <= 50
+                    && request.resource.data.best is number
+                    && request.resource.data.best >= 0
+                    && request.resource.data.best <= 100
+                    && request.resource.data.scope in ['name', 'device']
+                    && (request.resource.data.lastAttemptId is string
+                        || request.resource.data.lastAttemptId == null);
+      allow update: if isGuru()
+                    || (
+                      request.resource.data.diff(resource.data).affectedKeys()
+                        .hasOnly(['count','best','updatedAt','lastAttemptId'])
+                      && request.resource.data.count is number
+                      && request.resource.data.count >= resource.data.count
+                      && request.resource.data.count <= 50
+                      && request.resource.data.best is number
+                      && request.resource.data.best >= resource.data.best
+                      && request.resource.data.best <= 100
+                      && (request.resource.data.lastAttemptId is string
+                          || request.resource.data.lastAttemptId == null)
+                    );
+      allow delete: if isGuru();
+    }
+
+    // ---------- NILAI SISWA (privasi) ----------
+    // Siswa hanya MENAMBAH hasil pengerjaan (field terkunci &
+    // tervalidasi); membaca/mengubah/menghapus hanya guru.
+    match /attempts/{id} {
+      allow create: if request.resource.data.keys()
+                      .hasOnly(['latihanId','studentName','studentKelas','deviceId',
+                                'score','correct','total','durationMin','answers','finishedAt'])
+                    && request.resource.data.latihanId is string
+                    && request.resource.data.latihanId.size() >= 1
+                    && request.resource.data.latihanId.size() <= 128
+                    && request.resource.data.studentName is string
+                    && request.resource.data.studentName.size() >= 2
+                    && request.resource.data.studentName.size() <= 60
+                    && request.resource.data.studentKelas is string
+                    && request.resource.data.studentKelas.size() >= 1
+                    && request.resource.data.studentKelas.size() <= 20
+                    && (request.resource.data.deviceId == null
+                        || (request.resource.data.deviceId is string
+                            && request.resource.data.deviceId.size() <= 64))
+                    && request.resource.data.score is number
+                    && request.resource.data.score >= 0
+                    && request.resource.data.score <= 100
+                    && request.resource.data.correct is number
+                    && request.resource.data.correct >= 0
+                    && request.resource.data.correct <= 25
+                    && request.resource.data.total is number
+                    && request.resource.data.total >= 1
+                    && request.resource.data.total <= 25
+                    && request.resource.data.correct <= request.resource.data.total
+                    && (request.resource.data.durationMin == null
+                        || (request.resource.data.durationMin is number
+                            && request.resource.data.durationMin >= 0
+                            && request.resource.data.durationMin <= 600))
+                    && request.resource.data.answers is string
+                    && request.resource.data.answers.size() <= 10000
+                    && request.resource.data.finishedAt is timestamp;
+      allow read, update, delete: if isGuru();
+    }
+
+    // ---------- SISA DATA KUNJUNGAN (v3.2 — pensiun) ----------
+    // CREATE/UPDATE DITOLAK: aplikasi berhenti melacak akses.
+    // Guru hanya boleh membaca & menghapus sisa dokumen lama
+    // (pembersihan lewat scripts/hapus-visits-firestore.mjs).
+    match /visits/{id} {
+      allow read, delete: if isGuru();
+    }
+
+    // ---------- LOG ATUR ULANG KESEMPATAN ----------
+    match /resetLog/{id} {
+      allow read, write: if isGuru();
+    }
+
+    // ---------- PENGATURAN KELAS (jumlah siswa + roster) ----------
+    // Hanya guru: acuan statistik monitoring ("belum mengerjakan").
+    match /kelasSettings/{id} {
+      allow read, write: if isGuru();
+    }
+
+    // ---------- CUSTOM DOKUMEN + TANDA TANGAN GURU ----------
+    // Dokumen administrasi (identitas sekolah, ttd base64) — privat guru.
+    match /dokumenGuru/{id} {
+      allow read, write: if isGuru();
+    }
+  }
+}

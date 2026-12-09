@@ -1,0 +1,53 @@
+OK    404: #/kelas/12 menampilkan layar "Halaman tidak ditemukan"  — "Halaman tidak ditemukan"
+OK    404: alamat yang salah tetap di bilah alamat (bisa diperiksa pengguna)
+OK    404: judul tab dokumen ikut berubah  — Halaman tidak ditemukan · Dunia Matematika
+OK    404: tombol "Ke Beranda" pulang ke beranda  — "DUNIA MATEMATIKA"
+OK    404: #/halaman-lama juga ditangani  — "Halaman tidak ditemukan"
+OK    Materi hilang: tautan materi yang tidak ada dijelaskan, bukan layar kosong
+OK    Materi hilang: tombol kembali mendarat di hub Kelas 7  — "Kelas 7" hash=#/kelas/7
+OK    Tautan materi: ada materi yang bisa dibuka di Kelas 7
+OK    Tautan materi: alamat halaman berubah ke #/kelas/<k>/materi/<id>  — #/kelas/7/materi/cmu6e5ugv0000oif005431yva
+OK    Tautan materi: judul tab memuat judul materi  — Bilangan Bulat · Dunia Matematika
+OK    Tautan materi: materi benar-benar tampil (bukan loader/galat)  — "Bilangan Bulat"
+OK    Tautan materi: MUAT ULANG tetap di materi yang sama  — "Bilangan Bulat"
+OK    Tautan materi: tombol Back browser kembali ke hub kelas  — "Kelas 7" hash=#/kelas/7
+OK    Tautan materi: kelas keliru di alamat (/9/) diluruskan ke kelas sebenarnya (/7/)  — #/kelas/7/materi/cmu6e5ugv0000oif005431yva
+OK    Salin tautan: muncul notifikasi "Tautan materi disalin"
+OK    Salin tautan: isi papan klip = alamat materi saat ini  — http://localhost:3000/#/kelas/7/materi/cmu6e5ugv0000oif005431yva vs http://localhost:3000/#/kelas/7/materi/cmu6e5ugv0000oif005431yva
+OK    Ukuran huruf: A+ dua langkah memperbesar huruf isi 16 → 18px  — 16px → 18px (.materi-html)
+OK    Ukuran huruf: label persen & simpanan perangkat ikut (112,5%)  — label="112,5%" simpanan=1.125
+OK    Ukuran huruf: pilihan TERSIMPAN dan terpakai setelah muat ulang  — 18px
+OK    Ukuran huruf: A− dua langkah kembali ke 16px & simpanan dibuang  — 16px simpanan=null
+OK    Ukuran huruf: berhenti di batas minimum 87,5% (14px) — A− nonaktif  — 14px A− aktif
+OK    Navigasi materi: (dilewati — tidak ada kelas dengan ≥2 materi)
+OK    Tautan lompat: Tab pertama mengenai "Lewati ke konten utama"  — "Lewati ke konten utama"
+OK    Tautan lompat: Enter memindahkan fokus ke wadah konten  — id=konten-utama
+OK    Tautan lompat: hash tidak tersentuh oleh tautan lompat  — #/
+OK    Fokus: pindah layar (beranda → panduan) → fokus ada di konten layar baru  — id=konten-utama hash=#/panduan
+OK    Ke atas: tombol ada di halaman panduan (panjang)
+OK    Ke atas: tak bisa di-Tab saat tersembunyi, bisa di-Tab setelah menggulir  — tabindex -1 → 0
+OK    Ke atas: menekan tombol menggulir ke atas halaman  — scrollY=0
+OK    Ke atas: tidak muncul di beranda
+OK    Beranda (375px): "Mulai Belajar" menggulir ke kartu belajar  — scrollY 0 → 470
+OK    Beranda (375px): fokus ikut ke kartu & hash tetap #/ (bukan jangkar)  — id=materi hash=#/
+OK    Beranda (375px): "Cara Pakai" membuka panduan  — #/panduan
+OK    Beranda (768px): "Mulai Belajar" menggulir ke kartu belajar  — scrollY 0 → 293
+OK    Beranda (768px): fokus ikut ke kartu & hash tetap #/ (bukan jangkar)  — id=materi hash=#/
+OK    Beranda (768px): "Cara Pakai" membuka panduan  — #/panduan
+OK    Beranda (1440px): "Mulai Belajar" masuk ke hub Kelas 7  — #/kelas/7
+OK    Beranda (1440px): "Mulai Belajar" mengikuti kelas yang dipilih di kartu (Kelas 8)  — #/kelas/8
+INFO   Pencarian materi: kotak pencarian tersembunyi (daftar belum mencapai ambang panjang) — bagian pencarian dilewati
+OK    Beranda: 0 console error selama uji aksi hero & pencarian
+OK    Panel guru: login uji berhasil
+OK    Panel guru: judul tab mengikuti tab aktif  — Panel Guru — Nilai · Dunia Matematika
+OK    Panel guru: tab Generate AI tidak meluap di 375px (regresi 32px)  — dokumen 360px / viewport 375px
+OK    Panel guru: tab Latihan tidak meluap di 375px  — dokumen 360px / viewport 375px
+OK    Panel guru: tab Materi tidak meluap di 375px  — dokumen 360px / viewport 375px
+OK    Panel guru: tab Nilai tidak meluap di 375px  — dokumen 360px / viewport 375px
+OK    Panel guru: tab Analisa Butir tidak meluap di 375px  — dokumen 360px / viewport 375px
+OK    Panel guru: tab Statistik tidak meluap di 375px  — dokumen 360px / viewport 375px
+OK    Panel guru: tab Pengaturan tidak meluap di 375px  — dokumen 360px / viewport 375px
+OK    Panel guru: 0 console error saat berpindah 7 tab
+OK    404: jalur non-aplikasi (/halaman-tidak-ada) menampilkan halaman 404 bermerek  — HTTP 404 "Halaman tidak ditemukan"
+
+50/50 pemeriksaan lulus

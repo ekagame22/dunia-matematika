@@ -1,0 +1,13 @@
+ukur performa latar seni v7.0.3 — http://localhost:3000
+
+halaman      FPS-gulir  req  img-req  img-KB  longtask>50ms  node-svg  html-KB
+beranda          54    48       1      0           0       63      43
+kelas-7          58    45       0      0           0       21      38
+panduan          38    44       1      0           0       51      68
+analisa          40    45       1      0           0       38      65
+guru              —    32       0      0           0        0      19
+materi           38    47       0      0           0       23      51
+404              57    40       0      0           0       15      27
+
+FPS terburuk: 38 · total long task: 0
+LOLOS — 0 long task, 0 gambar diunduh; bandingkan kolom FPS dengan baseline untuk delta (±5 = noise headless)

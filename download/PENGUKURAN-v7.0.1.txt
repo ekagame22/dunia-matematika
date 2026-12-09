@@ -1,0 +1,3228 @@
+Pengukuran 7.0.1 — SEBELUM (7.0.0) dan pengukuran layout sebelum/sesudah. Angka “sesudah” untuk bundel & waktu h1 BELUM diukur (butuh build produksi baru).
+===== Bundel 7.0.0 (.audit-v600/riset/bundel-sebelum-7.0.0.json) =====
+{
+  "label": "sebelum-7.0.0",
+  "diukur": "2026-12-01T05:21:22.405Z",
+  "statis": {
+    "jenis": {
+      ".js": {
+        "berkas": 53,
+        "mentah": 3032.3,
+        "gzip": 865.4
+      },
+      ".css": {
+        "berkas": 2,
+        "mentah": 185,
+        "gzip": 27.3
+      },
+      ".map": {
+        "berkas": 1,
+        "mentah": 113,
+        "gzip": 39.1
+      },
+      ".json": {
+        "berkas": 1,
+        "mentah": 0,
+        "gzip": 0
+      },
+      ".woff2": {
+        "berkas": 17,
+        "mentah": 340.2,
+        "gzip": 340.6
+      }
+    },
+    "jsTerbesar": [
+      {
+        "nama": "61e2818294850681.js",
+        "mentah": 634.8,
+        "gzip": 184.8
+      },
+      {
+        "nama": "cbde90baa221231c.js",
+        "mentah": 280.8,
+        "gzip": 66.7
+      },
+      {
+        "nama": "abc386bdde209760.js",
+        "mentah": 219.2,
+        "gzip": 68.3
+      },
+      {
+        "nama": "52d8fe3760e05bba.js",
+        "mentah": 153.5,
+        "gzip": 38.8
+      },
+      {
+        "nama": "a6dad97d9634a72d.js",
+        "mentah": 110,
+        "gzip": 38.6
+      },
+      {
+        "nama": "2debb2c5f3a98c80.js",
+        "mentah": 96.8,
+        "gzip": 29.1
+      },
+      {
+        "nama": "5584ee33b4bafc8c.js",
+        "mentah": 81,
+        "gzip": 21.6
+      },
+      {
+        "nama": "fb14e88b8cbd8009.js",
+        "mentah": 74.6,
+        "gzip": 22
+      },
+      {
+        "nama": "46c725c2b1ad82f6.js",
+        "mentah": 71,
+        "gzip": 17.1
+      },
+      {
+        "nama": "784d7c82400fe5dd.js",
+        "mentah": 71,
+        "gzip": 17.1
+      },
+      {
+        "nama": "1632ae8ea8ef2280.js",
+        "mentah": 69.7,
+        "gzip": 18.9
+      },
+      {
+        "nama": "e743f96a70bb55f6.js",
+        "mentah": 69.1,
+        "gzip": 21.2
+      }
+    ]
+  },
+  "browser": {
+    "emulasi": "4G lambat 1,6 Mbps / latensi 150 ms / CPU 4×",
+    "rute": [
+      {
+        "rute": "#/",
+        "keH1": 3695,
+        "dcl": 913,
+        "muat": 3483,
+        "fcp": 1072,
+        "jenis": {
+          "font": {
+            "permintaan": 3,
+            "byte": 98812,
+            "KB": 96.5
+          },
+          "css": {
+            "permintaan": 2,
+            "byte": 28517,
+            "KB": 27.8
+          },
+          "js": {
+            "permintaan": 27,
+            "byte": 807251,
+            "KB": 788.3
+          },
+          "lain": {
+            "permintaan": 3,
+            "byte": 3513,
+            "KB": 3.4
+          },
+          "jaringan-google": {
+            "permintaan": 3,
+            "byte": 0,
+            "KB": 0
+          }
+        },
+        "permintaan": 38,
+        "byteTotal": 938093,
+        "byteTotalKB": 916.1
+      },
+      {
+        "rute": "#/kelas/7",
+        "keH1": 3608,
+        "dcl": 915,
+        "muat": 3460,
+        "fcp": 1024,
+        "jenis": {
+          "font": {
+            "permintaan": 3,
+            "byte": 98812,
+            "KB": 96.5
+          },
+          "css": {
+            "permintaan": 2,
+            "byte": 28517,
+            "KB": 27.8
+          },
+          "js": {
+            "permintaan": 27,
+            "byte": 807251,
+            "KB": 788.3
+          },
+          "lain": {
+            "permintaan": 2,
+            "byte": 23,
+            "KB": 0
+          },
+          "jaringan-google": {
+            "permintaan": 3,
+            "byte": 0,
+            "KB": 0
+          }
+        },
+        "permintaan": 37,
+        "byteTotal": 934603,
+        "byteTotalKB": 912.7
+      },
+      {
+        "rute": "#/panduan",
+        "keH1": 3949,
+        "dcl": 909,
+        "muat": 3483,
+        "fcp": 1036,
+        "jenis": {
+          "font": {
+            "permintaan": 3,
+            "byte": 98812,
+            "KB": 96.5
+          },
+          "css": {
+            "permintaan": 2,
+            "byte": 28517,
+            "KB": 27.8
+          },
+          "js": {
+            "permintaan": 27,
+            "byte": 755196,
+            "KB": 737.5
+          },
+          "lain": {
+            "permintaan": 3,
+            "byte": 1897,
+            "KB": 1.9
+          },
+          "jaringan-google": {
+            "permintaan": 3,
+            "byte": 0,
+            "KB": 0
+          }
+        },
+        "permintaan": 38,
+        "byteTotal": 884422,
+        "byteTotalKB": 863.7
+      }
+    ]
+  }
+}
+===== Ukuran JS awal 7.0.0 (.audit-v600/riset/js-awal-ukuran.txt) =====
+10695 32929 /_next/static/chunks/1e1f1839b461222c.js
+11055 39034 /_next/static/chunks/2e73ff808182a609.js
+606 1223 /_next/static/chunks/31594feb4b0336b9.js
+15100 62751 /_next/static/chunks/46883595ec3fc5a8.js
+6202 18007 /_next/static/chunks/4f2592a259786e4a.js
+39877 157218 /_next/static/chunks/52d8fe3760e05bba.js
+189595 650051 /_next/static/chunks/61e2818294850681.js
+11510 35010 /_next/static/chunks/634c87f766a45398.js
+9685 39579 /_next/static/chunks/75245d92a5806527.js
+2830 8059 /_next/static/chunks/a0b77637314ec733.js
+39627 112594 /_next/static/chunks/a6dad97d9634a72d.js
+70106 224411 /_next/static/chunks/abc386bdde209760.js
+17615 64015 /_next/static/chunks/d0da6bb2d7871b78.js
+7437 30681 /_next/static/chunks/d2be314c3ece3fbe.js
+967 2032 /_next/static/chunks/d3b40cb78c4d9ffe.js
+10207 31311 /_next/static/chunks/de0ffcef5e1225a4.js
+16341 54311 /_next/static/chunks/eecc50cf9366c8db.js
+3998 10196 /_next/static/chunks/turbopack-57f34b48bece0482.js
+
+===== Peta layout SEBELUM (.audit-v600/riset/peta-layout-sebelum.json) =====
+{
+  "375|#/": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 69,
+      "right": 360
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "0px/0px",
+    "main": {
+      "x": 0,
+      "y": 69,
+      "w": 360,
+      "h": 1114,
+      "right": 360
+    },
+    "mainPadY": "0px/0px",
+    "jarakHeaderIsi": 0,
+    "h1": {
+      "x": 16,
+      "y": 137,
+      "w": 328,
+      "h": 68,
+      "right": 344
+    },
+    "h1Teks": "DUNIA MATEMATIKA",
+    "h1Px": 36.0325,
+    "h1Baris": 2,
+    "kartu1": {
+      "x": 0,
+      "y": 69,
+      "w": 360,
+      "h": 776,
+      "right": 360
+    },
+    "kartu2": {
+      "x": 0,
+      "y": 845,
+      "w": 360,
+      "h": 338,
+      "right": 360
+    },
+    "jarakKartu": 0,
+    "parW": 0,
+    "parCh": null,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 1183,
+      "w": 360,
+      "h": 68,
+      "right": 360
+    },
+    "marginKiri": 0,
+    "marginKanan": 15,
+    "tinggiDoc": 1251,
+    "kartuCount": 13,
+    "celahBesar": [
+      {
+        "tag": "section",
+        "cls": "wrap-app pb-10 md:pb-12",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "grid gap-3 lg:grid-cols-2 lg:gap-4",
+        "besar": null
+      },
+      {
+        "tag": "a",
+        "cls": "group relative isolate flex items-center",
+        "besar": null
+      },
+      {
+        "tag": "span",
+        "cls": "flex h-12 w-12 shrink-0 items-center jus",
+        "besar": null
+      },
+      {
+        "tag": "span",
+        "cls": "min-w-0 flex-1",
+        "besar": null
+      }
+    ],
+    "fontKecil": 0
+  },
+  "375|#/kelas/7": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 69,
+      "right": 360
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "10px/10px",
+    "main": {
+      "x": 0,
+      "y": 69,
+      "w": 360,
+      "h": 805,
+      "right": 360
+    },
+    "mainPadY": "16px/16px",
+    "jarakHeaderIsi": 16,
+    "h1": {
+      "x": 118,
+      "y": 16,
+      "w": 102,
+      "h": 20,
+      "right": 220
+    },
+    "h1Teks": "Kelas 7",
+    "h1Px": 16,
+    "h1Baris": 1,
+    "kartu1": {
+      "x": 16,
+      "y": 85,
+      "w": 328,
+      "h": 130,
+      "right": 344
+    },
+    "kartu2": {
+      "x": 16,
+      "y": 243,
+      "w": 328,
+      "h": 567,
+      "right": 344
+    },
+    "jarakKartu": 28,
+    "parW": 0,
+    "parCh": null,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 874,
+      "w": 360,
+      "h": 68,
+      "right": 360
+    },
+    "marginKiri": 0,
+    "marginKanan": 15,
+    "tinggiDoc": 942,
+    "kartuCount": 14,
+    "celahBesar": [
+      {
+        "tag": "div",
+        "cls": "mt-4 flex justify-center",
+        "besar": null
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex cursor-pointer items-center ",
+        "besar": null
+      },
+      {
+        "tag": "span",
+        "cls": "flex h-9 shrink-0 items-center gap-1 rou",
+        "besar": 75
+      },
+      {
+        "tag": "span",
+        "cls": "flex h-12 w-12 shrink-0 items-center jus",
+        "besar": 69
+      },
+      {
+        "tag": "span",
+        "cls": "min-w-0 flex-1",
+        "besar": 58
+      }
+    ],
+    "fontKecil": 0
+  },
+  "375|#/kelas/7/materi/cmu6e5ugv0000oif005431yva": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 69,
+      "right": 360
+    },
+    "headerSticky": "static",
+    "headerPadY": "10px/10px",
+    "main": {
+      "x": 0,
+      "y": 114,
+      "w": 360,
+      "h": 12521,
+      "right": 360
+    },
+    "mainPadY": "16px/16px",
+    "jarakHeaderIsi": 61,
+    "h1": {
+      "x": 68,
+      "y": 15,
+      "w": 224,
+      "h": 23,
+      "right": 292
+    },
+    "h1Teks": "Bilangan Bulat",
+    "h1Px": 18,
+    "h1Baris": 1,
+    "kartu1": {
+      "x": 16,
+      "y": 130,
+      "w": 328,
+      "h": 12489,
+      "right": 344
+    },
+    "kartu2": null,
+    "jarakKartu": null,
+    "parW": 294,
+    "parCh": 18.4,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 12635,
+      "w": 360,
+      "h": 68,
+      "right": 360
+    },
+    "marginKiri": 0,
+    "marginKanan": 15,
+    "tinggiDoc": 12703,
+    "kartuCount": 21,
+    "celahBesar": [
+      {
+        "tag": "div",
+        "cls": "lg:grid lg:grid-cols-[240px_minmax(0,1fr",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col gap-4",
+        "besar": null
+      },
+      {
+        "tag": "section",
+        "cls": "rounded-2xl border border-slate-200 bg-s",
+        "besar": null
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex cursor-pointer items-center ",
+        "besar": null
+      }
+    ],
+    "fontKecil": 0
+  },
+  "375|#/panduan": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 69,
+      "right": 360
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "0px/0px",
+    "main": {
+      "x": 0,
+      "y": 69,
+      "w": 360,
+      "h": 5730,
+      "right": 360
+    },
+    "mainPadY": "16px/16px",
+    "jarakHeaderIsi": 16,
+    "h1": {
+      "x": 20,
+      "y": 138,
+      "w": 320,
+      "h": 65,
+      "right": 340
+    },
+    "h1Teks": "Peta Petualanganmu di Dunia Matematika",
+    "h1Px": 30,
+    "h1Baris": 2,
+    "kartu1": {
+      "x": 16,
+      "y": 85,
+      "w": 328,
+      "h": 187,
+      "right": 344
+    },
+    "kartu2": {
+      "x": 16,
+      "y": 296,
+      "w": 328,
+      "h": 383,
+      "right": 344
+    },
+    "jarakKartu": 24,
+    "parW": 328,
+    "parCh": 20.5,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 5799,
+      "w": 360,
+      "h": 68,
+      "right": 360
+    },
+    "marginKiri": 0,
+    "marginKanan": 15,
+    "tinggiDoc": 5867,
+    "kartuCount": 40,
+    "celahBesar": [
+      {
+        "tag": "div",
+        "cls": "px-4 pb-4 pl-16 text-sm leading-[1.7] te",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "px-4 pb-4 pl-16 text-sm leading-[1.7] te",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "relative mx-auto mb-3 mt-2 w-full max-w-",
+        "besar": null
+      },
+      {
+        "tag": "button",
+        "cls": "bg-gradient-brand relative flex h-13 w-f",
+        "besar": null
+      },
+      {
+        "tag": "p",
+        "cls": "text-sm font-semibold text-amber-900 dar",
+        "besar": 97
+      }
+    ],
+    "fontKecil": 0
+  },
+  "375|#/analisa": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 69,
+      "right": 360
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "0px/0px",
+    "main": {
+      "x": 0,
+      "y": 69,
+      "w": 360,
+      "h": 3967,
+      "right": 360
+    },
+    "mainPadY": "16px/16px",
+    "jarakHeaderIsi": 16,
+    "h1": {
+      "x": 16,
+      "y": 125,
+      "w": 328,
+      "h": 75,
+      "right": 344
+    },
+    "h1Teks": "Periksa Kualitas Soal Ulanganmu",
+    "h1Px": 30,
+    "h1Baris": 2,
+    "kartu1": {
+      "x": 16,
+      "y": 85,
+      "w": 328,
+      "h": 216,
+      "right": 344
+    },
+    "kartu2": {
+      "x": 16,
+      "y": 325,
+      "w": 328,
+      "h": 3635,
+      "right": 344
+    },
+    "jarakKartu": 24,
+    "parW": 328,
+    "parCh": 23.4,
+    "parPx": 14,
+    "footer": {
+      "x": 0,
+      "y": 4036,
+      "w": 360,
+      "h": 68,
+      "right": 360
+    },
+    "marginKiri": 0,
+    "marginKanan": 15,
+    "tinggiDoc": 4104,
+    "kartuCount": 26,
+    "celahBesar": [
+      {
+        "tag": "p",
+        "cls": "mt-4 text-center text-xs font-medium lea",
+        "besar": null
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex cursor-pointer items-center ",
+        "besar": null
+      },
+      {
+        "tag": "span",
+        "cls": "inline-flex items-center rounded-full px",
+        "besar": 226
+      }
+    ],
+    "fontKecil": 0
+  },
+  "768|#/": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 753,
+      "h": 57,
+      "right": 753
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "0px/0px",
+    "main": {
+      "x": 0,
+      "y": 57,
+      "w": 753,
+      "h": 948,
+      "right": 753
+    },
+    "mainPadY": "0px/0px",
+    "jarakHeaderIsi": 0,
+    "h1": {
+      "x": 24,
+      "y": 141,
+      "w": 705,
+      "h": 57,
+      "right": 729
+    },
+    "h1Teks": "DUNIA MATEMATIKA",
+    "h1Px": 60.0448,
+    "h1Baris": 1,
+    "kartu1": {
+      "x": 0,
+      "y": 57,
+      "w": 753,
+      "h": 708,
+      "right": 753
+    },
+    "kartu2": {
+      "x": 0,
+      "y": 765,
+      "w": 753,
+      "h": 240,
+      "right": 753
+    },
+    "jarakKartu": 0,
+    "parW": 0,
+    "parCh": null,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 1005,
+      "w": 753,
+      "h": 48,
+      "right": 753
+    },
+    "marginKiri": 0,
+    "marginKanan": 15,
+    "tinggiDoc": 1053,
+    "kartuCount": 13,
+    "celahBesar": [
+      {
+        "tag": "section",
+        "cls": "wrap-app pb-10 md:pb-12",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "grid gap-3 lg:grid-cols-2 lg:gap-4",
+        "besar": null
+      },
+      {
+        "tag": "a",
+        "cls": "group relative isolate flex items-center",
+        "besar": null
+      },
+      {
+        "tag": "span",
+        "cls": "flex h-12 w-12 shrink-0 items-center jus",
+        "besar": null
+      },
+      {
+        "tag": "span",
+        "cls": "min-w-0 flex-1",
+        "besar": null
+      }
+    ],
+    "fontKecil": 0
+  },
+  "768|#/kelas/7": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 753,
+      "h": 61,
+      "right": 753
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "10px/10px",
+    "main": {
+      "x": 0,
+      "y": 61,
+      "w": 753,
+      "h": 791,
+      "right": 753
+    },
+    "mainPadY": "24px/24px",
+    "jarakHeaderIsi": 24,
+    "h1": {
+      "x": 118,
+      "y": 11,
+      "w": 102,
+      "h": 23,
+      "right": 220
+    },
+    "h1Teks": "Kelas 7",
+    "h1Px": 18,
+    "h1Baris": 1,
+    "kartu1": {
+      "x": 24,
+      "y": 85,
+      "w": 705,
+      "h": 130,
+      "right": 729
+    },
+    "kartu2": {
+      "x": 24,
+      "y": 243,
+      "w": 705,
+      "h": 515,
+      "right": 729
+    },
+    "jarakKartu": 28,
+    "parW": 0,
+    "parCh": null,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 852,
+      "w": 753,
+      "h": 48,
+      "right": 753
+    },
+    "marginKiri": 0,
+    "marginKanan": 15,
+    "tinggiDoc": 900,
+    "kartuCount": 14,
+    "celahBesar": [
+      {
+        "tag": "div",
+        "cls": "mt-4 flex justify-center",
+        "besar": null
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex cursor-pointer items-center ",
+        "besar": null
+      },
+      {
+        "tag": "span",
+        "cls": "flex h-9 shrink-0 items-center gap-1 rou",
+        "besar": 67
+      },
+      {
+        "tag": "span",
+        "cls": "flex h-12 w-12 shrink-0 items-center jus",
+        "besar": 61
+      },
+      {
+        "tag": "span",
+        "cls": "min-w-0 flex-1",
+        "besar": 57
+      }
+    ],
+    "fontKecil": 0
+  },
+  "768|#/kelas/7/materi/cmu6e5ugv0000oif005431yva": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 753,
+      "h": 66,
+      "right": 753
+    },
+    "headerSticky": "static",
+    "headerPadY": "10px/10px",
+    "main": {
+      "x": 0,
+      "y": 111,
+      "w": 753,
+      "h": 9771,
+      "right": 753
+    },
+    "mainPadY": "24px/24px",
+    "jarakHeaderIsi": 69,
+    "h1": {
+      "x": 68,
+      "y": 10,
+      "w": 617,
+      "h": 25,
+      "right": 685
+    },
+    "h1Teks": "Bilangan Bulat",
+    "h1Px": 20,
+    "h1Baris": 1,
+    "kartu1": {
+      "x": 24,
+      "y": 135,
+      "w": 705,
+      "h": 9723,
+      "right": 729
+    },
+    "kartu2": null,
+    "jarakKartu": null,
+    "parW": 663,
+    "parCh": 41.4,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 9881,
+      "w": 753,
+      "h": 48,
+      "right": 753
+    },
+    "marginKiri": 0,
+    "marginKanan": 15,
+    "tinggiDoc": 9929,
+    "kartuCount": 21,
+    "celahBesar": [
+      {
+        "tag": "div",
+        "cls": "lg:grid lg:grid-cols-[240px_minmax(0,1fr",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col gap-4",
+        "besar": null
+      },
+      {
+        "tag": "section",
+        "cls": "rounded-2xl border border-slate-200 bg-s",
+        "besar": null
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex cursor-pointer items-center ",
+        "besar": null
+      }
+    ],
+    "fontKecil": 0
+  },
+  "768|#/panduan": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 753,
+      "h": 61,
+      "right": 753
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "0px/0px",
+    "main": {
+      "x": 0,
+      "y": 61,
+      "w": 753,
+      "h": 3594,
+      "right": 753
+    },
+    "mainPadY": "24px/24px",
+    "jarakHeaderIsi": 24,
+    "h1": {
+      "x": 28,
+      "y": 142,
+      "w": 697,
+      "h": 78,
+      "right": 725
+    },
+    "h1Teks": "Peta Petualanganmu di Dunia Matematika",
+    "h1Px": 36,
+    "h1Baris": 2,
+    "kartu1": {
+      "x": 24,
+      "y": 85,
+      "w": 705,
+      "h": 179,
+      "right": 729
+    },
+    "kartu2": {
+      "x": 24,
+      "y": 288,
+      "w": 705,
+      "h": 230,
+      "right": 729
+    },
+    "jarakKartu": 24,
+    "parW": 705,
+    "parCh": 44.1,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 3655,
+      "w": 753,
+      "h": 48,
+      "right": 753
+    },
+    "marginKiri": 0,
+    "marginKanan": 15,
+    "tinggiDoc": 3703,
+    "kartuCount": 40,
+    "celahBesar": [
+      {
+        "tag": "div",
+        "cls": "px-4 pb-4 pl-16 text-sm leading-[1.7] te",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "relative mx-auto mb-3 mt-2 w-full max-w-",
+        "besar": null
+      },
+      {
+        "tag": "button",
+        "cls": "bg-gradient-brand relative flex h-13 w-f",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "min-w-0",
+        "besar": 81
+      },
+      {
+        "tag": "p",
+        "cls": "mt-1 text-xs font-medium leading-snug te",
+        "besar": 81
+      }
+    ],
+    "fontKecil": 0
+  },
+  "768|#/analisa": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 753,
+      "h": 61,
+      "right": 753
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "0px/0px",
+    "main": {
+      "x": 0,
+      "y": 61,
+      "w": 753,
+      "h": 2911,
+      "right": 753
+    },
+    "mainPadY": "24px/24px",
+    "jarakHeaderIsi": 24,
+    "h1": {
+      "x": 24,
+      "y": 125,
+      "w": 705,
+      "h": 45,
+      "right": 729
+    },
+    "h1Teks": "Periksa Kualitas Soal Ulanganmu",
+    "h1Px": 36,
+    "h1Baris": 1,
+    "kartu1": {
+      "x": 24,
+      "y": 85,
+      "w": 705,
+      "h": 141,
+      "right": 729
+    },
+    "kartu2": {
+      "x": 24,
+      "y": 250,
+      "w": 705,
+      "h": 2658,
+      "right": 729
+    },
+    "jarakKartu": 24,
+    "parW": 576,
+    "parCh": 41.1,
+    "parPx": 14,
+    "footer": {
+      "x": 0,
+      "y": 2972,
+      "w": 753,
+      "h": 48,
+      "right": 753
+    },
+    "marginKiri": 0,
+    "marginKanan": 15,
+    "tinggiDoc": 3020,
+    "kartuCount": 26,
+    "celahBesar": [
+      {
+        "tag": "p",
+        "cls": "mt-4 text-center text-xs font-medium lea",
+        "besar": null
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex cursor-pointer items-center ",
+        "besar": null
+      },
+      {
+        "tag": "p",
+        "cls": "mt-2 font-sans text-xs font-semibold tex",
+        "besar": 77
+      }
+    ],
+    "fontKecil": 0
+  },
+  "1440|#/": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 1425,
+      "h": 57,
+      "right": 1425
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "0px/0px",
+    "main": {
+      "x": 0,
+      "y": 57,
+      "w": 1425,
+      "h": 795,
+      "right": 1425
+    },
+    "mainPadY": "0px/0px",
+    "jarakHeaderIsi": 80,
+    "h1": {
+      "x": 97,
+      "y": 221,
+      "w": 604,
+      "h": 134,
+      "right": 700
+    },
+    "h1Teks": "DUNIA MATEMATIKA",
+    "h1Px": 70.4,
+    "h1Baris": 2,
+    "kartu1": {
+      "x": 73,
+      "y": 137,
+      "w": 1280,
+      "h": 482,
+      "right": 1353
+    },
+    "kartu2": {
+      "x": 73,
+      "y": 619,
+      "w": 1280,
+      "h": 153,
+      "right": 1353
+    },
+    "jarakKartu": 0,
+    "parW": 0,
+    "parCh": null,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 852,
+      "w": 1425,
+      "h": 48,
+      "right": 1425
+    },
+    "marginKiri": 0,
+    "marginKanan": 15,
+    "tinggiDoc": 900,
+    "kartuCount": 13,
+    "celahBesar": [
+      {
+        "tag": "section",
+        "cls": "wrap-app pb-10 md:pb-12",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "grid gap-3 lg:grid-cols-2 lg:gap-4",
+        "besar": null
+      },
+      {
+        "tag": "a",
+        "cls": "group relative isolate flex items-center",
+        "besar": null
+      },
+      {
+        "tag": "span",
+        "cls": "flex h-12 w-12 shrink-0 items-center jus",
+        "besar": null
+      },
+      {
+        "tag": "span",
+        "cls": "min-w-0 flex-1",
+        "besar": null
+      }
+    ],
+    "fontKecil": 0
+  },
+  "1440|#/kelas/7": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 1425,
+      "h": 61,
+      "right": 1425
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "10px/10px",
+    "main": {
+      "x": 73,
+      "y": 61,
+      "w": 1280,
+      "h": 791,
+      "right": 1353
+    },
+    "mainPadY": "24px/24px",
+    "jarakHeaderIsi": 24,
+    "h1": {
+      "x": 118,
+      "y": 11,
+      "w": 102,
+      "h": 23,
+      "right": 220
+    },
+    "h1Teks": "Kelas 7",
+    "h1Px": 18,
+    "h1Baris": 1,
+    "kartu1": {
+      "x": 97,
+      "y": 85,
+      "w": 1232,
+      "h": 130,
+      "right": 1329
+    },
+    "kartu2": {
+      "x": 97,
+      "y": 243,
+      "w": 1232,
+      "h": 290,
+      "right": 1329
+    },
+    "jarakKartu": 28,
+    "parW": 0,
+    "parCh": null,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 852,
+      "w": 1425,
+      "h": 48,
+      "right": 1425
+    },
+    "marginKiri": 73,
+    "marginKanan": 87,
+    "tinggiDoc": 900,
+    "kartuCount": 14,
+    "celahBesar": [
+      {
+        "tag": "div",
+        "cls": "mt-4 flex justify-center",
+        "besar": null
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex cursor-pointer items-center ",
+        "besar": null
+      },
+      {
+        "tag": "p",
+        "cls": "text-xs font-semibold leading-relaxed te",
+        "besar": 131
+      },
+      {
+        "tag": "section",
+        "cls": "anim-fade-up mt-7 lg:mt-0",
+        "besar": 109
+      },
+      {
+        "tag": "div",
+        "cls": "mt-2.5 flex flex-col items-center gap-2 ",
+        "besar": 109
+      }
+    ],
+    "fontKecil": 0
+  },
+  "1440|#/kelas/7/materi/cmu6e5ugv0000oif005431yva": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 1425,
+      "h": 66,
+      "right": 1425
+    },
+    "headerSticky": "static",
+    "headerPadY": "10px/10px",
+    "main": {
+      "x": 137,
+      "y": 66,
+      "w": 1152,
+      "h": 9582,
+      "right": 1289
+    },
+    "mainPadY": "24px/24px",
+    "jarakHeaderIsi": 24,
+    "h1": {
+      "x": 68,
+      "y": 10,
+      "w": 1289,
+      "h": 25,
+      "right": 1357
+    },
+    "h1Teks": "Bilangan Bulat",
+    "h1Px": 20,
+    "h1Baris": 1,
+    "kartu1": {
+      "x": 161,
+      "y": 90,
+      "w": 1104,
+      "h": 9534,
+      "right": 1265
+    },
+    "kartu2": null,
+    "jarakKartu": null,
+    "parW": 778,
+    "parCh": 48.6,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 9647,
+      "w": 1425,
+      "h": 48,
+      "right": 1425
+    },
+    "marginKiri": 137,
+    "marginKanan": 151,
+    "tinggiDoc": 9695,
+    "kartuCount": 21,
+    "celahBesar": [
+      {
+        "tag": "div",
+        "cls": "lg:grid lg:grid-cols-[240px_minmax(0,1fr",
+        "besar": null
+      },
+      {
+        "tag": "aside",
+        "cls": "hidden lg:block",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "sticky top-[76px] max-h-[calc(100dvh-96p",
+        "besar": null
+      },
+      {
+        "tag": "nav",
+        "cls": "nice-scroll",
+        "besar": null
+      },
+      {
+        "tag": "ol",
+        "cls": "flex flex-col gap-0.5",
+        "besar": null
+      }
+    ],
+    "fontKecil": 0
+  },
+  "1440|#/panduan": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 1425,
+      "h": 61,
+      "right": 1425
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "0px/0px",
+    "main": {
+      "x": 73,
+      "y": 61,
+      "w": 1280,
+      "h": 2708,
+      "right": 1353
+    },
+    "mainPadY": "24px/24px",
+    "jarakHeaderIsi": 24,
+    "h1": {
+      "x": 101,
+      "y": 142,
+      "w": 1224,
+      "h": 39,
+      "right": 1325
+    },
+    "h1Teks": "Peta Petualanganmu di Dunia Matematika",
+    "h1Px": 36,
+    "h1Baris": 1,
+    "kartu1": {
+      "x": 97,
+      "y": 85,
+      "w": 1232,
+      "h": 140,
+      "right": 1329
+    },
+    "kartu2": {
+      "x": 97,
+      "y": 249,
+      "w": 1232,
+      "h": 197,
+      "right": 1329
+    },
+    "jarakKartu": 24,
+    "parW": 606,
+    "parCh": 37.9,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 2769,
+      "w": 1425,
+      "h": 48,
+      "right": 1425
+    },
+    "marginKiri": 73,
+    "marginKanan": 87,
+    "tinggiDoc": 2817,
+    "kartuCount": 40,
+    "celahBesar": [
+      {
+        "tag": "div",
+        "cls": "px-4 pb-4 pl-16 text-sm leading-[1.7] te",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "relative mx-auto mb-3 mt-2 w-full max-w-",
+        "besar": null
+      },
+      {
+        "tag": "button",
+        "cls": "bg-gradient-brand relative flex h-13 w-f",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "mt-3.5 text-15 leading-[1.75] text-slate",
+        "besar": 295
+      },
+      {
+        "tag": "p",
+        "cls": "mt-2.5",
+        "besar": 295
+      }
+    ],
+    "fontKecil": 0
+  },
+  "1440|#/analisa": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 1425,
+      "h": 61,
+      "right": 1425
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "0px/0px",
+    "main": {
+      "x": 73,
+      "y": 61,
+      "w": 1280,
+      "h": 1966,
+      "right": 1353
+    },
+    "mainPadY": "24px/24px",
+    "jarakHeaderIsi": 24,
+    "h1": {
+      "x": 97,
+      "y": 125,
+      "w": 1232,
+      "h": 45,
+      "right": 1329
+    },
+    "h1Teks": "Periksa Kualitas Soal Ulanganmu",
+    "h1Px": 36,
+    "h1Baris": 1,
+    "kartu1": {
+      "x": 97,
+      "y": 85,
+      "w": 1232,
+      "h": 141,
+      "right": 1329
+    },
+    "kartu2": {
+      "x": 201,
+      "y": 250,
+      "w": 1024,
+      "h": 1713,
+      "right": 1225
+    },
+    "jarakKartu": 24,
+    "parW": 576,
+    "parCh": 41.1,
+    "parPx": 14,
+    "footer": {
+      "x": 0,
+      "y": 2027,
+      "w": 1425,
+      "h": 48,
+      "right": 1425
+    },
+    "marginKiri": 73,
+    "marginKanan": 87,
+    "tinggiDoc": 2075,
+    "kartuCount": 26,
+    "celahBesar": [
+      {
+        "tag": "p",
+        "cls": "mt-4 text-center text-xs font-medium lea",
+        "besar": null
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex cursor-pointer items-center ",
+        "besar": null
+      },
+      {
+        "tag": "p",
+        "cls": "mt-2 font-sans text-xs font-semibold tex",
+        "besar": 537
+      },
+      {
+        "tag": "p",
+        "cls": "mt-2 font-sans text-xs font-semibold tex",
+        "besar": 421
+      },
+      {
+        "tag": "div",
+        "cls": "grid gap-0 sm:grid-cols-2",
+        "besar": 407
+      }
+    ],
+    "fontKecil": 0
+  },
+  "firefox": {
+    "error": "Firefox Playwright tidak terpasang — dilewati"
+  }
+}
+===== Peta layout SESUDAH (.audit-v600/riset/peta-layout-sesudah.json) =====
+{
+  "375|#/": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 69,
+      "right": 360
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "0px/0px",
+    "main": {
+      "x": 0,
+      "y": 69,
+      "w": 360,
+      "h": 1114,
+      "right": 360
+    },
+    "mainPadY": "0px/0px",
+    "jarakHeaderIsi": 0,
+    "h1": {
+      "x": 16,
+      "y": 137,
+      "w": 328,
+      "h": 68,
+      "right": 344
+    },
+    "h1Teks": "DUNIA MATEMATIKA",
+    "h1Px": 36.0325,
+    "h1Baris": 2,
+    "kartu1": {
+      "x": 0,
+      "y": 69,
+      "w": 360,
+      "h": 776,
+      "right": 360
+    },
+    "kartu2": {
+      "x": 0,
+      "y": 845,
+      "w": 360,
+      "h": 338,
+      "right": 360
+    },
+    "jarakKartu": 0,
+    "parW": 0,
+    "parCh": null,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 1183,
+      "w": 360,
+      "h": 68,
+      "right": 360
+    },
+    "marginKiri": 0,
+    "marginKanan": 15,
+    "tinggiDoc": 1251,
+    "kartuCount": 13,
+    "celahBesar": [
+      {
+        "tag": "section",
+        "cls": "wrap-app pb-10 md:pb-12",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "grid gap-3 lg:grid-cols-2 lg:gap-4",
+        "besar": null
+      },
+      {
+        "tag": "a",
+        "cls": "group relative isolate flex items-center",
+        "besar": null
+      },
+      {
+        "tag": "span",
+        "cls": "flex h-12 w-12 shrink-0 items-center jus",
+        "besar": null
+      },
+      {
+        "tag": "span",
+        "cls": "min-w-0 flex-1",
+        "besar": null
+      }
+    ],
+    "fontKecil": 0
+  },
+  "375|#/kelas/7": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 69,
+      "right": 360
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "10px/10px",
+    "main": {
+      "x": 0,
+      "y": 69,
+      "w": 360,
+      "h": 805,
+      "right": 360
+    },
+    "mainPadY": "16px/16px",
+    "jarakHeaderIsi": 16,
+    "h1": {
+      "x": 118,
+      "y": 16,
+      "w": 102,
+      "h": 20,
+      "right": 220
+    },
+    "h1Teks": "Kelas 7",
+    "h1Px": 16,
+    "h1Baris": 1,
+    "kartu1": {
+      "x": 16,
+      "y": 85,
+      "w": 328,
+      "h": 130,
+      "right": 344
+    },
+    "kartu2": {
+      "x": 16,
+      "y": 243,
+      "w": 328,
+      "h": 567,
+      "right": 344
+    },
+    "jarakKartu": 28,
+    "parW": 0,
+    "parCh": null,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 874,
+      "w": 360,
+      "h": 68,
+      "right": 360
+    },
+    "marginKiri": 0,
+    "marginKanan": 15,
+    "tinggiDoc": 942,
+    "kartuCount": 14,
+    "celahBesar": [
+      {
+        "tag": "div",
+        "cls": "mt-4 flex justify-center",
+        "besar": null
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex cursor-pointer items-center ",
+        "besar": null
+      },
+      {
+        "tag": "span",
+        "cls": "flex h-9 shrink-0 items-center gap-1 rou",
+        "besar": 75
+      },
+      {
+        "tag": "span",
+        "cls": "flex h-12 w-12 shrink-0 items-center jus",
+        "besar": 69
+      },
+      {
+        "tag": "span",
+        "cls": "min-w-0 flex-1",
+        "besar": 58
+      }
+    ],
+    "fontKecil": 0
+  },
+  "375|#/kelas/7/materi/cmu6e5ugv0000oif005431yva": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 69,
+      "right": 360
+    },
+    "headerSticky": "static",
+    "headerPadY": "10px/10px",
+    "main": {
+      "x": 0,
+      "y": 114,
+      "w": 360,
+      "h": 12521,
+      "right": 360
+    },
+    "mainPadY": "16px/16px",
+    "jarakHeaderIsi": 61,
+    "h1": {
+      "x": 68,
+      "y": 15,
+      "w": 224,
+      "h": 23,
+      "right": 292
+    },
+    "h1Teks": "Bilangan Bulat",
+    "h1Px": 18,
+    "h1Baris": 1,
+    "kartu1": {
+      "x": 16,
+      "y": 130,
+      "w": 328,
+      "h": 12489,
+      "right": 344
+    },
+    "kartu2": null,
+    "jarakKartu": null,
+    "parW": 294,
+    "parCh": 18.4,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 12635,
+      "w": 360,
+      "h": 68,
+      "right": 360
+    },
+    "marginKiri": 0,
+    "marginKanan": 15,
+    "tinggiDoc": 12703,
+    "kartuCount": 21,
+    "celahBesar": [
+      {
+        "tag": "div",
+        "cls": "lg:grid lg:grid-cols-[240px_minmax(0,1fr",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col gap-4",
+        "besar": null
+      },
+      {
+        "tag": "section",
+        "cls": "rounded-2xl border border-slate-200 bg-s",
+        "besar": null
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex cursor-pointer items-center ",
+        "besar": null
+      }
+    ],
+    "fontKecil": 0
+  },
+  "375|#/panduan": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 69,
+      "right": 360
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "0px/0px",
+    "main": {
+      "x": 0,
+      "y": 69,
+      "w": 360,
+      "h": 5839,
+      "right": 360
+    },
+    "mainPadY": "16px/16px",
+    "jarakHeaderIsi": 16,
+    "h1": {
+      "x": 20,
+      "y": 247,
+      "w": 320,
+      "h": 65,
+      "right": 340
+    },
+    "h1Teks": "Peta Petualanganmu di Dunia Matematika",
+    "h1Px": 30.0575,
+    "h1Baris": 2,
+    "kartu1": {
+      "x": 16,
+      "y": 85,
+      "w": 328,
+      "h": 296,
+      "right": 344
+    },
+    "kartu2": {
+      "x": 16,
+      "y": 405,
+      "w": 328,
+      "h": 383,
+      "right": 344
+    },
+    "jarakKartu": 24,
+    "parW": 328,
+    "parCh": 20.5,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 5908,
+      "w": 360,
+      "h": 68,
+      "right": 360
+    },
+    "marginKiri": 0,
+    "marginKanan": 15,
+    "tinggiDoc": 5976,
+    "kartuCount": 40,
+    "celahBesar": [
+      {
+        "tag": "div",
+        "cls": "px-4 pb-4 pl-16 text-sm leading-[1.7] te",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "px-4 pb-4 pl-16 text-sm leading-[1.7] te",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "relative mx-auto mb-3 mt-2 w-full max-w-",
+        "besar": null
+      },
+      {
+        "tag": "button",
+        "cls": "bg-gradient-brand relative flex h-13 w-f",
+        "besar": null
+      },
+      {
+        "tag": "p",
+        "cls": "anim-blur-in mx-auto inline-flex -rotate",
+        "besar": 123
+      }
+    ],
+    "fontKecil": 0
+  },
+  "375|#/analisa": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 69,
+      "right": 360
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "0px/0px",
+    "main": {
+      "x": 0,
+      "y": 69,
+      "w": 360,
+      "h": 3994,
+      "right": 360
+    },
+    "mainPadY": "16px/16px",
+    "jarakHeaderIsi": 16,
+    "h1": {
+      "x": 16,
+      "y": 152,
+      "w": 328,
+      "h": 75,
+      "right": 344
+    },
+    "h1Teks": "Periksa Kualitas Soal Ulanganmu",
+    "h1Px": 30.0575,
+    "h1Baris": 2,
+    "kartu1": {
+      "x": 16,
+      "y": 85,
+      "w": 328,
+      "h": 244,
+      "right": 344
+    },
+    "kartu2": {
+      "x": 16,
+      "y": 353,
+      "w": 328,
+      "h": 3635,
+      "right": 344
+    },
+    "jarakKartu": 24,
+    "parW": 328,
+    "parCh": 23.4,
+    "parPx": 14,
+    "footer": {
+      "x": 0,
+      "y": 4063,
+      "w": 360,
+      "h": 68,
+      "right": 360
+    },
+    "marginKiri": 0,
+    "marginKanan": 15,
+    "tinggiDoc": 4131,
+    "kartuCount": 26,
+    "celahBesar": [
+      {
+        "tag": "p",
+        "cls": "mt-4 text-center text-xs font-medium lea",
+        "besar": null
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex cursor-pointer items-center ",
+        "besar": null
+      },
+      {
+        "tag": "span",
+        "cls": "inline-flex items-center rounded-full px",
+        "besar": 226
+      }
+    ],
+    "fontKecil": 0
+  },
+  "768|#/": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 753,
+      "h": 61,
+      "right": 753
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "0px/0px",
+    "main": {
+      "x": 0,
+      "y": 61,
+      "w": 753,
+      "h": 948,
+      "right": 753
+    },
+    "mainPadY": "0px/0px",
+    "jarakHeaderIsi": 0,
+    "h1": {
+      "x": 24,
+      "y": 145,
+      "w": 705,
+      "h": 57,
+      "right": 729
+    },
+    "h1Teks": "DUNIA MATEMATIKA",
+    "h1Px": 60.0448,
+    "h1Baris": 1,
+    "kartu1": {
+      "x": 0,
+      "y": 61,
+      "w": 753,
+      "h": 708,
+      "right": 753
+    },
+    "kartu2": {
+      "x": 0,
+      "y": 769,
+      "w": 753,
+      "h": 240,
+      "right": 753
+    },
+    "jarakKartu": 0,
+    "parW": 0,
+    "parCh": null,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 1009,
+      "w": 753,
+      "h": 48,
+      "right": 753
+    },
+    "marginKiri": 0,
+    "marginKanan": 15,
+    "tinggiDoc": 1057,
+    "kartuCount": 13,
+    "celahBesar": [
+      {
+        "tag": "section",
+        "cls": "wrap-app pb-10 md:pb-12",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "grid gap-3 lg:grid-cols-2 lg:gap-4",
+        "besar": null
+      },
+      {
+        "tag": "a",
+        "cls": "group relative isolate flex items-center",
+        "besar": null
+      },
+      {
+        "tag": "span",
+        "cls": "flex h-12 w-12 shrink-0 items-center jus",
+        "besar": null
+      },
+      {
+        "tag": "span",
+        "cls": "min-w-0 flex-1",
+        "besar": null
+      }
+    ],
+    "fontKecil": 0
+  },
+  "768|#/kelas/7": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 753,
+      "h": 61,
+      "right": 753
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "10px/10px",
+    "main": {
+      "x": 0,
+      "y": 61,
+      "w": 753,
+      "h": 791,
+      "right": 753
+    },
+    "mainPadY": "24px/24px",
+    "jarakHeaderIsi": 24,
+    "h1": {
+      "x": 118,
+      "y": 11,
+      "w": 102,
+      "h": 23,
+      "right": 220
+    },
+    "h1Teks": "Kelas 7",
+    "h1Px": 18,
+    "h1Baris": 1,
+    "kartu1": {
+      "x": 24,
+      "y": 85,
+      "w": 705,
+      "h": 130,
+      "right": 729
+    },
+    "kartu2": {
+      "x": 24,
+      "y": 243,
+      "w": 705,
+      "h": 515,
+      "right": 729
+    },
+    "jarakKartu": 28,
+    "parW": 0,
+    "parCh": null,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 852,
+      "w": 753,
+      "h": 48,
+      "right": 753
+    },
+    "marginKiri": 0,
+    "marginKanan": 15,
+    "tinggiDoc": 900,
+    "kartuCount": 14,
+    "celahBesar": [
+      {
+        "tag": "div",
+        "cls": "mt-4 flex justify-center",
+        "besar": null
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex cursor-pointer items-center ",
+        "besar": null
+      },
+      {
+        "tag": "span",
+        "cls": "flex h-9 shrink-0 items-center gap-1 rou",
+        "besar": 67
+      },
+      {
+        "tag": "span",
+        "cls": "flex h-12 w-12 shrink-0 items-center jus",
+        "besar": 61
+      },
+      {
+        "tag": "span",
+        "cls": "min-w-0 flex-1",
+        "besar": 57
+      }
+    ],
+    "fontKecil": 0
+  },
+  "768|#/kelas/7/materi/cmu6e5ugv0000oif005431yva": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 753,
+      "h": 66,
+      "right": 753
+    },
+    "headerSticky": "static",
+    "headerPadY": "10px/10px",
+    "main": {
+      "x": 0,
+      "y": 111,
+      "w": 753,
+      "h": 9771,
+      "right": 753
+    },
+    "mainPadY": "24px/24px",
+    "jarakHeaderIsi": 69,
+    "h1": {
+      "x": 68,
+      "y": 10,
+      "w": 617,
+      "h": 25,
+      "right": 685
+    },
+    "h1Teks": "Bilangan Bulat",
+    "h1Px": 20,
+    "h1Baris": 1,
+    "kartu1": {
+      "x": 24,
+      "y": 135,
+      "w": 705,
+      "h": 9723,
+      "right": 729
+    },
+    "kartu2": null,
+    "jarakKartu": null,
+    "parW": 663,
+    "parCh": 41.4,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 9881,
+      "w": 753,
+      "h": 48,
+      "right": 753
+    },
+    "marginKiri": 0,
+    "marginKanan": 15,
+    "tinggiDoc": 9929,
+    "kartuCount": 21,
+    "celahBesar": [
+      {
+        "tag": "div",
+        "cls": "lg:grid lg:grid-cols-[240px_minmax(0,1fr",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col gap-4",
+        "besar": null
+      },
+      {
+        "tag": "section",
+        "cls": "rounded-2xl border border-slate-200 bg-s",
+        "besar": null
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex cursor-pointer items-center ",
+        "besar": null
+      }
+    ],
+    "fontKecil": 0
+  },
+  "768|#/panduan": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 753,
+      "h": 61,
+      "right": 753
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "0px/0px",
+    "main": {
+      "x": 0,
+      "y": 61,
+      "w": 753,
+      "h": 3621,
+      "right": 753
+    },
+    "mainPadY": "24px/24px",
+    "jarakHeaderIsi": 24,
+    "h1": {
+      "x": 28,
+      "y": 169,
+      "w": 697,
+      "h": 78,
+      "right": 725
+    },
+    "h1Teks": "Peta Petualanganmu di Dunia Matematika",
+    "h1Px": 36.0704,
+    "h1Baris": 2,
+    "kartu1": {
+      "x": 24,
+      "y": 85,
+      "w": 705,
+      "h": 207,
+      "right": 729
+    },
+    "kartu2": {
+      "x": 24,
+      "y": 316,
+      "w": 705,
+      "h": 230,
+      "right": 729
+    },
+    "jarakKartu": 24,
+    "parW": 705,
+    "parCh": 44.1,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 3682,
+      "w": 753,
+      "h": 48,
+      "right": 753
+    },
+    "marginKiri": 0,
+    "marginKanan": 15,
+    "tinggiDoc": 3730,
+    "kartuCount": 40,
+    "celahBesar": [
+      {
+        "tag": "div",
+        "cls": "px-4 pb-4 pl-16 text-sm leading-[1.7] te",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "relative mx-auto mb-3 mt-2 w-full max-w-",
+        "besar": null
+      },
+      {
+        "tag": "button",
+        "cls": "bg-gradient-brand relative flex h-13 w-f",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "min-w-0",
+        "besar": 81
+      },
+      {
+        "tag": "p",
+        "cls": "mt-1 text-xs font-medium leading-snug te",
+        "besar": 81
+      }
+    ],
+    "fontKecil": 0
+  },
+  "768|#/analisa": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 753,
+      "h": 61,
+      "right": 753
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "0px/0px",
+    "main": {
+      "x": 0,
+      "y": 61,
+      "w": 753,
+      "h": 2911,
+      "right": 753
+    },
+    "mainPadY": "24px/24px",
+    "jarakHeaderIsi": 24,
+    "h1": {
+      "x": 24,
+      "y": 125,
+      "w": 705,
+      "h": 45,
+      "right": 729
+    },
+    "h1Teks": "Periksa Kualitas Soal Ulanganmu",
+    "h1Px": 36.0704,
+    "h1Baris": 1,
+    "kartu1": {
+      "x": 24,
+      "y": 85,
+      "w": 705,
+      "h": 141,
+      "right": 729
+    },
+    "kartu2": {
+      "x": 24,
+      "y": 250,
+      "w": 705,
+      "h": 2658,
+      "right": 729
+    },
+    "jarakKartu": 24,
+    "parW": 576,
+    "parCh": 41.1,
+    "parPx": 14,
+    "footer": {
+      "x": 0,
+      "y": 2972,
+      "w": 753,
+      "h": 48,
+      "right": 753
+    },
+    "marginKiri": 0,
+    "marginKanan": 15,
+    "tinggiDoc": 3020,
+    "kartuCount": 26,
+    "celahBesar": [
+      {
+        "tag": "p",
+        "cls": "mt-4 text-center text-xs font-medium lea",
+        "besar": null
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex cursor-pointer items-center ",
+        "besar": null
+      },
+      {
+        "tag": "p",
+        "cls": "mt-2 font-sans text-xs font-semibold tex",
+        "besar": 77
+      }
+    ],
+    "fontKecil": 0
+  },
+  "1440|#/": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 1425,
+      "h": 61,
+      "right": 1425
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "0px/0px",
+    "main": {
+      "x": 0,
+      "y": 61,
+      "w": 1425,
+      "h": 791,
+      "right": 1425
+    },
+    "mainPadY": "0px/0px",
+    "jarakHeaderIsi": 78,
+    "h1": {
+      "x": 97,
+      "y": 223,
+      "w": 604,
+      "h": 134,
+      "right": 700
+    },
+    "h1Teks": "DUNIA MATEMATIKA",
+    "h1Px": 70.4,
+    "h1Baris": 2,
+    "kartu1": {
+      "x": 73,
+      "y": 139,
+      "w": 1280,
+      "h": 482,
+      "right": 1353
+    },
+    "kartu2": {
+      "x": 73,
+      "y": 621,
+      "w": 1280,
+      "h": 153,
+      "right": 1353
+    },
+    "jarakKartu": 0,
+    "parW": 0,
+    "parCh": null,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 852,
+      "w": 1425,
+      "h": 48,
+      "right": 1425
+    },
+    "marginKiri": 0,
+    "marginKanan": 15,
+    "tinggiDoc": 900,
+    "kartuCount": 13,
+    "celahBesar": [
+      {
+        "tag": "section",
+        "cls": "wrap-app pb-10 md:pb-12",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "grid gap-3 lg:grid-cols-2 lg:gap-4",
+        "besar": null
+      },
+      {
+        "tag": "a",
+        "cls": "group relative isolate flex items-center",
+        "besar": null
+      },
+      {
+        "tag": "span",
+        "cls": "flex h-12 w-12 shrink-0 items-center jus",
+        "besar": null
+      },
+      {
+        "tag": "span",
+        "cls": "min-w-0 flex-1",
+        "besar": null
+      }
+    ],
+    "fontKecil": 0
+  },
+  "1440|#/kelas/7": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 1425,
+      "h": 61,
+      "right": 1425
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "10px/10px",
+    "main": {
+      "x": 73,
+      "y": 61,
+      "w": 1280,
+      "h": 791,
+      "right": 1353
+    },
+    "mainPadY": "24px/24px",
+    "jarakHeaderIsi": 24,
+    "h1": {
+      "x": 118,
+      "y": 11,
+      "w": 102,
+      "h": 23,
+      "right": 220
+    },
+    "h1Teks": "Kelas 7",
+    "h1Px": 18,
+    "h1Baris": 1,
+    "kartu1": {
+      "x": 97,
+      "y": 85,
+      "w": 1232,
+      "h": 130,
+      "right": 1329
+    },
+    "kartu2": {
+      "x": 97,
+      "y": 243,
+      "w": 1232,
+      "h": 290,
+      "right": 1329
+    },
+    "jarakKartu": 28,
+    "parW": 0,
+    "parCh": null,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 852,
+      "w": 1425,
+      "h": 48,
+      "right": 1425
+    },
+    "marginKiri": 73,
+    "marginKanan": 87,
+    "tinggiDoc": 900,
+    "kartuCount": 14,
+    "celahBesar": [
+      {
+        "tag": "div",
+        "cls": "mt-4 flex justify-center",
+        "besar": null
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex cursor-pointer items-center ",
+        "besar": null
+      },
+      {
+        "tag": "p",
+        "cls": "text-xs font-semibold leading-relaxed te",
+        "besar": 131
+      },
+      {
+        "tag": "section",
+        "cls": "anim-fade-up mt-7 lg:mt-0",
+        "besar": 109
+      },
+      {
+        "tag": "div",
+        "cls": "mt-2.5 flex flex-col items-center gap-2 ",
+        "besar": 109
+      }
+    ],
+    "fontKecil": 0
+  },
+  "1440|#/kelas/7/materi/cmu6e5ugv0000oif005431yva": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 1425,
+      "h": 66,
+      "right": 1425
+    },
+    "headerSticky": "static",
+    "headerPadY": "10px/10px",
+    "main": {
+      "x": 137,
+      "y": 66,
+      "w": 1152,
+      "h": 9582,
+      "right": 1289
+    },
+    "mainPadY": "24px/24px",
+    "jarakHeaderIsi": 24,
+    "h1": {
+      "x": 68,
+      "y": 10,
+      "w": 1289,
+      "h": 25,
+      "right": 1357
+    },
+    "h1Teks": "Bilangan Bulat",
+    "h1Px": 20,
+    "h1Baris": 1,
+    "kartu1": {
+      "x": 161,
+      "y": 90,
+      "w": 1104,
+      "h": 9534,
+      "right": 1265
+    },
+    "kartu2": null,
+    "jarakKartu": null,
+    "parW": 778,
+    "parCh": 48.6,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 9647,
+      "w": 1425,
+      "h": 48,
+      "right": 1425
+    },
+    "marginKiri": 137,
+    "marginKanan": 151,
+    "tinggiDoc": 9695,
+    "kartuCount": 21,
+    "celahBesar": [
+      {
+        "tag": "div",
+        "cls": "lg:grid lg:grid-cols-[240px_minmax(0,1fr",
+        "besar": null
+      },
+      {
+        "tag": "aside",
+        "cls": "hidden lg:block",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "sticky top-[76px] max-h-[calc(100dvh-96p",
+        "besar": null
+      },
+      {
+        "tag": "nav",
+        "cls": "nice-scroll",
+        "besar": null
+      },
+      {
+        "tag": "ol",
+        "cls": "flex flex-col gap-0.5",
+        "besar": null
+      }
+    ],
+    "fontKecil": 0
+  },
+  "1440|#/panduan": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 1425,
+      "h": 61,
+      "right": 1425
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "0px/0px",
+    "main": {
+      "x": 73,
+      "y": 61,
+      "w": 1280,
+      "h": 2744,
+      "right": 1353
+    },
+    "mainPadY": "24px/24px",
+    "jarakHeaderIsi": 24,
+    "h1": {
+      "x": 101,
+      "y": 169,
+      "w": 1224,
+      "h": 48,
+      "right": 1325
+    },
+    "h1Teks": "Peta Petualanganmu di Dunia Matematika",
+    "h1Px": 44,
+    "h1Baris": 1,
+    "kartu1": {
+      "x": 97,
+      "y": 85,
+      "w": 1232,
+      "h": 176,
+      "right": 1329
+    },
+    "kartu2": {
+      "x": 97,
+      "y": 285,
+      "w": 1232,
+      "h": 197,
+      "right": 1329
+    },
+    "jarakKartu": 24,
+    "parW": 606,
+    "parCh": 37.9,
+    "parPx": 16,
+    "footer": {
+      "x": 0,
+      "y": 2805,
+      "w": 1425,
+      "h": 48,
+      "right": 1425
+    },
+    "marginKiri": 73,
+    "marginKanan": 87,
+    "tinggiDoc": 2853,
+    "kartuCount": 40,
+    "celahBesar": [
+      {
+        "tag": "div",
+        "cls": "px-4 pb-4 pl-16 text-sm leading-[1.7] te",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "relative mx-auto mb-3 mt-2 w-full max-w-",
+        "besar": null
+      },
+      {
+        "tag": "button",
+        "cls": "bg-gradient-brand relative flex h-13 w-f",
+        "besar": null
+      },
+      {
+        "tag": "div",
+        "cls": "mt-3.5 text-15 leading-[1.75] text-slate",
+        "besar": 295
+      },
+      {
+        "tag": "p",
+        "cls": "mt-2.5",
+        "besar": 295
+      }
+    ],
+    "fontKecil": 0
+  },
+  "1440|#/analisa": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 1425,
+      "h": 61,
+      "right": 1425
+    },
+    "headerSticky": "sticky",
+    "headerPadY": "0px/0px",
+    "main": {
+      "x": 73,
+      "y": 61,
+      "w": 1280,
+      "h": 1976,
+      "right": 1353
+    },
+    "mainPadY": "24px/24px",
+    "jarakHeaderIsi": 24,
+    "h1": {
+      "x": 97,
+      "y": 125,
+      "w": 1232,
+      "h": 55,
+      "right": 1329
+    },
+    "h1Teks": "Periksa Kualitas Soal Ulanganmu",
+    "h1Px": 44,
+    "h1Baris": 1,
+    "kartu1": {
+      "x": 97,
+      "y": 85,
+      "w": 1232,
+      "h": 151,
+      "right": 1329
+    },
+    "kartu2": {
+      "x": 201,
+      "y": 260,
+      "w": 1024,
+      "h": 1713,
+      "right": 1225
+    },
+    "jarakKartu": 24,
+    "parW": 576,
+    "parCh": 41.1,
+    "parPx": 14,
+    "footer": {
+      "x": 0,
+      "y": 2037,
+      "w": 1425,
+      "h": 48,
+      "right": 1425
+    },
+    "marginKiri": 73,
+    "marginKanan": 87,
+    "tinggiDoc": 2085,
+    "kartuCount": 26,
+    "celahBesar": [
+      {
+        "tag": "p",
+        "cls": "mt-4 text-center text-xs font-medium lea",
+        "besar": null
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex cursor-pointer items-center ",
+        "besar": null
+      },
+      {
+        "tag": "p",
+        "cls": "mt-2 font-sans text-xs font-semibold tex",
+        "besar": 537
+      },
+      {
+        "tag": "p",
+        "cls": "mt-2 font-sans text-xs font-semibold tex",
+        "besar": 421
+      },
+      {
+        "tag": "div",
+        "cls": "grid gap-0 sm:grid-cols-2",
+        "besar": 407
+      }
+    ],
+    "fontKecil": 0
+  },
+  "firefox": {
+    "error": "Firefox Playwright tidak terpasang — dilewati"
+  }
+}
+===== Dukungan peramban (caniuse + BCD) (.audit-v600/riset/dukungan-701.json) =====
+{
+  "diambil": "2026-12-01T06:43:32.841Z",
+  "sumber": [
+    "https://raw.githubusercontent.com/Fyrd/caniuse/main/data.json",
+    "https://raw.githubusercontent.com/mdn/browser-compat-data/main/"
+  ],
+  "fitur": {
+    "view-transitions": [
+      {
+        "id": "cross-document-view-transitions",
+        "judul": "View Transitions (cross-document)",
+        "status": "wd",
+        "y": 87.73,
+        "a": 1.87,
+        "pertama": {
+          "chrome": "126",
+          "edge": "126",
+          "firefox": null,
+          "safari": "27",
+          "ios_saf": "18.2",
+          "and_chr": "158",
+          "and_ff": null,
+          "samsung": null
+        }
+      },
+      {
+        "id": "view-transitions",
+        "judul": "View Transitions API (single-document)",
+        "status": "wd",
+        "y": 93.17,
+        "a": 0,
+        "pertama": {
+          "chrome": "111",
+          "edge": "111",
+          "firefox": "144",
+          "safari": "27",
+          "ios_saf": "18.0",
+          "and_chr": "158",
+          "and_ff": "161",
+          "samsung": "23"
+        }
+      }
+    ],
+    "scroll-driven": [],
+    "text-wrap": [
+      {
+        "id": "css-text-wrap-balance",
+        "judul": "CSS text-wrap: balance",
+        "status": "wd",
+        "y": 89.33,
+        "a": 4.56,
+        "pertama": {
+          "chrome": "130",
+          "edge": "130",
+          "firefox": "121",
+          "safari": "27",
+          "ios_saf": "17.5",
+          "and_chr": "158",
+          "and_ff": "161",
+          "samsung": null
+        }
+      }
+    ],
+    "content-visibility": [
+      {
+        "id": "css-content-visibility",
+        "judul": "CSS content-visibility",
+        "status": "wd",
+        "y": 95.19,
+        "a": 0,
+        "pertama": {
+          "chrome": "85",
+          "edge": "85",
+          "firefox": "125",
+          "safari": "27",
+          "ios_saf": "18.0",
+          "and_chr": "158",
+          "and_ff": "161",
+          "samsung": "20"
+        }
+      }
+    ],
+    "scrollbar": [
+      {
+        "id": "css-scrollbar",
+        "judul": "CSS scrollbar styling",
+        "status": "cr",
+        "y": 88.72,
+        "a": 5.73,
+        "pertama": {
+          "chrome": "121",
+          "edge": "121",
+          "firefox": "64",
+          "safari": "27",
+          "ios_saf": "26.2",
+          "and_chr": "158",
+          "and_ff": "161",
+          "samsung": "25"
+        }
+      }
+    ],
+    "scroll-snap": [
+      {
+        "id": "css-snappoints",
+        "judul": "CSS Scroll Snap",
+        "status": "cr",
+        "y": 97.35,
+        "a": 0.19,
+        "pertama": {
+          "chrome": "69",
+          "edge": "79",
+          "firefox": "68",
+          "safari": "11",
+          "ios_saf": "11.0-11.2",
+          "and_chr": "158",
+          "and_ff": "161",
+          "samsung": "20"
+        }
+      }
+    ],
+    "starting-style": [],
+    "scrollend": [],
+    "scrollbar-gutter": [],
+    "popover": [],
+    "inert": [],
+    "color-mix": [],
+    "oklch": [],
+    "light-dark": [],
+    "has": [
+      {
+        "id": "css-has",
+        "judul": ":has() CSS relational pseudo-class",
+        "status": "wd",
+        "y": 96.09,
+        "a": 0,
+        "pertama": {
+          "chrome": "105",
+          "edge": "105",
+          "firefox": "121",
+          "safari": "27",
+          "ios_saf": "15.4",
+          "and_chr": "158",
+          "and_ff": "161",
+          "samsung": "20"
+        }
+      }
+    ],
+    "nesting": [
+      {
+        "id": "css-nesting",
+        "judul": "CSS Nesting",
+        "status": "wd",
+        "y": 93.39,
+        "a": 1.35,
+        "pertama": {
+          "chrome": "120",
+          "edge": "120",
+          "firefox": "117",
+          "safari": "27",
+          "ios_saf": "17.2",
+          "and_chr": "158",
+          "and_ff": "161",
+          "samsung": "25"
+        }
+      }
+    ],
+    "subgrid": [
+      {
+        "id": "css-subgrid",
+        "judul": "CSS Subgrid",
+        "status": "cr",
+        "y": 94.68,
+        "a": 0,
+        "pertama": {
+          "chrome": "117",
+          "edge": "117",
+          "firefox": "71",
+          "safari": "27",
+          "ios_saf": "16.0",
+          "and_chr": "158",
+          "and_ff": "161",
+          "samsung": "24"
+        }
+      }
+    ],
+    "container-query": [],
+    "dialog": [
+      {
+        "id": "dialog",
+        "judul": "Dialog element",
+        "status": "ls",
+        "y": 97.27,
+        "a": 0,
+        "pertama": {
+          "chrome": "37",
+          "edge": "79",
+          "firefox": "98",
+          "safari": "27",
+          "ios_saf": "15.4",
+          "and_chr": "158",
+          "and_ff": "161",
+          "samsung": "4"
+        }
+      }
+    ],
+    "field-sizing": [],
+    "speculation": [],
+    "anchor": [
+      {
+        "id": "css-anchor-positioning",
+        "judul": "CSS Anchor Positioning",
+        "status": "wd",
+        "y": 2.75,
+        "a": 85.2,
+        "pertama": {
+          "chrome": null,
+          "edge": null,
+          "firefox": null,
+          "safari": "27",
+          "ios_saf": "27.0",
+          "and_chr": null,
+          "and_ff": null,
+          "samsung": null
+        }
+      }
+    ],
+    "text-box-trim": [],
+    "cascade-layers": [
+      {
+        "id": "css-cascade-layers",
+        "judul": "CSS Cascade Layers",
+        "status": "cr",
+        "y": 97.09,
+        "a": 0,
+        "pertama": {
+          "chrome": "99",
+          "edge": "99",
+          "firefox": "97",
+          "safari": "27",
+          "ios_saf": "15.4",
+          "and_chr": "158",
+          "and_ff": "161",
+          "samsung": "20"
+        }
+      }
+    ],
+    "dvh": [],
+    "css-variables": []
+  },
+  "bcd": {
+    "document.startViewTransition": {
+      "chrome": {
+        "versi": "111"
+      },
+      "firefox": {
+        "versi": "144"
+      },
+      "safari": {
+        "versi": "18"
+      }
+    },
+    "animation-timeline": {
+      "chrome": {
+        "versi": "115"
+      },
+      "firefox": {
+        "versi": "159"
+      },
+      "safari": {
+        "versi": "26"
+      }
+    },
+    "scroll-timeline": {
+      "chrome": {
+        "versi": "115"
+      },
+      "firefox": {
+        "versi": "159"
+      },
+      "safari": {
+        "versi": "26"
+      }
+    },
+    "@starting-style": {
+      "chrome": {
+        "versi": "117"
+      },
+      "firefox": {
+        "versi": "129"
+      },
+      "safari": {
+        "versi": "17.5"
+      }
+    },
+    "scrollbar-gutter": {
+      "chrome": {
+        "versi": "94"
+      },
+      "firefox": {
+        "versi": "97"
+      },
+      "safari": {
+        "versi": "18.2"
+      }
+    },
+    "scrollbar-width": {
+      "chrome": {
+        "versi": "121"
+      },
+      "firefox": {
+        "versi": "64"
+      },
+      "safari": {
+        "versi": "18.2"
+      }
+    },
+    "text-wrap-style": {
+      "chrome": {
+        "versi": "130"
+      },
+      "firefox": {
+        "versi": "124"
+      },
+      "safari": {
+        "versi": "17.5"
+      }
+    },
+    "text-box-trim": {
+      "chrome": {
+        "versi": "133"
+      },
+      "firefox": {
+        "versi": "154"
+      },
+      "safari": {
+        "versi": "18.2"
+      }
+    },
+    "field-sizing": {
+      "chrome": {
+        "versi": "123"
+      },
+      "firefox": {
+        "versi": "152"
+      },
+      "safari": {
+        "versi": "26.2"
+      }
+    },
+    "light-dark()": {
+      "chrome": {
+        "versi": "123"
+      },
+      "firefox": {
+        "versi": "120"
+      },
+      "safari": {
+        "versi": "17.5"
+      }
+    },
+    "color-mix()": {
+      "chrome": {
+        "versi": "111"
+      },
+      "firefox": {
+        "versi": "113"
+      },
+      "safari": {
+        "versi": "16.2"
+      }
+    },
+    "oklch()": {
+      "chrome": {
+        "versi": "111"
+      },
+      "firefox": {
+        "versi": "113"
+      },
+      "safari": {
+        "versi": "15.4"
+      }
+    },
+    "scrollend": {
+      "chrome": {
+        "versi": "114"
+      },
+      "firefox": {
+        "versi": "109"
+      },
+      "safari": {
+        "versi": "26.2"
+      }
+    },
+    "inert": {
+      "chrome": {
+        "versi": "102"
+      },
+      "firefox": {
+        "versi": "112"
+      },
+      "safari": {
+        "versi": "15.5"
+      }
+    },
+    "popover": {
+      "chrome": {
+        "versi": "114"
+      },
+      "firefox": {
+        "versi": "125"
+      },
+      "safari": {
+        "versi": "17"
+      }
+    },
+    "speculation-rules": {
+      "chrome": {
+        "versi": "109"
+      },
+      "firefox": {
+        "versi": "preview"
+      },
+      "safari": {
+        "versi": "27.3"
+      }
+    },
+    "requestIdleCallback": {
+      "chrome": {
+        "versi": "47"
+      },
+      "firefox": {
+        "versi": "55"
+      },
+      "safari": {
+        "versi": "preview",
+        "bendera": true
+      }
+    },
+    "VisualViewport": {
+      "chrome": {
+        "versi": "61"
+      },
+      "firefox": {
+        "versi": "91"
+      },
+      "safari": {
+        "versi": "13"
+      }
+    },
+    "env()": {
+      "galat": "404 https://raw.githubusercontent.com/mdn/browser-compat-data/main/css/at-rules/"
+    },
+    "dialog showModal": {
+      "chrome": {
+        "versi": "37"
+      },
+      "firefox": {
+        "versi": "98"
+      },
+      "safari": {
+        "versi": "15.4"
+      }
+    },
+    "CSS.supports": {
+      "galat": "kunci tidak ditemukan"
+    }
+  }
+}

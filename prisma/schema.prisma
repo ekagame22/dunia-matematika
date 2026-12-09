@@ -1,0 +1,156 @@
+// ============================================================
+// DUNIA MATEMATIKA — Skema database
+// - Guru          : akun guru untuk menambah materi & latihan
+// - GuruSession   : token sesi login guru
+// - CustomMateri  : materi dari guru per kelas (terstruktur /
+//                   HTML per sub-materi / SATU HTML penuh)
+// - Latihan       : paket soal latihan / ulangan — punya KODE
+//                   AKSES 4 karakter (siswa masukkan kode sebelum
+//                   mengerjakan), TIMER (menit, opsional) dan
+//                   JADWAL buka/tutup (opsional, ala Google Form)
+// - LatihanAttempt: hasil pengerjaan oleh siswa (nama, kelas,
+//                   skor 0–100, jawaban tiap soal) — dilihat guru
+// - SiteVisit     : (PENSIUN v3.2) pelacakan kunjungan dihapus
+// - KkmSetting    : KKM per kelas — status Tuntas/Belum Tuntas
+// - ResetLog      : jejak atur-ulang kesempatan pengerjaan
+//
+// KELAS TERBUKA UNTUK UMUM: kode kelas & kunci materi DIHAPUS —
+// siswa masuk kelas mana pun bebas; gerbang hanya muncul saat
+// mengerjakan latihan/ulangan (kode akses 4 karakter per paket).
+// ============================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Guru {
+  id           String        @id @default(cuid())
+  username     String        @unique
+  passwordHash String
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  sessions     GuruSession[]
+}
+
+model GuruSession {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  guruId    String
+  guru      Guru     @relation(fields: [guruId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model CustomMateri {
+  id        String   @id @default(cuid())
+  kelas     Int
+  title     String
+  order     Int      @default(0)
+  published Boolean  @default(true)
+  /** JSON: MateriSection[] — judul, penjelasan, rumus, contoh soal */
+  sections  String
+  /** Mode MATERI HTML PENUH: satu dokumen HTML utuh untuk seluruh
+   *  materi (tempelan dari AI lain). null = pakai sections. */
+  htmlFull  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Latihan {
+  id         String    @id @default(cuid())
+  kelas      Int
+  title      String
+  /** "custom:<materiId>" — materi guru tempat paket ini dipasang */
+  target     String
+  order      Int       @default(0)
+  published  Boolean   @default(true)
+  /** Tingkat kesulitan: "mudah" | "sedang" | "sulit" (default sedang) */
+  difficulty String    @default("sedang")
+  /** Jenis: "latihan" (latihan biasa, maks 2x) | "ulangan" (evaluasi, 1x) */
+  kind       String    @default("latihan")
+  /** KODE AKSES 4 karakter — siswa memasukkannya sebelum mengerjakan.
+   *  null/kosong = paket terbuka (tanpa kode). */
+  accessCode String?
+  /** Batas waktu pengerjaan dalam MENIT — null = tanpa timer */
+  timeLimit  Int?
+  /** Jendela pengerjaan (ala Google Form): null = tanpa batas.
+   *  openAt = dibuka mulai · closeAt = ditutup sejak */
+  openAt     DateTime?
+  closeAt    DateTime?
+  /** Petunjuk & peraturan khusus dari guru (teks multi-baris,
+   *  satu baris = satu poin) — tampil di layar BRIEFING sebelum
+   *  siswa menekan tombol mulai. null = hanya teks bawaan. */
+  briefing   String?
+  /** JSON: QuizItem[] — prompt, context, 4 opsi, jawaban, pembahasan */
+  items      String
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  attempts   LatihanAttempt[]
+}
+
+model LatihanAttempt {
+  id           String        @id @default(cuid())
+  latihanId    String
+  latihan      Latihan       @relation(fields: [latihanId], references: [id], onDelete: Cascade)
+  studentName  String
+  /** kelas paralel yang ditulis siswa, mis. "7A" */
+  studentKelas String
+  /** ID perangkat (UUID klien) — batas pengerjaan juga ditegakkan
+   *  per perangkat supaya siswa tidak bisa mengulang dengan memakai
+   *  nama orang lain */
+  deviceId     String?
+  /** Nilai ternormalisasi 0–100 (bobot otomatis 100/jumlah soal) */
+  score        Float
+  correct      Int
+  total        Int
+  /** berapa menit pengerjaan berlangsung (timer otomatis tercatat) */
+  durationMin  Float?
+  /** JSON: AnswerRecord[] — outcome, jawaban siswa, jawaban benar, poin */
+  answers      String
+  finishedAt   DateTime      @default(now())
+}
+
+/** (PENSIUN v3.2) Kunjungan perangkat — TIDAK dipakai lagi:
+ *  pelacakan akses dihapus dari seluruh aplikasi (privasi siswa);
+ *  baris lama sudah dibersihkan lewat skrip hapus-visits. Model
+ *  dipertahankan agar skema stabil (tabel kosong, tak ditulis). */
+model SiteVisit {
+  id        String   @id @default(cuid())
+  /** UUID perangkat klien (anonim — tanpa nama) */
+  deviceId  String
+  /** kelas yang sedang dibuka saat kunjungan dicatat (null = beranda) */
+  kelas     Int?
+  /** layar asal kunjungan: "home" | "kelas" | "panduan" | "materi" */
+  screen    String?
+  visitedAt DateTime @default(now())
+}
+
+// ============================================================
+// Log reset kesempatan pengerjaan + KKM
+// ============================================================
+
+model ResetLog {
+  id           String   @id @default(cuid())
+  studentName  String
+  /** kelas paralel siswa, mis. "7A" */
+  studentKelas String
+  /** label materi/paket yang diatur ulang, mis. "Semua paket (3 materi)" */
+  materi       String
+  /** jumlah pengerjaan yang ikut terhapus */
+  deletedCount Int
+  resetAt      DateTime @default(now())
+}
+
+/** KKM (Kriteria Ketuntasan Minimal) per kelas — nilai minimum
+ *  agar latihan/ulangan dinyatakan TUNTAS. Tanpa baris = pakai
+ *  DEFAULT_KKM (70). */
+model KkmSetting {
+  kelas     Int      @id
+  value     Int
+  updatedAt DateTime @updatedAt
+}

@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+await page.goto('http://localhost:3000/', { waitUntil: 'domcontentloaded' });
+await page.waitForTimeout(3500);
+await page.locator('ul[aria-label*="Daftar materi"] button').first().click();
+await page.waitForTimeout(1500);
+await page.locator('button[aria-label="Kembali ke daftar materi"]').click();
+await page.waitForTimeout(800);
+const t = await page.title();
+console.log(`${t.includes('Kelas') ? '✓' : '✗'} — kembali dari materi → "${t}"`);
+await browser.close();

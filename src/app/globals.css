@@ -1,0 +1,1699 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  /* v4.16 — font DISPLAY (judul & angka): Plus Jakarta Sans.
+     Memunculkan utilitas `font-display` di seluruh aplikasi. */
+  --font-display: var(--font-jakarta);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ============================================================
+   REMAP SKALA WARNA TAILWIND → PALET v6.0 "SAPPHIRE & INK"
+
+   Trik yang sama sejak v3: kode memakai kelas Tailwind lama
+   (emerald-*, amber-*, slate-*). Skala di bawah MENIMPA nilai
+   bawaan Tailwind sehingga seluruh aplikasi berganti palet
+   SEKALIGUS tanpa menyentuh ratusan berkas.
+
+   • emerald-* → BIRU SAPPHIRE (jangkar identitas dari gambar
+                  guru, TIDAK diubah: #E3F2FD · #90CAF9 · #2196F3 · #0D47A1)
+   • slate-*   → TINTA NAVY (bukan abu-abu netral) — teks &
+                  permukaan gelap satu keluarga warna dengan biru
+   • amber-*   → EMAS (aksen mewah, hemat dipakai)
+   • sky/violet/rose → dibuat sedikit lebih pekat agar teks
+                  putih/berwarna di atasnya lulus kontras AA
+
+   KONTRAS (dihitung scripts/verifikasi/palet-v600.mjs, bukan
+   kira-kira) — aturan pemakaian di mode terang:
+   · teks putih  → latar biru MIN. 600 (#1976D2 = 4,60:1)
+   · teks brand  → biru 700 di putih (5,9:1) · 800 di atas chip
+   · teks redup  → tinta-400 (#5D6C83 = 5,2:1 di putih)
+   · teks emas   → emas 800 (#6F5310 = 6,3:1) · angka emas besar 600
+   ============================================================ */
+@theme {
+  /* v6.0.1 — PERMUKAAN YANG IKUT TEMA. bg-page / bg-surface / bg-inset
+     kini memakai variabel (bukan nilai tetap): nilai mode terang di sini,
+     nilai mode gelap ditimpa di blok .dark. Sebelumnya token ini terkunci
+     terang, jadi tiap kartu harus ditulis `dark:bg-…` sendiri — satu pun
+     yang terlewat jadi kartu PUTIH di mode gelap. */
+  --color-page: #f5f8fd;
+  --color-surface: #ffffff;
+  --color-inset: #e9eff7;
+
+  /* -- biru sapphire (pengganti emerald) — 4 jangkar dari gambar -- */
+  --color-emerald-50: #e3f2fd; /* ★ dari gambar */
+  --color-emerald-100: #bbdefb;
+  --color-emerald-200: #90caf9; /* ★ dari gambar */
+  --color-emerald-300: #64b5f6;
+  --color-emerald-400: #42a5f5;
+  --color-emerald-500: #2196f3; /* ★ biru utama dari gambar — hiasan/ikon saja */
+  --color-emerald-600: #1976d2; /* tombol solid: teks putih 4,6:1 */
+  --color-emerald-700: #1565c0;
+  --color-emerald-800: #0d47a1; /* ★ navy dari gambar */
+  --color-emerald-900: #0b3c85;
+  --color-emerald-950: #072a5c;
+
+  /* -- TOSKA (v4.13 — aksen sekunder halus, permintaan guru: "aksen
+     warna selain biru"). Hijau-biru penuh kelas yang SEKELUARGA dengan
+     biru sapphire di atas: dipakai hemat — chip kategori "Baik", ikon
+     Langkah 2, gradient identitas fitur Analisa (emerald→teal).
+     Kontras: 600=#1F7A70 (teks putih 5,3:1 AA) · 700=#1A635B (6,4:1)
+     · 800=#164F49; pasangan 100-bergaya-800 tetap terbaca. -- */
+  --color-teal-50: #effaf7;
+  --color-teal-100: #d7f1ec;
+  --color-teal-200: #aee3da;
+  --color-teal-300: #7fcfc4;
+  --color-teal-400: #52b5a9;
+  --color-teal-500: #38998e;
+  --color-teal-600: #1f7a70;
+  --color-teal-700: #1a635b;
+  --color-teal-800: #164f49;
+  --color-teal-900: #123f3a;
+  --color-teal-950: #092724;
+
+  /* -- EMAS (semantik; selaras emas logo asli #FFC000). v6.0: langkah
+     700–900 digelapkan agar teks emas lulus AA (600=#B78A21 hanya untuk
+     angka BESAR ≥ 24px; teks biasa pakai 800). -- */
+  --color-amber-50: #fdf8e8;
+  --color-amber-100: #f9edc4;
+  --color-amber-200: #f3dc8c;
+  --color-amber-300: #edcb5c;
+  --color-amber-400: #e7bb3f;
+  --color-amber-500: #e3b63c;
+  --color-amber-600: #b78a21;
+  --color-amber-700: #8f6a14;
+  --color-amber-800: #6f5310;
+  --color-amber-900: #56400c;
+  --color-amber-950: #33270a;
+
+  /* -- LANGIT (info / "azure"): dipakai kartu Panduan, chip info -- */
+  --color-sky-50: #f0f9fe;
+  --color-sky-100: #dcf0fc;
+  --color-sky-200: #bce2fa;
+  --color-sky-300: #8ecdf7;
+  --color-sky-400: #5cb3f2;
+  --color-sky-500: #2f97e6;
+  --color-sky-600: #1579c4;
+  --color-sky-700: #12619d; /* latar teks putih: 5,9:1 */
+  --color-sky-800: #134f80;
+  --color-sky-900: #15426a;
+  --color-sky-950: #0a2943;
+
+  /* -- UNGU (semantik: ULANGAN & pratinjau guru) -- */
+  --color-violet-50: #f6f3ff;
+  --color-violet-100: #ece6ff;
+  --color-violet-200: #dcd2ff;
+  --color-violet-300: #c4b2ff;
+  --color-violet-400: #a684ff;
+  --color-violet-500: #8b5cf6;
+  --color-violet-600: #7540e8;
+  --color-violet-700: #6330cc;
+  --color-violet-800: #5227a6;
+  --color-violet-900: #452385;
+  --color-violet-950: #251247;
+
+  /* -- ROSE (semantik: salah / berbahaya / nilai rendah) -- */
+  --color-rose-50: #fff1f3;
+  --color-rose-100: #ffe1e6;
+  --color-rose-200: #ffc7d0;
+  --color-rose-300: #ffa3b1;
+  --color-rose-400: #ff7088;
+  --color-rose-500: #f0435f;
+  --color-rose-600: #d91f43; /* teks di putih 5,0:1 · latar teks putih 5,0:1 */
+  --color-rose-700: #b9153a;
+  --color-rose-800: #96143a;
+  --color-rose-900: #7c1435;
+  --color-rose-950: #450a1d;
+
+  /* -- TINTA NAVY (pengganti abu-abu netral) — teks & permukaan.
+     v6.0: 400 & 500 DIGELAPKAN agar teks redup/sekunder lulus AA di
+     semua latar terang (400 = 5,2:1 di putih, 4,6:1 di chip biru muda).
+     800–950 = permukaan navy (panel, footer) DAN latar kartu mode
+     gelap. Langkah 300–500 di-override ulang di .dark (bawah). -- */
+  --color-slate-50: #f6f8fb;
+  --color-slate-100: #edf1f6;
+  --color-slate-200: #dbe3ee;
+  --color-slate-300: #c3cddc;
+  --color-slate-400: #5d6c83;
+  --color-slate-500: #48566e;
+  --color-slate-600: #374357;
+  --color-slate-700: #283343;
+  --color-slate-800: #1a2331;
+  --color-slate-900: #0f1725;
+  --color-slate-950: #080d17;
+
+  /* -- biru es (aksen lembut; dipakai teks footer di atas navy) -- */
+  --color-cream: #e3f2fd;
+
+  /* bobot huruf tertinggi = 800 (font-black jatuh ke 800, bukan 900):
+     Plus Jakarta Sans hanya dibuat sampai 800 — 900 berarti huruf
+     "dipaksa tebal" (faux bold) yang menghabisi celah huruf */
+  --font-weight-black: 800;
+
+  /* v6.0 — SKALA UKURAN HURUF: 12 · 13 · 14 · 15 · 16 · 18 · 20 · 24 · 30 · 36.
+     Dua langkah tambahan di antara ukuran bawaan Tailwind (text-13, text-15)
+     supaya tingkat teks tidak lagi ditulis dengan angka pecahan
+     (10,5px · 11,5px · 12,5px · 13,5px …). Ukuran terkecil yang boleh
+     dipakai untuk teks = 12px. */
+  --text-13: 0.8125rem;
+  --text-13--line-height: 1.5;
+  --text-15: 0.9375rem;
+  --text-15--line-height: 1.55;
+
+  /* ============================================================
+     v6.0 — KEDALAMAN BERLAPIS "KERTAS DI ATAS KERTAS"
+     Bayangan bernuansa TINTA NAVY (#102A5C), dua–tiga lapis per
+     tingkat: kontak rapat + pendar jarak. Di mode terang bayangan
+     inilah yang memisahkan kartu dari latar (bukan garis tebal).
+     shadow-brand/shadow-gold = bayangan berwarna untuk tombol utama.
+     ============================================================ */
+  --shadow-2xs: 0 1px 1px 0 rgb(16 42 92 / 0.05);
+  --shadow-xs: 0 1px 2px 0 rgb(16 42 92 / 0.06);
+  --shadow-sm: 0 1px 2px 0 rgb(16 42 92 / 0.06), 0 2px 6px -1px rgb(16 42 92 / 0.08);
+  --shadow-md: 0 2px 4px -2px rgb(16 42 92 / 0.08), 0 8px 20px -6px rgb(16 42 92 / 0.14);
+  --shadow-lg: 0 4px 8px -4px rgb(16 42 92 / 0.08), 0 16px 36px -10px rgb(16 42 92 / 0.18);
+  --shadow-xl: 0 8px 16px -8px rgb(16 42 92 / 0.10), 0 28px 56px -16px rgb(16 42 92 / 0.24);
+  --shadow-2xl: 0 16px 32px -12px rgb(16 42 92 / 0.18), 0 44px 88px -24px rgb(16 42 92 / 0.32);
+  --shadow-inset: inset 0 1px 2px 0 rgb(16 42 92 / 0.06);
+  --shadow-brand: inset 0 1px 0 0 rgb(255 255 255 / 0.2), 0 1px 2px 0 rgb(13 71 161 / 0.3), 0 10px 22px -10px rgb(21 101 192 / 0.6);
+  --shadow-gold: inset 0 1px 0 0 rgb(255 255 255 / 0.35), 0 1px 2px 0 rgb(120 89 15 / 0.3), 0 10px 22px -10px rgb(179 135 34 / 0.6);
+}
+
+:root {
+  --radius: 0.75rem;
+  /* v4.16 — rantai font display: judul memakai Plus Jakarta Sans,
+     jatuh ke Inter bila var environment belum terpasang. */
+  --font-display: var(--font-jakarta), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  /* ============================================================
+     SISTEM GERAK "SELEVEL APPLE" (v2.9)
+     Dua kurva khas iOS dipakai konsisten di seluruh situs:
+     · --ease-apple     : kurva lembar iOS (0.32, 0.72, 0, 1) —
+                          interaksi (tekan tombol, indikator tab,
+                          lipat panel) — cepat menempel, lunak berhenti
+     · --ease-out-apple : kurva kemunculan konten (0.16, 1, 0.3, 1)
+                          — geser masuk lalu meluncur tenang
+     Tekanan tombol ASIMETRIS: masuk 100ms (responsif), kembali
+     260ms kurva apple (terasa "mengembal" halus seperti iOS).
+     ============================================================ */
+  --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out-apple: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-press-in: 100ms;
+  --dur-press-out: 220ms;
+  /* v3.2 — GERAK MASUK/KELUAR SERASI (dialog, panel, overlay):
+     · MASUK  : 280ms kurva kemunculan (meluncur tenang, deselerasi)
+     · KELUAR : 190ms kurva percepat (gesit memudar, tidak menyentak)
+     Dialog Radix memakai nilai ini lewat kelas utilitas di
+     dialog.tsx / alert-dialog.tsx — satu bahasa gerak di seluruh
+     situs: semua fitur terasa membuka & menutup dengan irama sama. */
+  --ease-in-apple: cubic-bezier(0.4, 0, 1, 1);
+  --dur-in-apple: 280ms;
+  --dur-out-apple: 190ms;
+  /* v3.3 — TRANSISI LAYAR & GERAK PREMIUM (halus, cerdas, segar):
+     · --dur-screen  : durasi transisi pergantian layar (fade +
+                        naik + fokus jernih) — dipakai .anim-screen
+                        di AppShell (key={screen})
+     · --ease-spring : pegas lembut dengan overshoot SANGAT kecil
+                        (1.03) — dipakai seperlunya untuk momen
+                        "hadiah" (nilai akhir muncul) agar terasa
+                        hidup tanpa pernah terasa norak */
+  --dur-screen: 200ms;
+  --ease-spring: cubic-bezier(0.34, 1.28, 0.5, 1);
+  /* v6.0 mode terang "Sapphire & Ink": kertas biru muda + tinta navy
+     + biru sapphire 600 sebagai warna utama (teks putih 4,6:1 AA) */
+  --background: #f5f8fd;
+  --foreground: #12203a;
+  --card: #ffffff;
+  --card-foreground: #12203a;
+  --popover: #ffffff;
+  --popover-foreground: #12203a;
+  --primary: #1976d2;
+  --primary-foreground: #ffffff;
+  --secondary: #e9eff7;
+  --secondary-foreground: #12203a;
+  --muted: #e9eff7;
+  /* teks sekunder: 6,6:1 di putih — keterangan kecil tetap jernih */
+  --muted-foreground: #4b5870;
+  --accent: #e3f2fd;
+  --accent-foreground: #0d47a1;
+  --destructive: #c4123a;
+  /* border kartu sedikit lebih jelas (#d9e7f6→#d7e0ec) */
+  --border: #d7e0ec;
+  --input: #c9d5e5;
+  --ring: #1976d2;
+  --chart-1: #1976d2;
+  --chart-2: #64b5f6;
+  --chart-3: #0d47a1;
+  --chart-4: #90caf9;
+  --chart-5: #e3b63c;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #12203a;
+  --sidebar-primary: #0d47a1;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e3f2fd;
+  --sidebar-accent-foreground: #0d47a1;
+  --sidebar-border: #d7e0ec;
+  --sidebar-ring: #2196f3;
+}
+
+.dark {
+  /* v6.0 mode gelap "Sapphire Night": navy berlapis (bukan abu-abu/
+     hitam) — latar #0A111F, kartu #121C2E, garis tepi biru-baja.
+     Biru sapphire hanya aksen; teks netral terang. */
+  --background: #0a111f;
+  --foreground: #e7edf7;
+  --card: #121c2e;
+  --card-foreground: #e7edf7;
+  --popover: #0f1828;
+  --popover-foreground: #e7edf7;
+  /* tombol utama mode gelap: biru muda dengan teks tinta (8,9:1) */
+  --primary: #64b5f6;
+  --primary-foreground: #061a31;
+  --secondary: #1b2739;
+  --secondary-foreground: #dbe3f0;
+  --muted: #1b2739;
+  --muted-foreground: #a0aec6;
+  --accent: #15263f;
+  --accent-foreground: #e7edf7;
+  --destructive: #ff8097;
+  --border: #263650;
+  --input: #556a90;
+  --ring: #64b5f6;
+  --chart-1: #64b5f6;
+  --chart-2: #2196f3;
+  --chart-3: #90caf9;
+  --chart-4: #42a5f5;
+  --chart-5: #e8c04a;
+  --sidebar: #121c2e;
+  --sidebar-foreground: #e7edf7;
+  --sidebar-primary: #1976d2;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1b2739;
+  --sidebar-accent-foreground: #e7edf7;
+  --sidebar-border: #263650;
+  --sidebar-ring: #64b5f6;
+
+  /* Langkah tinta yang di mode terang digelapkan (supaya teks lulus AA
+     di latar terang) DITERANGKAN kembali di mode gelap — utilitas
+     memakai var(--color-slate-*), jadi menimpa di sini mengubah
+     text-slate-400 / dark:text-slate-500 dst. seketika:
+       300 = teks kuat sekunder · 400 = sekunder · 500 = redup
+     (semua ≥ 4,5:1 di atas kartu #121C2E — lihat palet-v600.mjs) */
+  --color-slate-300: #b6c2d5;
+  --color-slate-400: #9dabc2;
+  --color-slate-500: #8493ab;
+
+  /* v6.0.1 — permukaan mode gelap: halaman → kartu → sumuran, tiga
+     tingkat navy berlapis. Nilai kartu/sumuran SAMA dengan yang selama ini
+     ditulis manual (dark:bg-slate-900 / dark:bg-slate-800) supaya kartu
+     yang ditulis dengan salah satu cara tetap satu warna. */
+  --color-page: #0a111f;
+  --color-surface: #0f1725;
+  --color-inset: #1a2331;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    overscroll-behavior-y: none;
+    /* v3.13 — FONDASI KETERBACAAN "HD":
+       · font 16px (dari 15px) — ukuran baca paling nyaman di layar
+       · tinggi baris 1.7 — baris ber napas, tidak sesak
+       · perataan subpiksel + optimizeLegibility + kerning aktif:
+         tepi huruf Inter tampak tajam & bersih di semua DPI */
+    font-size: 16px;
+    line-height: 1.7;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+    /* gradiasi sangat ringan: putih → biru es — halus & segar,
+       tidak mengganggu kartu putih di atasnya */
+    background-image: linear-gradient(180deg, #fbfdff 0%, #f4f8fd 55%, #eff4fc 100%);
+    background-attachment: fixed;
+  }
+  .dark body {
+    background-image: linear-gradient(180deg, #0c1424 0%, #0a111f 55%, #080d18 100%);
+  }
+  /* SMOOTH SCROLL seluruh situs (v3.0): tautan daftar sub-materi,
+     pindah layar, dan pindah tab panel guru menggulir mulus — bukan
+     melompat mendadak. prefers-reduced-motion mematikannya (lihat
+     bawah). */
+  html {
+    scroll-behavior: smooth;
+    /* v3.13 — mobile tidak pernah menggelembungkan teks sendiri */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* v4.2 — sentuhan modern: sorotan teks biru brand & tanpa
+       highlight kotak biru default di HP (umpan balik tekan kustom
+       aplikasi jauh lebih halus); gutter scrollbar TETAP agar
+       halaman tidak “melompat” ketika dialog/overlay muncul */
+    scrollbar-gutter: stable;
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection {
+    background: rgba(33, 150, 243, 0.22);
+  }
+  .dark ::selection {
+    background: rgba(100, 181, 246, 0.3);
+  }
+  /* v4.16 — TIPOGRAFI DISPLAY: seluruh judul memakai Plus Jakarta
+     Sans (identitas premium) + tracking rapat & tinggi baris rapat —
+     hierarki judul↔isi terasa tegas, presisi, berkarakter.
+     v6.0 — tracking −2% & tinggi baris 1,15: judul besar terlihat
+     lebih padat dan yakin (judul multi-baris tetap lega karena
+     text-wrap: balance). */
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  /* v6.0 — SKALA HURUF (satu tangga untuk seluruh aplikasi):
+     12 label/meta · 13 teks rapat · 14 teks UI · 15 isi kartu ·
+     16 bacaan · 18 sub-judul · 20 judul kecil · 24/30/36 judul &
+     angka sorotan · 48–72 display hero. Tidak ada teks < 12px. */
+  /* angka statistik & nilai (tabular) turut berkarakter display */
+  .font-display {
+    font-family: var(--font-display);
+  }
+  /* paragraf mematahkan baris rapi — nyaman dibaca lama di layar */
+  p, li {
+    text-wrap: pretty;
+  }
+  /* hormati preferensi gerak minim */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  /* v4.17 — sentuhan responsif untuk SEMUA elemen interaktif
+     (tombol, pemicu berperan tombol, tautan): menghapus jeda
+     zoom dua-ketuk tanpa mematikan pinch — dahulu ditulis
+     ulang sebagai style inline di 35 tempat, kini satu aturan. */
+  button,
+  [role='button'],
+  a[href] {
+    touch-action: manipulation;
+  }
+  /* v6.0 — KURSOR TANGAN untuk semua kontrol yang bisa diklik. Tailwind
+     v4 tidak lagi mencakupnya di preflight (v3 masih), sehingga tombol
+     mentah di banyak layar (beranda, hub kelas, panduan, panel guru)
+     memakai kursor panah — tidak tampak seperti tombol (terukur: 7 dari
+     12 kontrol di beranda, 8 dari 9 di panduan). Kontrol nonaktif tetap
+     memakai kursor bawaan; utilitas cursor-* (not-allowed dsb.) tetap
+     menang karena berada di layer utilitas. */
+  button:not(:disabled, [aria-disabled='true']),
+  [role='button']:not([aria-disabled='true']),
+  [role='tab']:not([aria-disabled='true']),
+  [role='switch']:not([aria-disabled='true']),
+  [role='radio']:not([aria-disabled='true']),
+  [role='checkbox']:not([aria-disabled='true']),
+  select:not(:disabled),
+  summary,
+  label[for],
+  a[href] {
+    cursor: pointer;
+  }
+/* FOKUS KEYBOARD: outline biru 2px + jarak 2px untuk SEMUA kontrol.
+   Utilitas focus-visible:ring-* sengaja TIDAK dipakai lagi di komponen
+   dasar (Button, Input, Textarea, Dialog) — aturan ini di luar layer,
+   jadi ring + outline akan tampil DOBEL bila keduanya ada. Satu indikator,
+   satu bentuk, seluruh situs. */
+  :where(button, input, select, textarea, a[href], summary, [tabindex], [role='button'], [role='tab'], [role='switch'], [role='radio'], [role='checkbox'], [role='combobox'], [role='option']):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* tautan "Lewati ke konten" — tersembunyi sampai menerima fokus */
+  .skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 100;
+    transform: translateY(-160%);
+    border-radius: 12px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    transition: transform 160ms var(--ease-out-apple);
+  }
+  .skip-link:focus-visible {
+    transform: translateY(0);
+    outline-offset: 3px;
+  }
+}
+
+/* ============================================================
+   DUNIA MATEMATIKA — Animasi & utilitas kustom
+   (ringan: hanya transform/opacity, GPU-accelerated)
+   ============================================================ */
+
+/* Teks judul bergradasi biru cerah→navy (palet gambar).
+   v6.0: ujung awal sedikit lebih pekat (#1E88E5) — judul display
+   bergradasi lulus 3:1 (teks besar) di latar terang. */
+.text-gradient-brand {
+  background-image: linear-gradient(115deg, #1e88e5 0%, #1565c0 55%, #0d47a1 100%);
+  -webkit-background-clip: text;
+  background-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+/* judul gradasi di mode gelap: biru terang agar tetap kontras */
+.dark .text-gradient-brand {
+  background-image: linear-gradient(115deg, #90caf9 0%, #64b5f6 55%, #42a5f5 100%);
+}
+
+/* Penekanan lembut: <b> di badan teks tampil semibold (600), bukan
+   tebal penuh (700) — tampilan lebih modern, bersih, dan nyaman
+   dibaca lama. Judul tetap memakai kelas font sendiri. */
+main b {
+  font-weight: 600;
+}
+
+/* Latar bergradasi biru brand (tombol utama, pil aktif).
+   v6.0: gradien digeser ke 600 (rata-rata #1976D2) supaya teks putih
+   di atasnya lulus AA 4,6:1 (dulu rata-rata #1D86E3 = 3,8:1). Kedalaman
+   tombol (kilau inset + bayangan biru) diberikan utilitas shadow-brand
+   dari komponen Tombol — bukan di sini, supaya ring fokus tak tertimpa.
+   v6.0.1: ujung awal digelapkan ke 600 (#1976D2 = 4,62:1) — sebelumnya
+   dimulai #1E88E5 (3,68:1) sehingga huruf pertama pada tombol sempit
+   gagal AA. Gradien 600 → 700 → 800: safir pekat, sama di mode gelap. */
+.bg-gradient-brand {
+  background-image: linear-gradient(135deg, #1976d2 0%, #1565c0 55%, #0d47a1 100%);
+}
+
+/* ---------- GRADIEN BRAND (v4.12: MINIMALIS — statis, tegas) ----------
+   Dulu gradien hidup yang mengalir saat hover (550ms) — kini
+   gradien tunggal yang sama untuk semua CTA: tenang, profesional,
+   dan nol biaya animasi. Kelas .grad-shift dipertahankan sebagai
+   alias supaya markup lama tetap valid. */
+.grad-shift {
+  background-image: linear-gradient(135deg, #1976d2 0%, #1565c0 55%, #0d47a1 100%);
+}
+
+@keyframes lb-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+
+/* ============================================================
+   ANIMASI MINIMALIS v4.18 — sederhana, ringan, modern:
+   - SEMUA gerakan "meluncur/slide" DIHAPUS (indikator tab
+     meluncur, dialog masuk dari bawah, konten turun) —
+     digantikan fade murni / fade + scale kecil (komposit GPU,
+     nol layout, terasa seketika & halus)
+   - konten masuk 200ms · tekan tombol tetap asimetris
+   - hover kartu: terangkat 2px halus
+   - NOL animasi berulang/dekoratif (float, drift, kilau dihapus)
+   ============================================================ */
+
+@keyframes lb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lb-zoom-in {
+  /* v4.18: tanpa translateY — murni scale + fade */
+  from {
+    opacity: 0;
+    transform: scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes lb-drop {
+  /* v4.18: turun 6px DIHAPUS — kini FADE MURNI (tanpa slide) */
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lb-quick-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* v4.18 — highlight tombol aktif (tab/kelas/jenis): fade + scale
+   kecil sekali lepas; MENGGANTIKAN pil indikator yang meluncur */
+@keyframes lb-tab-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.anim-tab-in {
+  animation: lb-tab-in 180ms var(--ease-out-apple) both;
+}
+
+/* kartu/blok utama muncul naik — cepat & tegas */
+.anim-fade-up {
+  animation: lb-rise 200ms var(--ease-out-apple) both;
+}
+
+/* elemen kecil: kilat halus */
+.anim-fade-in,
+.anim-pop {
+  animation: lb-quick-fade 140ms var(--ease-out-apple) both;
+}
+
+/* panel/dialog: zoom + fade sangat halus (v4.18: tanpa naik/turun) */
+.anim-scale-in {
+  animation: lb-zoom-in 180ms var(--ease-out-apple) both;
+}
+
+/* konten bagian lipat: muncul fade (v4.18: tanpa meluncur turun) */
+.anim-slide-down {
+  animation: lb-drop 180ms var(--ease-out-apple) both;
+}
+
+/* peringatan penting (timer/nf) — denyut lembut opacity saja */
+.anim-pulse-soft {
+  animation: lb-blink 1.6s ease-in-out infinite;
+}
+
+@keyframes lb-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+.anim-blink {
+  animation: lb-blink 1.15s ease-in-out infinite;
+}
+
+/* (v4.12) simbol dekoratif melayang DIHAPUS — antarmuka minimalis;
+   keyframes lb-float & kelas .anim-float* dihapus dari CSS */
+
+/* anak elemen muncul bertingkat — rapat & singkat (200ms,
+   jeda 40ms) supaya daftar panjang tidak pernah terasa menunggu */
+.anim-stagger > * {
+  animation: lb-rise 200ms var(--ease-out-apple) both;
+}
+.anim-stagger > *:nth-child(2) { animation-delay: 40ms; }
+.anim-stagger > *:nth-child(3) { animation-delay: 80ms; }
+.anim-stagger > *:nth-child(4) { animation-delay: 120ms; }
+.anim-stagger > *:nth-child(5) { animation-delay: 160ms; }
+.anim-stagger > *:nth-child(6) { animation-delay: 200ms; }
+.anim-stagger > *:nth-child(7) { animation-delay: 240ms; }
+.anim-stagger > *:nth-child(n + 8) { animation-delay: 240ms; }
+
+/* ============================================================
+   GERAK v4.18 — "sederhana, ringan, mulus" (fade & scale saja)
+   ============================================================ */
+
+/* ---------- 1. TRANSISI LAYAR (dipakai AppShell, key={screen}) ----------
+   v4.18: FADE MURNI 180ms — tanpa naik/meluncur apa pun.
+   Navigasi terasa instan, mata tidak perlu mengejar gerakan.
+   Pure komposit (opacity saja) — paling ringan yang mungkin. */
+@keyframes lb-screen-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.anim-screen {
+  animation: lb-screen-in var(--dur-screen) var(--ease-out-apple) both;
+}
+/* v7.0.1 — saat View Transition bawaan browser aktif (class .vt dipasang
+   AppShell), cross-fade potret lama→baru sudah dikerjakan browser;
+   fade CSS ini dimatikan supaya layar tidak memudar dua kali. */
+html.vt .anim-screen {
+  animation: none;
+}
+/* v7.0.1 — VIEW TRANSITIONS (React 19.3 <ViewTransition> + API bawaan
+   Chrome/Edge 111+, Safari 18+, Firefox 144+): durasi & kurva yang sama
+   dengan transisi layar lama supaya rasa navs tetap 200 ms, dan gerak
+   dimatikan penuh bila pengguna memilih "gerak minim". */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--dur-screen);
+  animation-timing-function: var(--ease-out-apple);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ---------- v7.0.1 — PROGRES BACA (scroll-driven animation) ----------
+   Garis 3px di tepi atas yang mengisi seiring gulir (layar materi,
+   panduan, analisa). animation-timeline: scroll() = nol JavaScript saat
+   menggulir; browser tanpa dukungan diisi komponen ProgresBaca lewat
+   satu transform per frame (cadangan). Gradien biru brand → emas. */
+.progres-baca {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--color-emerald-600) 0%, var(--color-sky-500) 55%, var(--color-amber-500) 100%);
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .progres-baca {
+    animation: lb-progres-baca linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes lb-progres-baca {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- 2. KEMUNCULAN KONTEN (hero beranda) ----------
+   v4.12: “soft focus” blur 480ms DIGANTI fade murni 240ms —
+   filter blur memaksa re-raster tiap frame & menunda jeda baca;
+   konten kini JERNIH seketika. Kelas .anim-blur-in dipertahankan
+   sebagai alias fade supaya markup lama tetap valid. */
+.anim-blur-in {
+  animation: lb-rise 240ms var(--ease-out-apple) both;
+}
+/* jeda bertingkat kecil — ketukan masuk terasa rapat */
+.anim-d1 { animation-delay: 50ms; }
+.anim-d2 { animation-delay: 100ms; }
+.anim-d3 { animation-delay: 150ms; }
+.anim-d4 { animation-delay: 200ms; }
+
+/* ---------- 3. GARIS SVG CORETAN (hero beranda) ----------
+   v4.12: animasi “menggambar sendiri” 900ms diganti tampil
+   LANGSUNG bersama judul — garis tetap ada (identitas brand)
+   tanpa menunda kesan pertama. */
+
+/* ---------- 4. LATAR AURORA (beranda) ----------
+   v4.12: aurora STATIC — animasi drift 26/32s berulang dihapus
+   ( GPU/D baterai hemat signifikan, latar tetap segar). */
+/* pemisahan lapis aurora (dipakai bersama anim-drift di beranda):
+   lapis A = blob kiri-emas · lapis B = blob kanan-biru */
+.bg-aurora-a {
+  background-image:
+    radial-gradient(52rem 30rem at 18% -8%, rgba(144, 202, 249, 0.5), transparent 62%),
+    radial-gradient(34rem 22rem at 62% 30%, rgba(227, 182, 60, 0.12), transparent 60%);
+}
+.bg-aurora-b {
+  background-image:
+    radial-gradient(46rem 26rem at 88% 2%, rgba(33, 150, 243, 0.28), transparent 65%);
+}
+.dark .bg-aurora-a {
+  background-image:
+    radial-gradient(52rem 30rem at 18% -8%, rgba(56, 116, 182, 0.22), transparent 62%),
+    radial-gradient(34rem 22rem at 62% 30%, rgba(227, 182, 60, 0.05), transparent 60%);
+}
+.dark .bg-aurora-b {
+  background-image:
+    radial-gradient(46rem 26rem at 88% 2%, rgba(33, 150, 243, 0.1), transparent 65%);
+}
+
+/* ---------- 5. (v4.12) KILAU SAPUAN TOMBOL DIHAPUS ----------
+   .btn-shine dihapus — tombol CTA kini bersih & tegas; kelas
+   lama di markup tidak berefek apa pun (aman). */
+
+/* ---------- 6. NAVBAR KACA (beranda) ----------
+   Frosted glass: blur + saturasi + garis rambut bawah biru +
+   kilau inset atas — navbar terasa seperti kaca susu premium
+   yang "mengapung" di atas latar.
+   v4: blur diturunkan 18px → 12px — backdrop-filter di atas
+   latar aurora yang beranimasi memicu re-sample backdrop tiap
+   frame; 12px tetap terasa kaca dengan biaya jauh lebih rendah.
+   Nilai filter disimpan di var (—glass-bf) supaya aman dari
+   minifier yang bisa menghapus spasi antar fungsi filter
+   (blur(12px)saturate(1.5) tanpa spasi = TIDAK VALID). */
+.glass-nav {
+  --glass-bf: blur(12px) saturate(1.5);
+  -webkit-backdrop-filter: var(--glass-bf);
+  backdrop-filter: var(--glass-bf);
+  background: rgba(255, 255, 255, 0.72);
+  border-bottom: 1px solid rgba(21, 101, 192, 0.12);
+  /* v3.14: 2D flat — tanpa bayangan; kaca tetap terasa lewat blur */
+}
+.dark .glass-nav {
+  background: rgba(10, 17, 31, 0.72);
+  border-bottom: 1px solid rgba(100, 181, 246, 0.12);
+}
+
+/* ---------- 7. KARTU UTAMA (v6.0: KEDALAMAN BERLAPIS) ----------
+   Kartu utama: bayangan navy dua lapis di atas garis tepi — kartu
+   terasa "kertas terangkat dari meja", halus di mode terang. */
+.card-elevate {
+  background-image: none;
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- 8. POP PEGAS (momen "hadiah" — nilai akhir) ----------
+   Skala muncul 0.88 → 1.03 → 1 dengan overshoot amat kecil —
+   terasa memantul lembut sekali saja, lalu tenang. */
+@keyframes lb-pop-spring {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.anim-pop-spring {
+  animation: lb-pop-spring 380ms var(--ease-spring) both;
+}
+
+/* ---------- 9. (v4.18) NAVBAR / KONTEN MUNCUL — FADE MURNI ----------
+   .anim-drop-in & .anim-slide-down kini fade 180ms tanpa turun */
+.anim-drop-in {
+  animation: lb-drop 180ms var(--ease-out-apple) both;
+}
+
+/* ---------- 10. (v4.12) VARIASI DURASI FLOAT DIHAPUS ----------
+   Bersama simbol melayang, kelas .anim-float-d8/d10/d12 juga
+   dihapus dari CSS — tidak ada lagi elemen yang memakainya. */
+
+/* ============================================================
+   PANDUAN SERU v3.6 — dekorasi FUN & CERIA (halaman Panduan)
+   Prinsip gerak tetap sama: hanya transform/opacity (GPU),
+   sekali lepas, dan hormat prefers-reduced-motion.
+   ============================================================ */
+
+/* ---------- 11. IKON STASIUN ----------
+   (v3.7/v3.8: animasi bergoyang ikon dihapus atas permintaan —
+   ikon tetap statis, kartu tetap punya hover-lift.) */
+
+/* ---------- 12. LEDAKAN KONFETI (tombol CTA Panduan) ----------
+   Partikel kecil meledak ke segala arah — tiap partikel punya
+   arah pribadi lewat --dx/--dy, hanya transform/opacity. */
+@keyframes lb-burst {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  to {
+    opacity: 0;
+    transform:
+      translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -80px)))
+      scale(0.3) rotate(var(--rot, 180deg));
+  }
+}
+.confetti-particle {
+  animation: lb-burst 720ms var(--ease-out-apple) both;
+  will-change: transform, opacity;
+}
+
+/* ---------- 13. REL PERJALANAN ANTAR STASIUN ----------
+   Garis putus-putus vertikal penghubung simpul stasiun di
+   halaman Panduan — seperti rel kereta menuju stasiun berikut. */
+.station-rail {
+  border-left: 3px dashed #b3c9e6;
+}
+.dark .station-rail {
+  border-color: #2a3a58;
+}
+
+/* ---------- loader sederhana: lingkaran berputar ----------
+   (BrandLoader versi ringkas — hanya lingkaran + teks) */
+@keyframes lb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.loader-circle {
+  display: inline-block;
+  flex: none;
+  border-radius: 9999px;
+  border: 3px solid rgba(33, 150, 243, 0.16);
+  border-top-color: #2196f3;
+  animation: lb-spin 0.85s linear infinite;
+}
+.loader-circle-lg {
+  border-width: 4px;
+}
+.loader-circle-sm {
+  border-width: 2.5px;
+}
+.dark .loader-circle {
+  border-color: rgba(100, 181, 246, 0.25);
+  border-top-color: #64b5f6;
+}
+
+/* ---------- latar halaman bergradasi ringan ----------
+   Dipakai pembungkus layar utama sebagai pengganti bg-page
+   datar: putih → biru es dengan pendar lembut di atas. */
+.bg-page-grad {
+  background-color: #f5f8fd;
+  background-image:
+    radial-gradient(1100px 380px at 50% -120px, rgba(144, 202, 249, 0.24), transparent 70%),
+    linear-gradient(180deg, #fbfdff 0%, #f3f8fe 60%, #eff5fd 100%);
+}
+.dark .bg-page-grad {
+  background-color: #0a111f;
+  background-image:
+    radial-gradient(900px 320px at 50% -140px, rgba(100, 181, 246, 0.12), transparent 70%),
+    linear-gradient(180deg, #0d1526 0%, #0a111f 60%, #080d18 100%);
+}
+
+/* permukaan kartu (v4.12: FLAT — gradien & kilau tepi dihapus,
+   kelas dipertahankan sebagai no-op agar markup lama aman) */
+.surface-sheen {
+  background-image: none;
+  box-shadow: none;
+}
+.dark .surface-sheen {
+  background-image: none;
+  box-shadow: none;
+}
+
+/* ---------- (v4.12) WATERMARK RUMUS DIHAPUS ----------
+   .rumus-watermark dihapus dari CSS — kartu kini bersih tanpa
+   teks rumus samar (minimalis profesional). Markup lama yang
+   masih memakai kelas ini tidak menampilkan apa pun (aman). */
+
+/* ============================================================
+   DISTRIBUSI NILAI — 4 TINGKAT WARNA (v3.2, sesuai permintaan guru)
+   0–40 MERAH · 41–70 OREN · 71–89 HIJAU · 90–100 EMAS POLOS
+   Warna dipakai EKSPLISIT (bukan skala Tailwind yang sudah
+   di-remap ke palet biru) supaya makna warna benar-benar merah /
+   oren / hijau / emas. Emas TANPA kilau (v3.2: permintaan guru —
+   gradien emas tenang, tanpa animasi).
+   ============================================================ */
+
+/* --- bar sebaran (dashboard → Distribusi Nilai) --- */
+.dist-merah { background-image: linear-gradient(90deg, #dc2626, #f87171); }
+.dist-oren { background-image: linear-gradient(90deg, #ea580c, #fb923c); }
+.dist-hijau { background-image: linear-gradient(90deg, #16a34a, #4ade80); }
+
+/* EMAS POLOS: gradien emas tenang — tanpa sapuan kilau (v3.2) */
+.dist-emas {
+  background-image: linear-gradient(90deg, #b78a21 0%, #e3b63c 28%, #f7dd7d 50%, #e3b63c 72%, #b78a21 100%);
+}
+
+/* --- (v3.5) varian VERTIKAL untuk batang bertumpuk Grafik per Kelas --- */
+.dist-col-merah { background-image: linear-gradient(180deg, #f87171, #dc2626); }
+.dist-col-oren { background-image: linear-gradient(180deg, #fb923c, #ea580c); }
+.dist-col-hijau { background-image: linear-gradient(180deg, #4ade80, #16a34a); }
+.dist-col-emas {
+  background-image: linear-gradient(180deg, #f7dd7d 0%, #e3b63c 40%, #b78a21 100%);
+}
+
+/* --- titik sebaran mini (v3.4: Analisa per Kelas di Statistik & Analisa) --- */
+.dist-dot-merah { background-color: #dc2626; }
+.dist-dot-oren { background-color: #ea580c; }
+.dist-dot-hijau { background-color: #16a34a; }
+.dist-dot-emas { background-color: #b78a21; }
+
+/* --- teks angka per tingkat (kontras di mode terang & gelap) --- */
+.tone-merah { color: #b91c1c; }
+.dark .tone-merah { color: #fca5a5; }
+.tone-oren { color: #c2410c; }
+.dark .tone-oren { color: #fdba74; }
+.tone-hijau { color: #15803d; }
+.dark .tone-hijau { color: #86efac; }
+.tone-emas { color: #6f5310; } /* v6.0: 6,4:1 di putih (dulu 3,2:1) */
+.dark .tone-emas { color: #edcb5c; }
+
+/* --- lingkaran nilai 4 tingkat (daftar Pengerjaan Terbaru) --- */
+.nilai-b-merah {
+  color: #fff;
+  background-image: linear-gradient(135deg, #b91c1c, #dc2626);
+}
+.nilai-b-oren {
+  color: #fff;
+  background-image: linear-gradient(135deg, #9a3412, #c2410c);
+}
+.nilai-b-hijau {
+  color: #fff;
+  background-image: linear-gradient(135deg, #166534, #15803d);
+}
+.nilai-b-emas {
+  color: #33270a;
+  background-image: linear-gradient(135deg, #b78a21 0%, #e3b63c 35%, #f7dd7d 55%, #e3b63c 75%, #b78a21 100%);
+}
+
+/* ============================================================
+   LATAR BERANDA BARU (v3.1) — " aurora + kertas milimeter "
+   Dua lapis di balik hero beranda (dan aksen lembut di hub kelas):
+   · .bg-blueprint : grid garis biru sangat halus ala kertas
+     milimeter buku matematika — memudar ke bawah (mask) supaya
+     kartu belajar tetap bersih.
+   · .bg-aurora   : blob gradien biru + secercah emas — segar
+     & modern seperti situs produk terkini.
+   ============================================================ */
+.bg-blueprint {
+  background-image:
+    linear-gradient(to right, rgba(33, 150, 243, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(33, 150, 243, 0.07) 1px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 35%, transparent 78%);
+  mask-image: radial-gradient(120% 90% at 50% 0%, #000 35%, transparent 78%);
+}
+.dark .bg-blueprint {
+  background-image:
+    linear-gradient(to right, rgba(100, 181, 246, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(100, 181, 246, 0.06) 1px, transparent 1px);
+}
+
+/* varian PUTIH (v4.3) — dipakai di atas panel berwarna (mis. panel
+   brand login yang biru): garis grid putih samar supaya kertas
+   milimeter tetap terlihat meski latarnya bergradasi */
+.bg-blueprint-light {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+.bg-aurora {
+  background-image:
+    radial-gradient(52rem 30rem at 18% -8%, rgba(144, 202, 249, 0.5), transparent 62%),
+    radial-gradient(46rem 26rem at 88% 2%, rgba(33, 150, 243, 0.28), transparent 65%),
+    radial-gradient(34rem 22rem at 62% 30%, rgba(227, 182, 60, 0.12), transparent 60%);
+}
+.dark .bg-aurora {
+  background-image:
+    radial-gradient(52rem 30rem at 18% -8%, rgba(56, 116, 182, 0.22), transparent 62%),
+    radial-gradient(46rem 26rem at 88% 2%, rgba(33, 150, 243, 0.1), transparent 65%),
+    radial-gradient(34rem 22rem at 62% 30%, rgba(227, 182, 60, 0.05), transparent 60%);
+}
+
+/* aurora versi TENANG — panel guru & hub kelas: kerja & baca tetap
+   fokus, dekorasi hanya menyegarkan bagian atas halaman */
+.bg-aurora-soft {
+  background-image:
+    radial-gradient(48rem 24rem at 15% -10%, rgba(144, 202, 249, 0.26), transparent 60%),
+    radial-gradient(40rem 20rem at 90% -6%, rgba(33, 150, 243, 0.13), transparent 62%);
+}
+.dark .bg-aurora-soft {
+  background-image:
+    radial-gradient(48rem 24rem at 15% -10%, rgba(56, 116, 182, 0.14), transparent 60%),
+    radial-gradient(40rem 20rem at 90% -6%, rgba(33, 150, 243, 0.07), transparent 62%);
+}
+
+/* ============================================================
+   v7.0.2 — BAHASA DESAIN "PRISMA" (tegas · tajam · halus)
+   Pelengkap SAPPHIRE & INK: permukaan premium bergaris gradien
+   biru→emas, garis identitas 3 warna, dan topeng pudar untuk
+   seni vektor (src/components/ui/SeniPrisma.tsx). Semuanya
+   statis (nol animasi berulang) & ikut kedua tema.
+   ============================================================ */
+
+/* kartu premium: garis tepi GRADIEN biru→emas lewat ::before ber-mask
+   (teknik ring) — BUKAN background-image dua lapis, supaya latar kartu
+   tetap warna solid (bg-surface) dan pengukur kontras membaca warna
+   yang benar; permukaan tetap ikut tema terang/gelap */
+.kartu-prisma {
+  position: relative;
+  box-shadow: var(--shadow-md);
+}
+.kartu-prisma::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(100, 181, 246, 0.6), rgba(21, 101, 192, 0.4) 42%, rgba(227, 182, 60, 0.6) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.dark .kartu-prisma::before {
+  background: linear-gradient(135deg, rgba(66, 165, 245, 0.45), rgba(21, 101, 192, 0.3) 42%, rgba(227, 182, 60, 0.35) 100%);
+}
+
+/* garis identitas 3 warna (biru → langit → emas) — sama keluarga
+   dengan .progres-baca; dipakai strip footer & pemisah seksi */
+.garis-prisma {
+  height: 3px;
+  background: linear-gradient(90deg, rgba(33, 150, 243, 0) 0%, #2196f3 32%, #42a5f5 55%, #e3b63c 82%, rgba(227, 182, 60, 0) 100%);
+}
+
+/* chip kaca berbingkai gradien — lencana & chip statistik hero */
+.kaca-prisma {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.62)) padding-box,
+    linear-gradient(135deg, rgba(144, 202, 249, 0.75), rgba(227, 182, 60, 0.55)) border-box;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 1px 2px 0 rgb(16 42 92 / 0.06), 0 8px 18px -10px rgb(16 42 92 / 0.22);
+}
+.dark .kaca-prisma {
+  background:
+    linear-gradient(rgba(15, 23, 37, 0.78), rgba(15, 23, 37, 0.55)) padding-box,
+    linear-gradient(135deg, rgba(66, 165, 245, 0.4), rgba(227, 182, 60, 0.3)) border-box;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.4), 0 8px 18px -10px rgb(0 0 0 / 0.5);
+}
+
+/* topeng pudar untuk seni vektor di balik teks — pusat pandang di
+   kanan-atas, tepi memudar mulus sehingga teks di atasnya tetap
+   sepenuhnya terbaca (audit kontras tetap hijau) */
+.mask-pudar-art {
+  -webkit-mask-image: radial-gradient(92% 92% at 72% 28%, #000 42%, transparent 80%);
+  mask-image: radial-gradient(92% 92% at 72% 28%, #000 42%, transparent 80%);
+}
+
+/* ============================================================
+   v7.0.3 — POLA PEMASANGAN LATAR SENI PER HALAMAN
+   Satu kelas .seni-latar dipakai semua motif (Guru/Kuis/Hasil/
+   Materi/404). Kuncinya layer promosi GPU sendiri (translateZ(0)):
+   SVG digambar sekali lalu di-cache — menggulir tidak pernah
+   menggambar ulangnya (nol repaint, nol jank). contain:strict +
+   pointer-events:none menjamin ia tak pernah ikut hit-test &
+   tata letak. Aman ditumpuk di atas aurora. */
+.seni-latar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  contain: strict;
+  transform: translateZ(0);
+}
+/* mode gelap: seluruh motif otomatis dirapatkan ~45% — satu aturan
+   untuk semua halaman, tak perlu varian per motif */
+.dark .seni-latar {
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .seni-latar {
+    transform: none;
+  }
+}
+
+
+/* Scrollbar tipis & rapi */
+.nice-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #b9cbe3 transparent;
+}
+.nice-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.nice-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.nice-scroll::-webkit-scrollbar-thumb {
+  background: #b9cbe3;
+  border-radius: 3px;
+}
+.dark .nice-scroll {
+  scrollbar-color: #3a4a66 transparent;
+}
+.dark .nice-scroll::-webkit-scrollbar-thumb {
+  background: #3f5273;
+}
+
+/* ============================================================
+   v4.16 — KONTAINER KANONIK `.wrap-app`
+   SATU pola pembungkus konten untuk seluruh layar (beranda, kelas,
+   panel guru, panduan, analisa, materi, footer, navbar):
+   · berorentasi mobile-first: penuh + px-4 di ponsel
+   · md  : maks 896px + px-6 — tahap baca nyaman
+   · xl  : maks 1280px — laptop terpakai penuh
+   · 2xl : maks 1720px — monitor lebar terpakai optimal
+   Menggantikan nilai max-w yang sebelumnya berbeda-beda antar
+   layar (3xl/4xl/5xl/6xl campur) sehingga lebar konten TIDAK
+   "melompat" saat berpindah halaman.
+   ============================================================ */
+@layer components {
+  .wrap-app {
+    @apply mx-auto w-full max-w-3xl px-4 md:max-w-4xl md:px-6 xl:max-w-7xl 2xl:max-w-[1720px] 2xl:px-8;
+  }
+}
+
+/* ============================================================
+   Umpan balik interaksi — ASIMETRIS ala iOS:
+   - TEKAN  : menempel cepat (100ms) — terasa langsung merespons
+   - LEPAS  : mengembal lembut (260ms kurva apple) — "springy"
+   - warna/bayangan berubah mengikuti kurva apple (220ms)
+   - semuanya transform/opacity — lancar di HP kelas bawah
+   - tombol segmented-control bisa memakai kelas .no-press
+     (tanpa efek skala — indikatornya yang bergerak)
+   ============================================================ */
+
+button:not(:disabled),
+[role='button']:not(:disabled) {
+  transition:
+    background-color 220ms var(--ease-apple),
+    border-color 220ms var(--ease-apple),
+    color 220ms var(--ease-apple),
+    transform var(--dur-press-out) var(--ease-apple);
+}
+
+/* umpan balik tekan: mengecil sedikit & CEPAT menempel —
+   saat dilepas, aturan di atas yang mengembalikannya perlahan */
+button:not(:disabled):active,
+[role='button']:not(:disabled):active {
+  transform: scale(0.97);
+  transition-duration: var(--dur-press-in);
+}
+
+/* tombol segmented-control: tanpa skala tekan */
+button.no-press:not(:disabled):active {
+  transform: none;
+}
+
+/* kartu: hover terangkat halus + kedalaman lembut (v4.16):
+   naik 2px, bayangan navy tipis menyertai — kartu terasa "terangkat
+   dari kertas" tanpa norak; tepian membiru tetap penanda utama */
+.hover-lift {
+  transition:
+    transform 240ms var(--ease-apple),
+    border-color 220ms var(--ease-apple),
+    box-shadow 240ms var(--ease-apple);
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* chip kecil: hover hanya warna */
+.chip-press {
+  transition:
+    background-color 160ms var(--ease-apple),
+    color 160ms var(--ease-apple);
+}
+
+/* panel lipat (grid-rows): tinggi berubah mulus dua arah —
+   v4.18: sedikit lebih responsif (260ms) */
+.collapse-grid {
+  transition:
+    grid-template-rows 260ms var(--ease-apple),
+    opacity 220ms var(--ease-apple);
+}
+
+/* Hormati preferensi pengurangan gerak — semua kelas gerak
+   (transisi layar, kemunculan konten, pop pegas) ikut dimatikan.
+   v4.12: kelas dekoratif (float/drift/draw/shine/watermark) sudah
+   tidak ada — daftar di bawah menyusut. */
+@media (prefers-reduced-motion: reduce) {
+  /* v4.9 — kerangka muat (skeleton) & denyut ikut diam: blok tetap
+     terlihat sebagai penanda memuat, tanpa gerak berulang */
+  .animate-pulse,
+  .anim-pop,
+  .anim-shake,
+  .anim-fade-in,
+  .anim-scale-in,
+  .anim-slide-down,
+  .anim-tab-in,
+  .anim-pulse-soft,
+  .anim-blink,
+  .anim-bob,
+  .anim-fade-up,
+  .anim-stagger > *,
+  .anim-screen,
+  .anim-blur-in,
+  .anim-pop-spring,
+  .anim-drop-in,
+  .anim-d1,
+  .anim-d2,
+  .anim-d3,
+  .anim-d4,
+  .confetti-particle,
+  .loader-circle,
+  .hover-lift,
+  .hover-lift:hover,
+  .hover-lift:active,
+  .chip-press,
+  .chip-press:hover,
+  .chip-press:active,
+  .collapse-grid,
+  button:not(:disabled),
+  button.no-press:not(:disabled):active,
+  [role='button']:not(:disabled) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* ============================================================
+   .materi-html — konten HTML materi (mode "HTML / tempel dari
+   AI lain" & template). Ditata BERTINGKAT & BERSIH: tiap blok
+   punya BATAS yang jelas (kartu berbingkai) tanpa terasa ramai.
+   · h2          = judul sub-materi (kartu header biru + strip)
+   · h3          = sub-bagian (penjelasan/rumus/contoh)
+   · h4          = label kecil kapital
+   · .dm-label   = pil label kecil di atas kartu
+   · .dm-rumus   = kartu RUMUS (garis putus-putus, latar biru)
+   · .dm-soal    = kartu CONTOH SOAL (putih + bayangan lembut)
+   · .dm-jawaban = strip jawaban (aksen biru kiri)
+   · .dm-tips    = kotak tips/ingat (blockquote ikut gaya ini)
+   · .dm-penting = kotak info penting (aksen biru)
+   HTML tempelan tanpa kelas tetap rapi — h2/h3/h4/table/dll.
+   sudah cukup terstruktur sendiri.
+   ============================================================ */
+
+/* ---- dasar: ritme vertikal konsisten ----
+   v3.13 — KETERBACAAN MATERI: font 16px, tinta lebih gelap,
+   jarak antar paragraf lebih lapang — halaman materi enak dibaca
+   lama seperti buku cetak berkualitas.
+   v6.0 — UKURAN HURUF BISA DIUBAH PEMBACA (A− / A+ di kepala
+   halaman). Faktor 0,875–1,375 disimpan di --materi-skala. SEMUA
+   ukuran di blok ini memakai em — relatif terhadap ukuran dasar —
+   sehingga judul, tabel, label dan isi ikut membesar/mengecil
+   bersama tanpa kehilangan tingkatnya. */
+.materi-html {
+  font-size: calc(16px * var(--materi-skala, 1));
+  line-height: 1.75;
+  color: #283343;
+  overflow-wrap: break-word;
+}
+.dark .materi-html {
+  color: #c9d3e2;
+}
+.materi-html > *:first-child {
+  margin-top: 0;
+}
+.materi-html > *:last-child {
+  margin-bottom: 0;
+}
+.materi-html p {
+  margin: 0.78em 0;
+}
+
+/* ---- judul sub-materi (h2): kartu header biru bersih ----
+   v6.0: 1,25em (20px) berat 700, huruf display — h2 > h3 > isi
+   bertingkat jelas dan tidak bersaing dengan judul halaman */
+.materi-html h2 {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 1.25em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #0d47a1;
+  line-height: 1.4;
+  background: #eaf3fd;
+  border: 1px solid #cfe3f8;
+  border-left: 4px solid #1976d2;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 1.4em 0 0.8em;
+  /* lompatan daftar isi: judul berhenti DI BAWAH header + bar sub-materi */
+  scroll-margin-top: 128px;
+}
+@media (min-width: 1024px) {
+  .materi-html h2 {
+    scroll-margin-top: 96px;
+  }
+}
+.dark .materi-html h2 {
+  color: #a5c8f0;
+  background: #1a2436;
+  border-color: #263650;
+  border-left-color: #64b5f6;
+}
+
+/* ---- sub-bagian (h3): judul dengan penanda titik biru ----
+   v6.0: 1,125em (18px) berat 700 — tegas terpisah dari teks isi */
+.materi-html h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 1.125em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #1565c0;
+  line-height: 1.4;
+  margin: 1.2em 0 0.5em;
+}
+.materi-html h3::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #1976d2;
+}
+.dark .materi-html h3 {
+  color: #7cb8f0;
+}
+.dark .materi-html h3::before {
+  background: #4a90d9;
+}
+
+/* ---- label kecil (h4): kapital + tracking ---- */
+.materi-html h4 {
+  font-size: 0.8125em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #1565c0;
+  margin: 1em 0 0.4em;
+}
+.dark .materi-html h4 {
+  color: #64a8ee;
+}
+
+/* teks tebal di dalam judul ikut warna judulnya (tidak dobel navy) */
+.materi-html h2 b,
+.materi-html h2 strong,
+.materi-html h3 b,
+.materi-html h3 strong {
+  color: inherit;
+}
+
+/* ---- pil label (mis. "Rumus Penting", "Contoh Soal") ---- */
+.materi-html .dm-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #0d47a1;
+  background: #dceaf9;
+  border-radius: 999px;
+  padding: 3px 11px;
+  margin: 0 0 6px;
+}
+.dark .materi-html .dm-label {
+  color: #d9e6f5;
+  background: #223148;
+}
+
+/* ---- kartu RUMUS: garis putus-putus + latar biru muda ---- */
+.materi-html .dm-rumus,
+.materi-html .rumus {
+  background: #f0f7fe;
+  border: 1.5px dashed #90caf9;
+  border-radius: 12px;
+  padding: 12px 15px;
+  margin: 0.9em 0;
+}
+.materi-html .dm-rumus p,
+.materi-html .rumus p {
+  margin: 0.3em 0;
+}
+.dark .materi-html .dm-rumus,
+.dark .materi-html .rumus {
+  background: rgba(33, 150, 243, 0.07);
+  border-color: #3d6ea8;
+}
+
+/* ---- kartu CONTOH SOAL: putih + bingkai tipis (v3.14: flat) ---- */
+.materi-html .dm-soal {
+  background: #ffffff;
+  border: 1.5px solid #d9e5f3;
+  border-radius: 12px;
+  padding: 12px 15px;
+  margin: 0.9em 0;
+}
+.dark .materi-html .dm-soal {
+  background: #16202f;
+  border-color: #263650;
+}
+.materi-html .dm-soal ol,
+.materi-html .dm-soal ul {
+  margin: 0.45em 0 0.15em;
+}
+
+/* ---- strip JAWABAN: aksen biru kiri ---- */
+.materi-html .dm-jawaban {
+  display: block;
+  margin-top: 8px;
+  background: #e6f1fc;
+  border-left: 4px solid #1976d2;
+  border-radius: 0 10px 10px 0;
+  padding: 8px 14px;
+  font-weight: 700;
+  color: #0d47a1;
+}
+.dark .materi-html .dm-jawaban {
+  background: rgba(33, 150, 243, 0.14);
+  color: #a5c8f0;
+}
+
+/* ---- kotak TIPS / INGAT (blockquote ikut gaya ini) ----
+   v3.13: teks digelapkan (#6b5410→#4a3808) — terbaca instan */
+.materi-html .dm-tips,
+.materi-html blockquote {
+  margin: 0.95em 0;
+  padding: 10px 14px;
+  border-left: 4px solid #e3b63c;
+  background: #fdf8e8;
+  border-radius: 0 10px 10px 0;
+  color: #4a3808;
+  font-weight: 600;
+}
+.dark .materi-html .dm-tips,
+.dark .materi-html blockquote {
+  background: rgba(227, 182, 60, 0.1);
+  color: #e3c878;
+}
+
+/* ---- kotak PENTING (info yang harus dibaca) ---- */
+.materi-html .dm-penting {
+  margin: 0.9em 0;
+  padding: 9px 13px;
+  border-left: 4px solid #1976d2;
+  background: #eef6fe;
+  border-radius: 0 10px 10px 0;
+  color: #1565c0;
+  font-weight: 600;
+}
+.dark .materi-html .dm-penting {
+  background: rgba(33, 150, 243, 0.1);
+  color: #7cb8f0;
+}
+
+/* ---- daftar: penanda biru, spasi rapat ---- */
+.materi-html ul,
+.materi-html ol {
+  margin: 0.65em 0;
+  padding-left: 1.4em;
+}
+.materi-html ul {
+  list-style: disc;
+}
+.materi-html ol {
+  list-style: decimal;
+}
+.materi-html li {
+  margin: 0.34em 0;
+}
+.materi-html li::marker {
+  color: #1976d2;
+}
+.dark .materi-html li::marker {
+  color: #4a90d9;
+}
+
+/* ---- tautan ---- */
+.materi-html a {
+  color: #1565c0; /* v6.0: 5,9:1 di putih (dulu #1976D2 = 4,26:1) */
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.15s ease;
+}
+.materi-html a:hover {
+  color: #0d47a1;
+}
+.dark .materi-html a {
+  color: #7cb8f0;
+}
+.dark .materi-html a:hover {
+  color: #a5c8f0;
+}
+
+/* ---- gambar: bingkai tipis supaya batasnya terlihat ---- */
+.materi-html img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid #d9e5f3;
+  margin: 0.85em auto;
+  display: block;
+}
+.dark .materi-html img {
+  border-color: #263650;
+}
+
+/* ---- tabel: bingkai menyatu + sudut membulat ----
+   v3.13: sel lebih lapang (0.6em 0.85em) — angka tidak lagi
+   menempel garis kolom */
+.materi-html table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.95em 0;
+  font-size: 0.9375em;
+  display: block;
+  overflow-x: auto;
+  border: 1px solid #c9dcf4;
+  border-radius: 10px;
+}
+.materi-html th,
+.materi-html td {
+  border: 1px solid #d5e4f6;
+  padding: 0.6em 0.85em;
+  text-align: left;
+  vertical-align: top;
+}
+.dark .materi-html th,
+.dark .materi-html td {
+  border-color: #2c3c58;
+}
+.materi-html th {
+  background: #e6f1fc;
+  color: #0d47a1;
+  font-weight: 700;
+}
+.dark .materi-html th {
+  background: #1a2740;
+  color: #cfe0f4;
+}
+.materi-html tr:nth-child(even) td {
+  background: rgba(230, 241, 252, 0.4);
+}
+.dark .materi-html tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ---- kode ---- */
+.materi-html code,
+.materi-html pre {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  background: #eef4fc;
+  border-radius: 8px;
+  font-size: 0.875em;
+}
+.dark .materi-html code,
+.dark .materi-html pre {
+  background: #16202f;
+}
+.materi-html code {
+  padding: 0.15em 0.4em;
+}
+.materi-html pre {
+  padding: 0.75em 0.95em;
+  overflow-x: auto;
+  margin: 0.85em 0;
+}
+
+/* ---- pemisah antar bagian ---- */
+.materi-html hr {
+  border: none;
+  border-top: 1.5px dashed #cfe0f2;
+  margin: 1.25em 0;
+}
+.dark .materi-html hr {
+  border-top-color: #2c3c58;
+}
+
+.materi-html sup,
+.materi-html sub {
+  font-size: 0.75em;
+}
+.materi-html b,
+.materi-html strong {
+  font-weight: 700;
+  color: #0d47a1;
+}
+.dark .materi-html b,
+.dark .materi-html strong {
+  color: #a5c8f0;
+}
+
+/* v7.0 — lantai target sentuh (WCAG 2.5.8): tombol apa pun di area konten
+   minimal 24×24px. Terukur sebelumnya: tombol teks 16–21px tinggi di panel
+   guru. Tidak berlaku pada elemen inline biasa (min-* diabaikan inline). */
+main button,
+main [role='button'] {
+  min-width: 24px;
+  min-height: 24px;
+}
