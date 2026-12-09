@@ -259,7 +259,7 @@ export default function CustomMateri({
           garis bantu konstruksi ala buku geometri (tenang, tidak
           mengganggu membaca). Statis di layer GPU: menggulir artikel
           panjang tidak pernah menggambar ulang latar ini */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[360px] select-none overflow-hidden" aria-hidden>
+      <div className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden" aria-hidden>
         <SeniLatarMateri className="seni-latar opacity-60" />
       </div>
       {/* header + bar sub-materi ponsel — keduanya MENEMPEL di atas

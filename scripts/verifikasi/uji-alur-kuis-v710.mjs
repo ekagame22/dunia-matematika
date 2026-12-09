@@ -110,12 +110,16 @@ try {
   // konfirmasi → layar hasil
   await page.getByRole('button', { name: /ya, kirim/i }).click();
   await page.waitForTimeout(2500);
-  cek('Hasil: panel nilai akhir tampil', await page.getByText(/NILAI AKHIR/i).isVisible().catch(() => false));
+  // v7.2.0: panel nilai tanpa label teks — deteksi lewat role progressbar "Nilai akhir"
+  cek('Hasil: panel nilai akhir tampil', await page.getByRole('progressbar', { name: /nilai akhir/i }).isVisible().catch(() => false));
 
   // pembahasan
   const tombolPembahasan = page.getByRole('button', { name: /pembahasan jawabanmu/i }).first();
   cek('Hasil: tombol "Pembahasan Jawabanmu" tersedia', await tombolPembahasan.isVisible().catch(() => false));
-  await tombolPembahasan.click();
+  // v7.2.0: pembahasan TERBUKA secara bawaan — buka hanya bila tertutup
+  if ((await page.locator('ol li').filter({ hasText: /jawabanmu/i }).count()) === 0) {
+    await tombolPembahasan.click();
+  }
   await page.waitForTimeout(700);
   const item = page.locator('ol li').filter({ hasText: /jawabanmu/i });
   cek('Pembahasan: daftar soal + jawaban siswa tampil', (await item.count()) > 0, `${await item.count()} item`);

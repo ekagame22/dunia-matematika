@@ -81,7 +81,7 @@ function tingkatNilai(score: number): 'merah' | 'oren' | 'hijau' | 'emas' {
 }
 
 export default function Result({ res, onBackToMateri, onBackToKelas, onRetry }: ResultProps) {
-  const [showReview, setShowReview] = useState(false);
+  const [showReview, setShowReview] = useState(true);
   // v3.3 — nilai ber-HITUNG NAIK HALUS dari 0 → skor akhir (kurva
   // ease-out 900ms); gerakan pegas kecil pada panel nilai membuat
   // momen "membuka hasil" terasa seperti membuka hadiah
@@ -131,19 +131,19 @@ export default function Result({ res, onBackToMateri, onBackToKelas, onRetry }: 
 
   return (
     <div className="relative flex min-h-dvh flex-col bg-page-grad dark:bg-slate-950">
-      {/* v7.0.3 PRISMA — motif khas HASIL: sinar pencapaian + medali
-          segi-enam emas + bintang pengiring. Statis, layer GPU sendiri;
-          confetti canvas berada DI ATAS motif ini tanpa saling ganggu */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[460px] select-none overflow-hidden" aria-hidden>
+      {/* v7.2.0 — motif HASIL kini MENUTUP SELURUH LAYAR (seragam
+          dengan halaman lain): sinar pencapaian + medali segi-enam emas.
+          Statis di layer GPU (.seni-latar) — nol repaint saat menggulir;
+          confetti canvas berada DI ATAS motif tanpa saling ganggu */}
+      <div className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden" aria-hidden>
         <SeniLatarHasil className="seni-latar opacity-70" />
       </div>
-      <div className="relative flex flex-1 items-center justify-center p-3 md:p-6">
-      {/* v4.14 — LAYAR LEBAR 2 KOLOM: panel nilai di kiri, status
-          pengiriman + tombol aksi di kanan (ponsel tetap 1 kolom
-          seperti biasa — hemat gulir, semua muat sekali lihat)
-          v4.16 — bahasa visual seragam: rounded-2xl + border + bayangan
-          premium berlapis (satu anatomi kartu dengan seluruh aplikasi) */}
-      <div className="anim-scale-in nice-scroll w-full max-w-md rounded-2xl border border-slate-200 bg-surface p-5 shadow-lg md:max-w-lg md:p-7 lg:max-w-3xl xl:max-w-4xl dark:border-slate-800 dark:bg-slate-900">
+
+      {/* v7.2.0 — ROMBAKAN LAYOUT: satu kolom lega (mobile-first, max-w-2xl):
+          hero → panel nilai → kartu status → PEMBAHASAN → aksi.
+          Pembahasan terbuka secara bawaan — paling sering langsung dibaca. */}
+      <main className="relative z-10 mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 px-3 py-5 md:px-6 md:py-8">
+        {/* ---------- HERO ---------- */}
         <div className="text-center">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold tracking-wide ${
@@ -155,220 +155,211 @@ export default function Result({ res, onBackToMateri, onBackToKelas, onRetry }: 
             <Trophy className="h-4 w-4" aria-hidden />
             {`${isUlangan ? 'ULANGAN' : 'LATIHAN'} · ${(res.latihanInfo?.title ?? '').toUpperCase()}`}
           </span>
-
           <h2 className={`mt-2 text-3xl font-bold md:text-4xl ${tone}`}>{judul.title}</h2>
-          <p className="mt-1 text-13 leading-relaxed text-slate-500 md:text-sm dark:text-slate-400">
-            {judul.sub}
-          </p>
+          <p className="mt-1 text-13 leading-relaxed text-slate-500 md:text-sm dark:text-slate-400">{judul.sub}</p>
         </div>
 
-        <div className="lg:grid lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-6">
-          <div className="text-center">
-          {/* panel nilai — muncul dengan POP PEGAS lembut (v3.3):
-              angka berhitung naik + warna per tingkat (merah/oren/
-              hijau/emas — satu bahasa warna dengan dashboard guru)
-              + bar nilai yang TERISI mengikuti hitungan */}
-          <div className="anim-pop-spring mt-4 rounded-2xl bg-slate-900 px-4 py-3.5 dark:bg-slate-950 dark:ring-1 dark:ring-slate-800">
-            <div className="text-xs font-semibold tracking-[0.2em] text-slate-400">
-              NILAI AKHIR (MAKS 100)
-            </div>
-            <div className={`font-mono text-4xl font-bold tabular-nums md:text-5xl ${TIER_TEXT[tingkat]}`}>
+        {/* ---------- PANEL NILAI (hitung-naik halus + bar terisi) ---------- */}
+        <div className="anim-pop-spring rounded-2xl bg-slate-900 px-4 py-4 md:px-6 dark:bg-slate-950 dark:ring-1 dark:ring-slate-800">
+          <div className="flex items-baseline justify-center gap-1">
+            <div className={`font-mono text-5xl font-bold tabular-nums md:text-6xl ${TIER_TEXT[tingkat]}`}>
               {formatNilai(displayScore)}
-              <span className="text-xl font-bold text-slate-500 md:text-2xl"> / 100</span>
             </div>
-            {/* bar nilai terisi mulus mengikuti angka hitung naik */}
+            <span className="text-xl font-bold text-slate-500 md:text-2xl">/ 100</span>
+          </div>
+          <div
+            className="mt-3 h-2 overflow-hidden rounded-full bg-white/10"
+            role="progressbar"
+            aria-label="Nilai akhir"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(res.score)}
+          >
             <div
-              className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10"
-              role="progressbar"
-              aria-label="Nilai akhir"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={Math.round(res.score)}
-            >
-              <div
-                className={`dist-${tingkat} h-full rounded-full`}
-                style={{ width: `${Math.min(100, Math.max(0, displayScore))}%` }}
-              />
-            </div>
-            <div className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-xs font-semibold text-slate-400">
-              <span>Bobot otomatis: {formatNilai(bobot)} poin per soal × {res.total} soal</span>
-              {/* KKM — nilai minimum dari guru */}
-              <span
-                className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-                  isTuntas(res.score, kkm)
-                    ? 'bg-emerald-500/15 text-emerald-300'
-                    : 'bg-rose-500/15 text-rose-300'
-                }`}
-              >
-                KKM {kkm}
+              className={`dist-${tingkat} h-full rounded-full`}
+              style={{ width: `${Math.min(100, Math.max(0, displayScore))}%` }}
+            />
+          </div>
+          {/* ringkasan angka — chip sejajar */}
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 text-xs font-semibold">
+            <span className="rounded-full bg-white/10 px-2.5 py-1 text-slate-300">
+              Benar {res.correct} dari {res.total} soal
+            </span>
+            <span className="rounded-full bg-white/10 px-2.5 py-1 text-slate-300">
+              Bobot {formatNilai(bobot)} poin/soal
+            </span>
+            {typeof res.durationMin === 'number' && res.durationMin > 0 && (
+              <span className="rounded-full bg-white/10 px-2.5 py-1 text-slate-300">
+                Durasi ±{res.durationMin} menit
               </span>
-            </div>
+            )}
+            <span
+              className={`rounded-full px-2.5 py-1 ${
+                isTuntas(res.score, kkm) ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'
+              }`}
+            >
+              KKM {kkm}
+            </span>
           </div>
+        </div>
+
+        {/* ---------- KARTU STATUS: identitas + pengiriman + nilai terbaik ---------- */}
+        {res.latihanInfo && (
+          <div className="grid gap-2 rounded-2xl border border-slate-200 bg-surface p-3.5 sm:grid-cols-2 dark:border-slate-800 dark:bg-slate-900">
+            <p className="flex items-center gap-2 text-13 font-semibold text-slate-800 dark:text-slate-100">
+              <UserRound className="h-4.5 w-4.5 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden />
+              {titleCaseStudent(res.latihanInfo.studentName)} · Kelas {normalizeStudentKelas(res.latihanInfo.studentKelas)}
+            </p>
+            <p className="flex items-center gap-2 text-xs font-semibold text-slate-600 sm:justify-end dark:text-slate-300" role="status">
+              {res.latihanInfo.submitted === 'pending' && (
+                <>
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" aria-hidden />
+                  Mengirim hasil ke guru…
+                </>
+              )}
+              {res.latihanInfo.submitted === 'yes' && (
+                <>
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden /> Nilai terkirim ke gurumu
+                </>
+              )}
+              {res.latihanInfo.submitted === 'no' && (
+                <>
+                  <Send className="h-3.5 w-3.5 shrink-0" aria-hidden /> Gagal terkirim — hasil tetap tampil di sini
+                </>
+              )}
+              {res.latihanInfo.submitted === 'limit' && (
+                <>
+                  <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden /> Tidak terkirim — batas pengerjaan {isUlangan ? 'ulangan (1x)' : 'latihan (2x)'} tercapai
+                </>
+              )}
+            </p>
+            {/* sisa kesempatan + nilai terbaik */}
+            {res.latihanInfo.submitted !== 'no' && res.latihanInfo.submitted !== 'limit' && typeof res.latihanInfo.attemptsLeft === 'number' && (
+              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                {res.latihanInfo.attemptsLeft > 0
+                  ? `Kesempatan pengerjaan tersisa: ${res.latihanInfo.attemptsLeft}x lagi`
+                  : `Kesempatan pengerjaan ${isUlangan ? 'ulangan' : 'latihan'} ini habis (${attemptsUsed}/${maxAttempts}x).`}
+              </p>
+            )}
+            {typeof bestScore === 'number' && res.latihanInfo.submitted !== 'no' && res.latihanInfo.submitted !== 'limit' && (
+              <p className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 sm:justify-end dark:text-slate-400">
+                <Medal className="h-4 w-4 shrink-0 text-amber-700 dark:text-amber-500" aria-hidden />
+                Nilai terbaikmu: {formatNilai(bestScore)}/100
+                {attemptsUsed > 1 && <span className="hidden sm:inline">· tertinggi dari {attemptsUsed}x percobaan</span>}
+              </p>
+            )}
           </div>
+        )}
 
-          {/* identitas & status pengiriman latihan */}
-          <div className="lg:mt-4">
-          {res.latihanInfo && (
-            <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 lg:mt-0 dark:border-emerald-800 dark:bg-emerald-950/50">
-              <p className="flex items-center gap-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-200">
-                <UserRound className="h-4 w-4 shrink-0" aria-hidden />
-                {titleCaseStudent(res.latihanInfo.studentName)} · Kelas {normalizeStudentKelas(res.latihanInfo.studentKelas)}
-              </p>
-              <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300" role="status">
-                {res.latihanInfo.submitted === 'pending' && (
-                  <>
-                    <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" aria-hidden />
-                    Mengirim hasil ke guru…
-                  </>
-                )}
-                {res.latihanInfo.submitted === 'yes' && (
-                  <>
-                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden /> Nilai kamu sudah terkirim ke gurumu
-                  </>
-                )}
-                {res.latihanInfo.submitted === 'no' && (
-                  <>
-                    <Send className="h-3.5 w-3.5 shrink-0" aria-hidden /> Gagal mengirim ke guru — hasil tetap bisa kamu lihat di layar ini
-                  </>
-                )}
-                {res.latihanInfo.submitted === 'limit' && (
-                  <>
-                    <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden /> Tidak terkirim — batas pengerjaan {isUlangan ? 'ulangan (1x)' : 'latihan (2x)'} sudah tercapai
-                  </>
-                )}
-              </p>
-              {/* sisa kesempatan pengerjaan (latihan 2x / ulangan 1x).
-                  v4.14: hanya tampil bila jumlahnya DIKETAHUI (pratinjau
-                  optimistik saat masih mengirim / pasti setelah balasan
-                  server) — dulu selama "pending" sempat salah menulis
-                  "sudah habis (0/2x)" yang membingungkan. */}
-              {res.latihanInfo.submitted !== 'no' && res.latihanInfo.submitted !== 'limit' && typeof res.latihanInfo.attemptsLeft === 'number' && (
-                <p className="mt-1 text-xs font-semibold text-emerald-700/90 dark:text-emerald-300/90">
-                  {res.latihanInfo.attemptsLeft > 0
-                    ? `Kesempatan pengerjaan tersisa: ${res.latihanInfo.attemptsLeft}x lagi`
-                    : `Kesempatan pengerjaan ${isUlangan ? 'ulangan' : 'latihan'} ini sudah habis (${attemptsUsed}/${maxAttempts}x).`}
-                </p>
-              )}
-              {/* nilai terbaik dari seluruh percobaan (tersimpan untuk guru) —
-                  v4.14: tampil SEJAK masih mengirim (pratinjau) karena nilai
-                  terbaik tak pernah turun; angka diluruskan server nanti */}
-              {typeof bestScore === 'number' && res.latihanInfo.submitted !== 'no' && res.latihanInfo.submitted !== 'limit' && (
-                <p className="mt-1.5 flex flex-wrap items-center gap-1.5 rounded-lg bg-white/60 px-2 py-1 text-xs font-semibold text-emerald-800 dark:bg-slate-900/60 dark:text-emerald-200">
-                  <Medal className="h-4 w-4 shrink-0 text-amber-800" aria-hidden />
-                  Nilai terbaikmu: {formatNilai(bestScore)}/100
-                  {attemptsUsed > 1 && (
-                    <span className="font-semibold text-emerald-700/80 dark:text-emerald-300/80">
-                      — nilai tertinggi dari {attemptsUsed}x percobaanmu yang terkirim ke guru
-                    </span>
-                  )}
-                </p>
-              )}
-            </div>
-          )}
-
-          {/* PEMBAHASAN (v7.1.0) — daftar soal + jawabanmu + status
-              benar/salah. Kunci jawaban TIDAK ditampilkan untuk jawaban
-              yang salah (siswa hanya diberi tahu salah). */}
-          {res.questions && res.questions.length > 0 && (
-            <div className="mt-4 rounded-2xl border border-slate-200 bg-surface dark:border-slate-800 dark:bg-slate-900">
-              <button
-                type="button"
-                onClick={() => setShowReview((v) => !v)}
-                aria-expanded={showReview}
-                className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left"
-              >
-                <span className="flex items-center gap-2 text-sm font-bold text-slate-800 dark:text-slate-100">
-                  <BookOpen className="h-4.5 w-4.5 text-emerald-700 dark:text-emerald-400" aria-hidden />
-                  Pembahasan Jawabanmu
+        {/* ---------- PEMBAHASAN (v7.2.0): kartu per soal, terbuka bawaan ---------- */}
+        {res.questions && res.questions.length > 0 && (
+          <section className="overflow-hidden rounded-2xl border border-slate-200 bg-surface dark:border-slate-800 dark:bg-slate-900">
+            <button
+              type="button"
+              onClick={() => setShowReview((v) => !v)}
+              aria-expanded={showReview}
+              className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left"
+            >
+              <span className="flex items-center gap-2 text-sm font-bold text-slate-800 dark:text-slate-100">
+                <BookOpen className="h-4.5 w-4.5 text-emerald-700 dark:text-emerald-400" aria-hidden />
+                Pembahasan Jawabanmu
+                <span className="rounded-full bg-inset px-2 py-0.5 text-xs font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                  {res.records.filter((r) => r?.outcome === 'correct').length}/{res.questions.length} benar
                 </span>
-                <span className="text-xs font-semibold text-slate-400">{showReview ? 'Sembunyikan' : 'Lihat'}</span>
-              </button>
-              {showReview && (
-                <ol className="anim-fade-in divide-y divide-slate-100 border-t border-slate-200 dark:divide-slate-800 dark:border-slate-800">
-                  {res.questions.map((qq, i) => {
-                    const rec = res.records[i];
-                    const benar = rec?.outcome === 'correct';
-                    return (
-                      <li key={qq.id ?? i} className="px-4 py-3">
-                        <div className="flex items-start gap-2.5">
-                          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-inset text-xs font-bold tabular-nums text-slate-500 dark:bg-slate-800 dark:text-slate-300">
-                            {i + 1}
-                          </span>
-                          <div className="min-w-0 flex-1">
-                            <p className="text-13 font-semibold leading-snug text-slate-800 dark:text-slate-100">
-                              {qq.prompt}
-                            </p>
-                            <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-                              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                                Jawabanmu:{' '}
-                                <b className="text-slate-700 dark:text-slate-200">
-                                  {rec?.chosen != null ? String(rec.chosen) : '—'}
-                                </b>
-                              </span>
-                              {rec ? (
-                                <span
-                                  className={`rounded-full px-2 py-0.5 text-xs font-bold ${
-                                    benar
-                                      ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                                      : 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
-                                  }`}
-                                >
-                                  {benar ? 'Benar' : 'Salah'}
-                                </span>
-                              ) : (
-                                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-300">
-                                  Tidak dijawab
-                                </span>
-                              )}
-                            </div>
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{showReview ? 'Sembunyikan' : 'Lihat'}</span>
+            </button>
+            {showReview && (
+              <ol className="anim-fade-in grid gap-2 border-t border-slate-200 p-2.5 dark:border-slate-800 md:p-3">
+                {res.questions.map((qq, i) => {
+                  const rec = res.records[i];
+                  const benar = rec?.outcome === 'correct';
+                  return (
+                    <li
+                      key={qq.id ?? i}
+                      className={`rounded-xl border p-3 ${
+                        !rec
+                          ? 'border-slate-200 bg-inset dark:border-slate-800 dark:bg-slate-800/40'
+                          : benar
+                            ? 'border-emerald-200 bg-emerald-50/60 dark:border-emerald-900/60 dark:bg-emerald-950/30'
+                            : 'border-rose-200 bg-rose-50/50 dark:border-rose-900/60 dark:bg-rose-950/25'
+                      }`}
+                    >
+                      <div className="flex items-start gap-2.5">
+                        <span
+                          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold tabular-nums ${
+                            benar
+                              ? 'bg-emerald-600 text-white'
+                              : rec
+                                ? 'bg-rose-600 text-white'
+                                : 'bg-slate-400 text-white'
+                          }`}
+                          aria-hidden
+                        >
+                          {i + 1}
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-13 font-semibold leading-snug text-slate-800 dark:text-slate-100">
+                            {qq.prompt}
+                          </p>
+                          <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                              Jawabanmu: <b className="text-slate-700 dark:text-slate-200">{rec?.chosen != null ? String(rec.chosen) : '—'}</b>
+                            </span>
+                            <span
+                              className={`rounded-full px-2 py-0.5 text-xs font-bold ${
+                                benar
+                                  ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                                  : rec
+                                    ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
+                                    : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-300'
+                              }`}
+                            >
+                              {rec ? (benar ? 'Benar' : 'Salah') : 'Tidak dijawab'}
+                            </span>
                           </div>
                         </div>
-                      </li>
-                    );
-                  })}
-                </ol>
-              )}
-              {showReview && (
-                <p className="border-t border-slate-100 px-4 py-2.5 text-xs leading-relaxed text-slate-400 dark:border-slate-800 dark:text-slate-500">
-                  Kunci jawaban untuk soal yang salah tidak ditampilkan — pelajari lagi materinya, lalu kerjakan ulang bila masih ada kesempatan.
-                </p>
-              )}
-            </div>
-          )}
-
-          {/* aksi */}
-          <div className="mt-5 flex flex-col gap-2 lg:mt-4">
-            {!passed && onRetry && (res.latihanInfo?.attemptsLeft ?? 0) > 0 && (
-              <Button
-                size="lg"
-                className="h-12 w-full text-base font-bold"
-                onClick={onRetry}
-              >
-                Kerjakan Ulang ({res.latihanInfo?.attemptsLeft}x kesempatan lagi)
-              </Button>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
             )}
-            <Button
-              size="lg"
-              variant={onRetry && !passed ? 'outline' : 'default'}
-              className="h-12 w-full text-base font-bold"
-              onClick={onBackToMateri}
-            >
-              <BookOpen className="h-5 w-5" aria-hidden />
-              {`Kembali ke ${res.latihanInfo?.backLabel ?? 'Materi'}`}
+            {showReview && (
+              <p className="border-t border-slate-100 px-4 py-2.5 text-xs leading-relaxed text-slate-400 dark:border-slate-800 dark:text-slate-500">
+                Kunci jawaban untuk soal yang salah tidak ditampilkan — pelajari lagi materinya, lalu kerjakan ulang bila masih ada kesempatan.
+              </p>
+            )}
+          </section>
+        )}
+
+        {/* ---------- AKSI (satu lebar, urut kepentingan) ---------- */}
+        <div className="flex flex-col gap-2">
+          {!passed && onRetry && (res.latihanInfo?.attemptsLeft ?? 0) > 0 && (
+            <Button size="lg" className="h-12 w-full text-base font-bold" onClick={onRetry}>
+              Kerjakan Ulang ({res.latihanInfo?.attemptsLeft}x kesempatan lagi)
             </Button>
-            <Button
-              size="lg"
-              variant="ghost"
-              className="h-11 w-full text-sm font-semibold text-slate-600 dark:text-slate-300"
-              onClick={onBackToKelas}
-            >
-              Kembali ke Hub Kelas
-            </Button>
-          </div>
-          </div>
+          )}
+          <Button
+            size="lg"
+            variant={onRetry && !passed ? 'outline' : 'default'}
+            className="h-12 w-full text-base font-bold"
+            onClick={onBackToMateri}
+          >
+            <BookOpen className="h-5 w-5" aria-hidden />
+            {`Kembali ke ${res.latihanInfo?.backLabel ?? 'Materi'}`}
+          </Button>
+          <Button
+            size="lg"
+            variant="ghost"
+            className="h-12 w-full text-sm font-semibold text-slate-600 dark:text-slate-300"
+            onClick={onBackToKelas}
+          >
+            Kembali ke Hub Kelas
+          </Button>
         </div>
-      </div>
-      </div>
+      </main>
+
       {/* footer seragam (v3.14) — sama dengan semua halaman */}
       <SiteFooter />
     </div>

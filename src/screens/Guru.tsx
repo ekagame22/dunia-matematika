@@ -282,7 +282,7 @@ export default function Guru({ dark, onToggleTheme, onExit, onJudul, onPreviewMa
           garis penyambung (sel saraf pendidik). SVG statis di layer
           GPU sendiri (.seni-latar): digambar sekali, nol repaint
           saat menggulir — performa tidak berubah */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[420px] select-none overflow-hidden" aria-hidden>
+      <div className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden" aria-hidden>
         <div className="bg-aurora-soft absolute inset-0" />
         <SeniLatarGuru className="seni-latar opacity-60" />
       </div>

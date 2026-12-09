@@ -133,7 +133,8 @@ export default function CloudStatus() {
                   Tutup
                 </Button>
                 <Button
-                  className="bg-rose-600 font-bold hover:bg-rose-700 dark:bg-rose-500"
+                  variant="destructive"
+                  className="font-bold"
                   onClick={() => retryCloud()}
                 >
                   <RefreshCw className="h-4 w-4" aria-hidden /> Sambungkan ulang

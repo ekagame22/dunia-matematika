@@ -218,6 +218,7 @@ export default function NilaiManager() {
   // ---------- dialog Atur KKM ----------
   const [kkmOpen, setKkmOpen] = useState(false);
   const [kkmValues, setKkmValues] = useState<Record<number, number> | null>(null);
+  /** v7.2.0 — KKM SATU UNTUK SEMUA KELAS: satu masukan tunggal */
   const [kkmDrafts, setKkmDrafts] = useState<Record<number, string>>({});
   const [kkmBusy, setKkmBusy] = useState(false);
   const [kkmMsg, setKkmMsg] = useState<{ text: string; ok: boolean } | null>(null);
@@ -263,7 +264,9 @@ export default function NilaiManager() {
       const map = await getKkmMap();
       const values = ([7, 8, 9] as KelasId[]).map((kelas) => ({ kelas, value: map[kelas] }));
       setKkmValues(Object.fromEntries(values.map((d) => [d.kelas, d.value])));
-      setKkmDrafts(Object.fromEntries(values.map((d) => [d.kelas, String(d.value)])));
+      // v7.2.0: satu masukan — pakai nilai pertama yang terisi (biasanya sama semua)
+      const pertama = values.find((d) => typeof d.value === 'number');
+      setKkmDrafts({ 7: pertama ? String(pertama.value) : '' });
     } catch {
       setKkmValues({});
     }
@@ -276,28 +279,26 @@ export default function NilaiManager() {
 
   const simpanKkm = async () => {
     setKkmMsg(null);
-    for (const k of [7, 8, 9] as KelasId[]) {
-      const raw = (kkmDrafts[k] ?? '').trim();
-      const num = Number(raw);
-      if (!/^\d{1,3}$/.test(raw) || !Number.isFinite(num) || num < KKM_MIN || num > KKM_MAX) {
-        setKkmMsg({ text: `KKM Kelas ${k} harus angka ${KKM_MIN}–${KKM_MAX}.`, ok: false });
-        return;
-      }
+    // v7.2.0 — SATU nilai untuk semua kelas (permintaan: KKM pasti sama)
+    const raw = (kkmDrafts[7] ?? '').trim();
+    const num = Number(raw);
+    if (!/^\d{1,3}$/.test(raw) || !Number.isFinite(num) || num < KKM_MIN || num > KKM_MAX) {
+      setKkmMsg({ text: `KKM harus angka ${KKM_MIN}–${KKM_MAX}.`, ok: false });
+      return;
     }
     setKkmBusy(true);
     try {
       for (const k of [7, 8, 9] as KelasId[]) {
-        const value = Number((kkmDrafts[k] ?? '').trim());
-        if (kkmValues && kkmValues[k] === value) continue;
-        const json = await setKkmValue(k, value);
+        if (kkmValues && kkmValues[k] === num) continue;
+        const json = await setKkmValue(k, num);
         if (!json.ok) {
           setKkmMsg({ text: json.error ?? `Gagal menyimpan KKM Kelas ${k}.`, ok: false });
           setKkmBusy(false);
           return;
         }
-        setKkmValues((v) => (v ? { ...v, [k]: value } : v));
+        setKkmValues((v) => (v ? { ...v, [k]: num } : v));
       }
-      setKkmMsg({ text: 'KKM tersimpan — status Tuntas diperbarui di seluruh tabel.', ok: true });
+      setKkmMsg({ text: 'KKM sekolah tersimpan — berlaku untuk semua kelas.', ok: true });
       await load();
     } catch {
       setKkmMsg({ text: 'Tidak dapat terhubung ke server.', ok: false });
@@ -1591,40 +1592,38 @@ function DialogKkm({
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Target className="h-5 w-5 text-emerald-700 dark:text-emerald-400" aria-hidden /> Atur KKM
+            <Target className="h-5 w-5 text-emerald-700 dark:text-emerald-400" aria-hidden /> Atur KKM Sekolah
           </DialogTitle>
           <DialogDescription>
-            Nilai minimum agar pengerjaan dinyatakan <b>Tuntas</b> — berlaku untuk semua materi di kelas terkait. Rentang {KKM_MIN}–{KKM_MAX}.
+            Nilai minimum agar pengerjaan dinyatakan <b>Tuntas</b> — satu angka, berlaku untuk <b>semua kelas (7, 8, 9)</b>. Rentang {KKM_MIN}–{KKM_MAX}.
           </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-2.5">
           {values === null ? (
             <BrandLoader size="sm" label="Memuat KKM…" />
           ) : (
-            ([7, 8, 9] as KelasId[]).map((k) => (
-              <div key={k} className="flex items-center gap-3 rounded-xl border border-slate-200 bg-inset px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-sm font-semibold text-white" aria-hidden>
-                  {k}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <label htmlFor={`kkm-${k}`} className="block text-13 font-semibold text-slate-800 dark:text-slate-100">
-                    Kelas {k}
-                  </label>
-                  <p className="text-xs font-semibold text-slate-400 dark:text-slate-500">
-                    {values[k] !== undefined ? `saat ini ${values[k]}` : 'belum diatur'}
-                  </p>
-                </div>
-                <Input
-                  id={`kkm-${k}`}
-                  inputMode="numeric"
-                  value={drafts[k] ?? ''}
-                  onChange={(e) => setDrafts({ ...drafts, [k]: e.target.value.replace(/[^\d]/g, '').slice(0, 3) })}
-                  placeholder="70"
-                  className="h-10 w-20 shrink-0 rounded-xl text-center text-base font-bold tabular-nums"
-                  aria-label={`KKM Kelas ${k}`}
-                />
+            <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-inset px-3 py-3 dark:border-slate-700 dark:bg-slate-800">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-sm font-bold text-white" aria-hidden>
+                7-9
+              </span>
+              <div className="min-w-0 flex-1">
+                <label htmlFor="kkm-sekolah" className="block text-13 font-semibold text-slate-800 dark:text-slate-100">
+                  KKM Sekolah (satu untuk semua kelas)
+                </label>
+                <p className="text-xs font-semibold text-slate-400 dark:text-slate-500">
+                  {values[7] !== undefined ? `saat ini ${values[7]} — dipakai semua kelas` : 'belum diatur'}
+                </p>
               </div>
-            ))
+              <Input
+                id="kkm-sekolah"
+                inputMode="numeric"
+                value={drafts[7] ?? ''}
+                onChange={(e) => setDrafts({ ...drafts, 7: e.target.value.replace(/[^\d]/g, '').slice(0, 3) })}
+                placeholder="70"
+                className="h-11 w-24 shrink-0 rounded-xl text-center text-lg font-bold tabular-nums"
+                aria-label="KKM sekolah untuk semua kelas"
+              />
+            </div>
           )}
           {msg && (
             <p

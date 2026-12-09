@@ -30,12 +30,23 @@ const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 const NAMA_UJI = 'Siswa Uji';
-const KELAS_NORM = '7a';
+const KELAS_NORM = '7A'; // normalizeStudentKelas → huruf besar (harus sama persis)
 const NAMA_NORM = 'siswa uji';
 
 async function main() {
   await signInWithEmailAndPassword(getAuth(app), GURU_EMAIL, GURU_PASSWORD);
   console.log('login guru OK');
+
+  // v7.2.0 — juga hapus dokumen penghitung nama TANPA attempt (sisa uji
+  // lama yang attempnya sudah dihapus tapi counter name-doc tertinggal)
+  const latIdBilangan = 'V6kGfLFkBtl7mUxukiA5';
+  const sisaNama = [`${latIdBilangan}__n_${NAMA_NORM}__${KELAS_NORM}`];
+  for (const id of sisaNama) {
+    await deleteDoc(doc(db, 'attemptState', id)).then(
+      () => console.log('penghitung nama sisa dihapus:', id),
+      (e) => console.log('penghitung nama sisa lewati:', id, e.code),
+    );
+  }
 
   const attQ = query(collection(db, 'attempts'), where('studentName', '==', NAMA_UJI));
   const attSnap = await getDocs(attQ);

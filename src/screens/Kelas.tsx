@@ -438,9 +438,9 @@ export default function Kelas({
       {/* dekorasi latar v3.1 — aurora lembut di atas halaman (segarkan
           tanpa mengganggu daftar materi/latihan). v7.0.2 PRISMA:
           serpihan prisma statis di tepi kanan, memudar ke kiri */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[360px] select-none overflow-hidden" aria-hidden>
+      <div className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden" aria-hidden>
         <div className="bg-aurora-soft absolute inset-0" />
-        <SeniLatarHalaman className="absolute inset-y-0 right-0 h-full opacity-50 dark:opacity-30" />
+        <SeniLatarHalaman className="seni-latar opacity-50 dark:opacity-30" />
       </div>
       {/* header */}
       <header className="sticky top-0 z-30 flex items-center gap-2 border-b border-slate-200/80 bg-surface/85 px-3 py-2.5 backdrop-blur-md backdrop-saturate-150 md:px-6 dark:border-slate-800 dark:bg-slate-900/85">

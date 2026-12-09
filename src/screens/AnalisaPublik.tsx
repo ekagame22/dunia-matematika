@@ -46,7 +46,10 @@ interface AnalisaPublikProps {
 type Tahap = 'beranda' | 'input';
 
 export default function AnalisaPublik({ dark, onToggleTheme, onBack }: AnalisaPublikProps) {
-  const [tahap, setTahap] = useState<Tahap>('beranda');
+  // v7.2.0 — ALUR DIPER PENDEK: pengunjung mendarat LANGSUNG di layar
+  // kerja (ketik/tempel atau unggah Excel); halaman panduan tetap
+  // terjangkau lewat tombol "Panduan".
+  const [tahap, setTahap] = useState<Tahap>('input');
   const [hasil, setHasil] = useState<AnalisaHasil | null>(null);
 
   function selesaiImpor(input: AnalisaInput, namaFile: string) {
@@ -77,6 +80,11 @@ export default function AnalisaPublik({ dark, onToggleTheme, onBack }: AnalisaPu
 
   return (
     <div className="relative flex min-h-dvh flex-col overflow-x-clip bg-page-grad dark:bg-slate-950">
+      {/* v7.2.0 — latar seni prisma MENUTUP SELURUH LAYAR (seragam semua
+          halaman); statis di layer GPU sendiri, nol repaint saat menggulir */}
+      <div className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden" aria-hidden>
+        <SeniLatarHalaman className="seni-latar opacity-60 dark:opacity-35" />
+      </div>
       {/* ===== header (konsisten dengan halaman lain) ===== */}
       <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-surface/85 backdrop-blur-md backdrop-saturate-150 dark:border-slate-800 dark:bg-slate-900/85">
         <div className="wrap-app flex items-center gap-2 py-2.5">
@@ -125,9 +133,9 @@ export default function AnalisaPublik({ dark, onToggleTheme, onBack }: AnalisaPu
         {tahap === 'beranda' && !hasil && (
           <>
             {/* ---------- pengantar alat ---------- */}
-            {/* v7.0.2 PRISMA — serpihan prisma kanan + ornamen penanda judul */}
-            <section className="anim-fade-up relative overflow-hidden text-center">
-              <SeniLatarHalaman className="pointer-events-none absolute inset-y-0 right-0 h-full opacity-60 dark:opacity-35" />
+            {/* v7.2.0 — serpihan prisma kini menutup SELURUH layar (seragam
+                dengan halaman lain) dipasang di ROOT, bukan seksi pengantar */}
+            <section className="anim-fade-up relative text-center">
               <OrnamenPrisma className="relative mx-auto mb-3 block h-7 w-auto" />
               <p className="relative mx-auto inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-emerald-800 dark:border-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
                 <ClipboardText className="h-3.5 w-3.5" aria-hidden /> Alat Guru

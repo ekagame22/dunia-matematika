@@ -113,9 +113,10 @@ export default function HUD({
   const dots = Array.from({ length: total }, (_, i) => {
     const a = answers[i];
     if (a) {
-      // biru = benar, merah = salah — siswa memang diberi tahu
-      // hasil tiap jawabannya (tanpa teks)
-      return a.outcome === 'correct' ? 'bg-emerald-500' : 'bg-rose-400';
+      // v7.2.0 — NETRAL: titik hanya menandai "sudah dijawab" (biru
+      // sapphire seragam). Benar/salah tidak ditunjukkan saat ujian —
+      // hasil baru muncul setelah jawaban dikirim.
+      return 'bg-emerald-600';
     }
     if (i === qi) return 'bg-slate-900 animate-pulse dark:bg-slate-100';
     return 'bg-slate-200 dark:bg-slate-700';

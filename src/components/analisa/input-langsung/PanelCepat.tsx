@@ -556,7 +556,7 @@ export default function PanelCepat({ onSelesai }: PanelCepatProps) {
                     className={`inline-flex h-6 min-w-6 items-center justify-center rounded-lg px-1 text-xs font-semibold ${
                       k
                         ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'
-                        : 'bg-slate-100 text-slate-300 dark:bg-slate-800 dark:text-slate-400'
+                        : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
                     }`}
                     title={`Soal ${i + 1} (${LABEL_PENDEK[j]})`}
                   >

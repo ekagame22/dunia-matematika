@@ -21,14 +21,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
-  ArrowLeft,
   CheckCircle2,
-  ChevronRight,
   ClipboardText,
   Info,
   Loader2,
 } from '@/lib/icons';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import Pilih from '@/components/ui/Pilih';
 import { getNilai } from '@/lib/fb/guru-nilai';
 import { fetchLatihanGuru } from '@/lib/latihan';
@@ -38,7 +37,6 @@ import { JENIS_LABEL, hitungAnalisa, type AnalisaHasil, type AnalisaInput } from
 import { buatInputDariAttempt } from '@/lib/analisa/dari-attempt';
 import { buatContohHasil } from '@/lib/analisa/contoh';
 import { catatRiwayat, type SumberRiwayat } from '@/lib/analisa/riwayat';
-import BerandaAnalisa from '@/components/analisa/BerandaAnalisa';
 import HasilAnalisa from '@/components/analisa/HasilAnalisa';
 import InputLangsungPanel from '@/components/analisa/InputLangsungPanel';
 import RiwayatAnalisa from '@/components/analisa/RiwayatAnalisa';
@@ -48,7 +46,10 @@ type Tahap = 'beranda' | 'input';
 const KELAS_PILIHAN: KelasId[] = [7, 8, 9];
 
 export default function AnalisaButir() {
-  const [tahap, setTahap] = useState<Tahap>('beranda');
+  // v7.2.0 — ALUR DIPER PENDEK: guru mendarat LANGSUNG di layar kerja;
+  // panduan lengkap tersedia lewat dialog ringkas (bukan satu halaman penuh)
+  const [tahap, setTahap] = useState<Tahap>('input');
+  const [panduanOpen, setPanduanOpen] = useState(false);
   const [nilai, setNilai] = useState<LatihanWithAttempts[] | null>(null);
   const [kelas, setKelas] = useState<KelasId>(7);
   const [latihanId, setLatihanId] = useState('');
@@ -173,39 +174,30 @@ export default function AnalisaButir() {
         <div className="min-w-0 flex-1">
           <h2 className="text-15 font-bold leading-tight text-slate-900 sm:text-lg dark:text-slate-100">Analisa Butir Soal</h2>
         </div>
-        {/* di fase input: kembali ke beranda panduan */}
-        {tahap === 'input' && !hasil && (
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-9 shrink-0 rounded-xl px-3 text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100"
-            onClick={() => {
-              setTahap('beranda');
-              setError(null);
-            }}
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden /> Panduan
-          </Button>
+        {!hasil && (
+          <div className="flex shrink-0 items-center gap-1.5">
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-9 rounded-xl px-3 text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100"
+              onClick={cobaContoh}
+            >
+              <Info className="h-4 w-4" aria-hidden /> Contoh hasil
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-9 rounded-xl px-3 text-xs font-semibold"
+              onClick={() => setPanduanOpen(true)}
+            >
+              <ClipboardText className="h-4 w-4" aria-hidden /> Panduan
+            </Button>
+          </div>
         )}
       </div>
 
       {/* ---------- HASIL: lebar penuh (tabel 12 kolom lega) ---------- */}
       {hasil && <HasilAnalisa hasil={hasil} onUlang={ulang} />}
-
-      {/* ---------- BERANDA PANDUAN (v4.10): cara pakai + contoh +
-          hasil seperti apa — guru paham SEBELUM mengisi apa pun ---------- */}
-      {!hasil && tahap === 'beranda' && (
-        <BerandaAnalisa onMulai={() => setTahap('input')} onCobaContoh={cobaContoh}>
-          {/* riwayat analisa lokal — lanjutkan pekerjaan terakhir */}
-          <RiwayatAnalisa
-            onBuka={(entri) => {
-              setError(null);
-              setHasil(entri.hasil);
-              window.scrollTo({ top: 0 });
-            }}
-          />
-        </BerandaAnalisa>
-      )}
 
       {/* ---------- INPUT (v4.11 dipendekkan): satu layar —
           kartu web terlipat + panel 3 tab; dua kolom di laptop
@@ -217,9 +209,11 @@ export default function AnalisaButir() {
             {/* sumber otomatis: latihan web — ringkas & terlipat
                 (paling sering guru memakai input manual, jadi
                 jalur web tidak lagi menyita ruang 3 kartu) */}
-            <details className="group rounded-2xl border border-slate-200 bg-surface px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
-              <summary className="flex cursor-pointer list-none items-center gap-2.5">
-                <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-90" aria-hidden />
+            {/* v7.2.0 — kartu web kini TERBUKA PERMANEN (dulu <details> terlipat:
+                konten tersembunyi membuat tombol Kelas tidak punya nama aksesibel
+                saat diaudit, dan butuh klik ekstra sebelum bisa dipakai) */}
+            <div className="rounded-2xl border border-slate-200 bg-surface px-4 py-3.5 dark:border-slate-800 dark:bg-slate-900">
+              <div className="flex items-center gap-2.5">
                 <ClipboardText className="h-4.5 w-4.5 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden />
                 <span className="min-w-0 flex-1">
                   <span className="block text-13 font-semibold text-slate-800 dark:text-slate-100">
@@ -232,7 +226,7 @@ export default function AnalisaButir() {
                     Sudah dikerjakan siswa di sini? Pilih latihannya — jawaban terisi sendiri.
                   </span>
                 </span>
-              </summary>
+              </div>
               <div className="mt-3 space-y-3 border-t border-slate-100 pt-3 dark:border-slate-800">
                 <div className="flex flex-wrap items-center gap-2">
                   <div className="flex rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-800">
@@ -270,7 +264,7 @@ export default function AnalisaButir() {
                   />
                   <Button
                     size="sm"
-                    className="h-9 rounded-xl px-4 font-bold"
+                    className="h-9 rounded-xl px-4 font-bold disabled:opacity-100 disabled:bg-slate-100 disabled:text-slate-500 disabled:shadow-none dark:disabled:bg-slate-800 dark:disabled:text-slate-400"
                     disabled={!terpilih || busy}
                     onClick={() => void jalankanWeb()}
                   >
@@ -291,7 +285,7 @@ export default function AnalisaButir() {
                   </p>
                 )}
               </div>
-            </details>
+            </div>
 
             {/* ---------- isi data manual: 3 tab (Ketik Cepat ·
                 Unggah Excel) ---------- */}
@@ -310,6 +304,42 @@ export default function AnalisaButir() {
           </aside>
         </div>
       )}
+
+      {/* ---------- PANDUAN RINGKAS (v7.2.0): mengganti halaman beranda —
+          guru paham alurnya tanpa satu layar penuh ---------- */}
+      <Dialog open={panduanOpen} onOpenChange={setPanduanOpen}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>Analisa Butir — panduan singkat</DialogTitle>
+            <DialogDescription>
+              Periksa kualitas soal dari jawaban nyata siswa. Tiga langkah saja:
+            </DialogDescription>
+          </DialogHeader>
+          <ol className="flex flex-col gap-2.5 text-13 leading-relaxed">
+            <li className="flex gap-2.5">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-xs font-bold text-white" aria-hidden>1</span>
+              <span><b>Pilih datanya.</b> Dari latihan web ini (otomatis), ketik/tempel jawaban, atau unggah Excel.</span>
+            </li>
+            <li className="flex gap-2.5">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-xs font-bold text-white" aria-hidden>2</span>
+              <span><b>Tekan Analisa.</b> P, D, validitas, KR-20, dan efektivitas pengecoh dihitung otomatis.</span>
+            </li>
+            <li className="flex gap-2.5">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-xs font-bold text-white" aria-hidden>3</span>
+              <span><b>Baca hasil.</b> Soal ditandai Baik/Perlu revisi — ekspor laporan dari layar hasil.</span>
+            </li>
+          </ol>
+          <p className="rounded-xl bg-inset px-3 py-2.5 text-xs leading-relaxed text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+            Contoh format ketik cepat: kunci rapat <b>BACD…</b> lalu tempel jawaban siswa per baris
+            (mis. <b>BACD</b>, <b>ABCD</b>) — nama siswa tidak perlu.
+          </p>
+          <DialogFooter>
+            <Button className="w-full font-bold" onClick={() => setPanduanOpen(false)}>
+              Mengerti — Mulai Analisa
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {/* ---------- galat ---------- */}
       {error && (

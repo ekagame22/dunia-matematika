@@ -45,6 +45,23 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    versi: '7.2.0',
+    tanggal: '2026-12-09',
+    judul: 'Layar hasil dirawat: rombakan layout + pembahasan, KKM sekolah satu angka, dan perataan latar seni seluruh layar',
+    fitur: [
+      "ROMBAKAN LAYAR HASIL: satu kolom lega (hero → panel nilai besar dengan ringkasan Benar/Durasi/Bobot/KKM → kartu status → pembahasan → aksi). Pembahasan kini KARTU PER SOAL dengan nomor berwarna, terbuka secara bawaan, plus ringkasan 'x/y benar'.",
+      "KKM SEKOLAH SATU ANGKA: dialog Atur KKM kini satu masukan yang berlaku untuk semua kelas (7, 8, 9) sekaligus.",
+      "ALUR ANALISA BUTIR DIPER PENDEK: tab guru & halaman publik mendarat LANGSUNG di layar kerja; panduan lengkap kini dialog ringkas '3 langkah' + contoh hasil.",
+    ],
+    perbaikan: [
+      "Titik progres saat pengerjaan kini NETRAL (biru = sudah dijawab) — tidak lagi membocorkan benar/salah lewat warna; hasil baru muncul setelah dikirim.",
+      "Pratinjau PDF diperbaiki: CSP kini mengizinkan blob: sehingga iframe pratinjau berjalan (dulu 'content blocked').",
+      "Latar seni SVG diseragamkan MENUTUP SELURUH LAYAR di semua halaman (kuis, hasil, materi, 404, guru, kelas, analisa, panduan) — tetap satu layer GPU, nol repaint.",
+      "Tombol diseragamkan: varian resmi (destructive/outline/ghost) dan tinggi seragam di dialog CloudStatus, pratinjau PDF, dan aksi layar hasil.",
+    ],
+    dihapus: [],
+  },
+  {
     versi: '7.1.0',
     tanggal: '2026-12-09',
     judul: 'Ujian sungguhan: jawab bebas dulu, nilai & pembahasan baru muncul setelah dikirim',

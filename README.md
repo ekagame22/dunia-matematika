@@ -16,7 +16,7 @@ analisa butir soal, sampai ekspor rapor Excel & PDF — semuanya dalam satu PWA 
 <a href="#-struktur-proyek">Struktur</a>
 </p>
 
-[![versi](https://img.shields.io/badge/versi-7.1.0-1976d2?style=flat-square)](public/versi.json)
+[![versi](https://img.shields.io/badge/versi-7.2.0-1976d2?style=flat-square)](public/versi.json)
 [![Next.js](https://img.shields.io/badge/Next.js-16.4-black?style=flat-square&logo=nextdotjs)](package.json)
 [![React](https://img.shields.io/badge/React-19.3-61dafb?style=flat-square&logo=react)](package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178c6?style=flat-square&logo=typescript)](package.json)
@@ -126,7 +126,7 @@ Setup Firebase (wajib agar data tersimpan ke proyek Anda sendiri): [FIREBASE-SET
 ## 📜 Riwayat & Verifikasi
 
 - [worklog.md](worklog.md) — catatan pengembangan lengkap Task 1 → 30 (permainan awal → platform penuh)
-- Rilis terbaru: **v7.1.0** — alur ujian sungguhan (jawab bebas → kirim sekali → nilai + pembahasan tanpa bocor kunci); keamanan diperkuat (CSP, HSTS, rate-limit); status Firestore realtime; Generate AI selaras materi
+- Rilis terbaru: **v7.2.0** — layar hasil dirawat (layout baru + pembahasan kartu per soal), KKM sekolah satu angka untuk semua kelas, latar seni SVG layar penuh seragam, titik progres netral saat ujian, pratinjau PDF diperbaiki, alur analisa butir langsung ke layar kerja
 - Arsip uji per versi ada di `download/` (fitur, perilaku, audit kontras, pengukuran bundel)
 
 <div align="center">

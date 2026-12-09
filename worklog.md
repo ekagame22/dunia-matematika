@@ -2725,3 +2725,24 @@ Work Log:
 
 Stage Summary:
 - v7.1.0: ujian sungguhan tanpa bocor kunci + panel guru rapi + AI selaras materi + keamanan CSP/HSTS/rate-limit + status Firestore realtime + login bergeometri; seluruh uji hijau (50/50 · 27/27 · 26/26 · 12/12 · audit 56 layar bersih).
+---
+Task ID: 32
+Agent: Main Agent (Super Z)
+Task: Rilis 7.2.0 — 8 permintaan pemilik (2026-12-09): rombak layout layar hasil + pembahasan, titik progres netral saat menjawab, pratinjau PDF diblokir CSP, latar SVG seragam layar penuh, KKM satu untuk semua kelas, tombol seragam, alur analisa butir dipersingkat, publish.
+
+Work Log:
+- LAYAR HASIL ROMBAK: satu kolom lega (max-w-2xl) — hero → panel nilai besar (angka 5xl + bar + chip ringkasan Benar/Durasi/Bobot/KKM) → kartu status identitas & pengiriman (grid 2 kolom) → PEMBAHASAN sebagai kartu per soal (nomor berwarna sapphire/rose/slate, prompt, Jawabanmu + chip Benar/Salah/Tidak dijawab, ringkasan x/y benar) TERBUKA bawaan → aksi seragam h-12.
+- TITIK PROGRES NETRAL: HUD dots saat pengerjaan kini biru sapphire seragam (sudah dijawab) — tidak lagi hijau/merah membocorkan benar/salah; hasil baru tampil setelah dikirim.
+- PRATINJAU PDF: CSP frame-src kini mengizinkan data: & blob: — iframe pratinjau PDF lokal tidak lagi diblokir ("content blocked").
+- LATAR SVG SERAGAM: semua motif kini menutup SELURUH LAYAR (kuis, hasil, materi, 404, guru, kelas, analisa publik, panduan) — wrapper inset-0; tetap satu layer GPU .seni-latar, nol repaint (verifikasi VLM: penuh atas-bawah).
+- KKM SATU GLOBAL: dialog Atur KKM kini SATU masukan "KKM Sekolah" yang ditulis ke kelas 7/8/9 sekaligus (penyimpanan per-kelas tetap untuk kompatibilitas data lama).
+- TOMBOL SERAGAM: CloudStatus & PratinjauPdf memakai varian resmi (destructive) + tinggi seragam h-11/h-12; aksi layar hasil seragam h-12.
+- ALUR ANALISA BUTIR DIPER PENDEK: tab guru & halaman publik mendarat LANGSUNG di layar kerja; panduan penuh diganti dialog ringkas "3 langkah" + tombol Contoh hasil; kartu "Dari latihan web ini" kini terbuka permanen (dulu <details> terlipat — juga memperbaiki 4 kontrol tanpa nama aksesibel).
+- PERBAIKAN IKUTAN: chip kunci kosong PanelCepat slate-300 → slate-500 (kontras AA); tombol Analisa disabled diberi warna netral (6,5:1); BUILD CATATAN: skrip bersihkan-siswa-uji kelas norm salah kapital (7a vs 7A) — penghitung name-doc tak pernah terhapus, E2E kemudian diblokir batas pengerjaan; diperbaiki + sisa doc dihapus.
+- VERSI 7.2.0: 5 sumber sinkron — cek-versi OK.
+- UJI: tsc 0 · eslint 0 · build sukses · fitur 50/50 · perilaku v7 27/27 · asap 26/26 · E2E alur kuis 12/12 · audit 56 layar: overflow 0, a11y 0, kontras gagal 0 (1 kombinasi transient "Analisa" di tab analisa — replikasi langsung 3x bersih 6,5:1, kontrol disabled dikecualikan WCAG; bendera cache SW lama).
+- VLM: kelas/login/analisa — latar layar penuh, layout rapi, 0 kerusakan.
+- firestore.rules, fungsi, API, routing — tak tersentuh.
+
+Stage Summary:
+- v7.2.0: layar hasil & pembahasan baru, KKM sekolah tunggal, latar layar penuh seragam, tombol seragam, analisa langsung kerja; seluruh uji hijau.

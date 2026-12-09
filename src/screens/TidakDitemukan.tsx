@@ -29,7 +29,7 @@ export default function TidakDitemukan({
       {/* v7.0.3 PRISMA — motif khas 404: kubus isometrik "tersesat" +
           tanda tanya gradien + garis jalur putus-putus. Statis, layer
           GPU sendiri, tidak menambah permintaan jaringan apa pun */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[420px] select-none overflow-hidden" aria-hidden>
+      <div className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden" aria-hidden>
         <SeniLatar404 className="seni-latar opacity-70" />
       </div>
       <header className="sticky top-0 z-30 flex items-center gap-2 border-b border-slate-200/80 bg-surface/85 px-3 py-2.5 backdrop-blur-md backdrop-saturate-150 md:px-6 dark:border-slate-800 dark:bg-slate-900/85">

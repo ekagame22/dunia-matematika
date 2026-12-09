@@ -10,4 +10,4 @@
 // build GAGAL bila melenceng).
 // ============================================================
 
-export const APP_VERSION = '7.1.0';
+export const APP_VERSION = '7.2.0';

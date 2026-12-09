@@ -432,6 +432,11 @@ export default function Panduan({ dark, onToggleTheme, onBack }: PanduanProps) {
 
   return (
     <div className="relative flex min-h-dvh flex-col overflow-x-clip bg-page-grad dark:bg-slate-950">
+      {/* v7.2.0 — latar seni prisma MENUTUP SELURUH LAYAR (seragam semua
+          halaman); statis di layer GPU sendiri, nol repaint saat menggulir */}
+      <div className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden" aria-hidden>
+        <SeniLatarHalaman className="seni-latar opacity-60 dark:opacity-35" />
+      </div>
       {/* ===== header (konsisten dengan situs — kaca susu) ===== */}
       <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-surface/85 backdrop-blur-md backdrop-saturate-150 dark:border-slate-800 dark:bg-slate-900/85">
         <div className="wrap-app flex items-center gap-2 py-2.5">
@@ -473,10 +478,9 @@ export default function Panduan({ dark, onToggleTheme, onBack }: PanduanProps) {
           monitor terpakai penuh; kartu stasiun menyusun 2 kolom di xl */}
       <main className="wrap-app flex flex-1 flex-col gap-6 py-4 md:py-6">
         {/* ===== HERO PETA PETUALANGAN ===== */}
-        <section className="relative overflow-hidden px-1 pb-2 pt-2 text-center md:pt-3">
-          {/* v7.0.2 PRISMA — serpihan prisma di tepi kanan (statis, memudar
-              ke kiri lewat gradien seni sendiri) + ornamen penanda judul */}
-          <SeniLatarHalaman className="pointer-events-none absolute inset-y-0 right-0 h-full opacity-60 dark:opacity-35" />
+        <section className="relative px-1 pb-2 pt-2 text-center md:pt-3">
+          {/* v7.2.0 — serpihan prisma dipindah ke ROOT halaman (menutup
+              seluruh layar, seragam dengan halaman lain) */}
           <OrnamenPrisma className="anim-blur-in relative mx-auto mb-3 block h-7 w-auto" />
           {/* v4.12: simbol melayang & konfeti dihapus — hero minimalis */}
           <p className="anim-blur-in relative mx-auto inline-flex -rotate-2 items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-600 via-sky-600 to-violet-600 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-white">

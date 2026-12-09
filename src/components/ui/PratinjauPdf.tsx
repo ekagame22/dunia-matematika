@@ -154,17 +154,17 @@ export default function PratinjauPdf({ open, onClose, bytes, namaFile, judul, de
           <div className="flex flex-1 flex-wrap items-center justify-end gap-2 sm:flex-none">
             <Button
               variant="ghost"
-              className="h-9 rounded-xl px-3 text-13 font-semibold text-slate-500"
+              className="h-11 rounded-xl px-3.5 text-13 font-semibold text-slate-500"
               onClick={bukaTab}
               disabled={!url}
             >
               <ArrowSquareOut className="h-4 w-4" aria-hidden /> <span className="hidden sm:inline">Buka di Tab Baru</span>
               <span className="sm:hidden">Tab Baru</span>
             </Button>
-            <Button variant="outline" className="h-9 rounded-xl px-3.5 text-13 font-semibold" onClick={cetak} disabled={!url}>
+            <Button variant="outline" className="h-11 rounded-xl px-4 text-13 font-semibold" onClick={cetak} disabled={!url}>
               <Printer className="h-4 w-4" aria-hidden /> Cetak
             </Button>
-            <Button className="h-9 rounded-xl bg-rose-600 px-4 text-13 font-semibold hover:bg-rose-700" onClick={unduh} disabled={!url}>
+            <Button variant="destructive" className="h-11 rounded-xl px-4 text-13 font-bold" onClick={unduh} disabled={!url}>
               <Download className="h-4 w-4" aria-hidden /> Unduh PDF
             </Button>
           </div>

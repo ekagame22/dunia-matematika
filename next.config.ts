@@ -34,8 +34,9 @@ const nextConfig: NextConfig = {
       "font-src 'self' data:",
       // Firebase (wss + https) — satu-satunya pihak ketiga yang dipakai
       "connect-src 'self' https: wss:",
-      // video materi disematkan dari YouTube (materi guru)
-      "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
+      // video materi disematkan dari YouTube (materi guru) + blob: untuk
+      // pratinjau PDF (iframe data-URL lokal — bukan pihak ketiga)
+      "frame-src 'self' data: blob: https://www.youtube.com https://www.youtube-nocookie.com",
       "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self'",

@@ -352,7 +352,7 @@ export default function QuizGameplay({
           + sumbu koordinat. Statis di layer GPU (.seni-latar): nol
           repaint saat kartu soal menggulir, timer berdetak tiap detik
           TIDAK ikut menggambar ulang latar ini */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[340px] select-none overflow-hidden" aria-hidden>
+      <div className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden" aria-hidden>
         <SeniLatarKuis className="seni-latar opacity-60" />
       </div>
       <HUD
