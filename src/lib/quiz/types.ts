@@ -53,6 +53,9 @@ export interface LevelResult {
   bestStreak: number;
   gameOver: boolean;
   records: AnswerRecord[];
+  /** v7.1.0 — daftar soal asli pengerjaan (untuk layar pembahasan:
+   *  soal + jawaban siswa + status benar/salah; kunci TIDAK ditampilkan) */
+  questions?: QuizQuestion[];
   /** Hanya untuk run latihan/ulangan: identitas & status pengiriman */
   latihanInfo?: {
     latihanId: string;

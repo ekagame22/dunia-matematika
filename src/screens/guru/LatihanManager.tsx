@@ -562,18 +562,8 @@ export default function LatihanManager({
           <Button variant="outline" size="sm" onClick={() => void load()} aria-label="Muat ulang daftar">
             <RefreshCw className="h-4 w-4" aria-hidden />
           </Button>
-          <Button
-            size="sm"
-            className="border-2 border-violet-400 bg-violet-50 font-bold text-violet-700 hover:bg-violet-100 dark:border-violet-600 dark:bg-violet-950/50 dark:text-violet-300 dark:hover:bg-violet-900/50"
-            onClick={() => {
-              setMsg(null);
-              setForm(emptyForm(kelasAktif, topikAwal(kelasAktif, materi), 'ulangan'));
-            }}
-            title="Susun ulangan (evaluasi per materi) secara manual"
-          >
-            <Exam className="h-4 w-4" aria-hidden /> <span className="hidden sm:inline">Ulangan Baru</span>
-            <span className="sm:hidden">Ulangan</span>
-          </Button>
+          {/* v7.1.0 — SATU tombol untuk latihan & ulangan: jenis (latihan /
+              ulangan) dipilih DI DALAM formulir, jadi tidak perlu dua tombol */}
           <Button
             size="sm"
             className="font-bold"
@@ -581,9 +571,9 @@ export default function LatihanManager({
               setMsg(null);
               setForm(emptyForm(kelasAktif, topikAwal(kelasAktif, materi)));
             }}
+            title="Buat latihan atau ulangan baru — jenisnya dipilih di formulir"
           >
-            <Plus className="h-4 w-4" aria-hidden /> <span className="hidden sm:inline">Latihan Baru</span>
-            <span className="sm:hidden">Latihan</span>
+            <Plus className="h-4 w-4" aria-hidden /> Latihan / Ulangan Baru
           </Button>
         </div>
       </div>
@@ -610,7 +600,7 @@ export default function LatihanManager({
             </span>
             <p className="mt-3 text-sm font-semibold text-slate-700 dark:text-slate-200">Belum ada latihan/ulangan Kelas {kelasAktif}</p>
             <p className="mx-auto mt-1 max-w-sm text-13 font-medium leading-relaxed text-slate-400 dark:text-slate-500">
-              Buat lewat tombol “Latihan Baru”, susun ulangan, atau generate drafnya di tab Generate AI.
+              Buat lewat tombol “Latihan / Ulangan Baru”, atau generate drafnya di tab Generate AI.
             </p>
           </div>
         )}

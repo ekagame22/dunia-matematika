@@ -233,7 +233,6 @@ export default function CustomMateri({
     0,
     tocItems.findIndex((t) => t.id === activeId),
   );
-  const progressPct = tocItems.length > 0 ? ((activeIdx + 1) / tocItems.length) * 100 : 0;
 
   const tocNav = useMemo(
     () => (
@@ -316,12 +315,9 @@ export default function CustomMateri({
                 className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${tocOpen ? 'rotate-180' : ''}`}
                 aria-hidden
               />
-              {/* garis kemajuan membaca tipis */}
-              <span
-                aria-hidden
-                className="absolute inset-x-3 bottom-0 h-0.5 origin-left rounded-full bg-gradient-to-r from-emerald-400 to-emerald-600 transition-transform duration-300 md:inset-x-6"
-                style={{ transform: `scaleX(${progressPct / 100})` }}
-              />
+              {/* v7.1.0 — bilah kemajuan lokal DIHAPUS: kemajuan membaca
+                  sudah ditampilkan ProgresBaca di puncak layar (satu bilah
+                  untuk seluruh halaman panjang — tidak ada lagi dobel) */}
             </button>
             {tocOpen && (
               <div className="anim-fade-in max-h-[62dvh] overflow-y-auto nice-scroll px-2 pb-2 md:px-4">

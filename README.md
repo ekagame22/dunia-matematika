@@ -16,7 +16,7 @@ analisa butir soal, sampai ekspor rapor Excel & PDF — semuanya dalam satu PWA 
 <a href="#-struktur-proyek">Struktur</a>
 </p>
 
-[![versi](https://img.shields.io/badge/versi-7.0.3-1976d2?style=flat-square)](public/versi.json)
+[![versi](https://img.shields.io/badge/versi-7.1.0-1976d2?style=flat-square)](public/versi.json)
 [![Next.js](https://img.shields.io/badge/Next.js-16.4-black?style=flat-square&logo=nextdotjs)](package.json)
 [![React](https://img.shields.io/badge/React-19.3-61dafb?style=flat-square&logo=react)](package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178c6?style=flat-square&logo=typescript)](package.json)
@@ -35,7 +35,7 @@ analisa butir soal, sampai ekspor rapor Excel & PDF — semuanya dalam satu PWA 
 | | |
 |---|---|
 | 📚 **Materi per kelas** | Rangkaian materi kelas 7, 8, 9 — ringkas, terbaca bertahap, dengan contoh & gambar kontekstual |
-| ✏️ **Latihan & ulangan** | Soal pilihan ganda dengan pembahasan otomatis, batas pengerjaan, dan rentang nilai |
+| ✏️ **Latihan & ulangan** | Kerjakan gaya ujian: jawab semua bebas, ubah kapan pun, kirim sekali — nilai & pembahasan langsung muncul (kunci jawaban tidak dibocorkan) |
 | 🏆 **Hasil & prestasi** | Nilai, akurasi, streak, predikat — plus animasi rayuan kertas saat lulus |
 | 🌗 **Mode gelap** | Otomatis mengikuti sistem, tersimpan per perangkat |
 | 📳 **PWA** | Bisa di-*install* ke beranda layar utama seperti aplikasi native |
@@ -48,7 +48,7 @@ analisa butir soal, sampai ekspor rapor Excel & PDF — semuanya dalam satu PWA 
 | 📊 **Monitoring real-time** | Aktivitas & progres kelas terlihat langsung dari Firestore |
 | 📝 **Nilai otomatis** | Nilai latihan/ulangan terkumpul sendiri, siap diekspor ke **Excel** dan **PDF** |
 | 🧪 **Analisa butir soal** | Impor hasil ujian (template XLSX), hitung indeks kesulitan & diskriminasi, ekspor laporan |
-| 🤖 **Generate AI** | Bantuan penyusunan materi (butuh kredensial `z-ai-web-dev-sdk` — opsional) |
+| 🤖 **Generate AI** | Buat materi & paket soal selaras isi materi — pengecoh dari miskonsepsi nyata, terverifikasi hitungan ganda (butuh kredensial `z-ai-web-dev-sdk` — opsional) |
 | 🔗 **Bagikan latihan** | Tautan materi siap-sebar lengkap dengan **QR code** |
 
 ---
@@ -126,7 +126,7 @@ Setup Firebase (wajib agar data tersimpan ke proyek Anda sendiri): [FIREBASE-SET
 ## 📜 Riwayat & Verifikasi
 
 - [worklog.md](worklog.md) — catatan pengembangan lengkap Task 1 → 30 (permainan awal → platform penuh)
-- Rilis terbaru: **v7.0.3** — latar seni SVG per halaman; performa terukur identik baseline (0 long task, FPS sama)
+- Rilis terbaru: **v7.1.0** — alur ujian sungguhan (jawab bebas → kirim sekali → nilai + pembahasan tanpa bocor kunci); keamanan diperkuat (CSP, HSTS, rate-limit); status Firestore realtime; Generate AI selaras materi
 - Arsip uji per versi ada di `download/` (fitur, perilaku, audit kontras, pengukuran bundel)
 
 <div align="center">

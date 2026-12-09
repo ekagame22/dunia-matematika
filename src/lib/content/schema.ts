@@ -192,6 +192,9 @@ export const generateRequestSchema = z.object({
   target: targetSchema.optional(),
   /** v4.18 — tingkat kesulitan paket soal (default: seimbang) */
   difficulty: z.enum(['ringan', 'seimbang', 'menantang']).optional(),
+  /** v7.1.0 — ringkasan materi acuan (judul + sub-materi + rumus) agar
+   *  soal selaras dengan materi guru; dikirim klien dari materi tujuan */
+  materiHint: z.string().trim().max(2000).optional(),
   notes: z.string().trim().max(400).optional(),
 });
 

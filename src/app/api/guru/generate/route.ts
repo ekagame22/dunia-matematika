@@ -13,8 +13,47 @@ import { requireGuru, unauthorized } from '@/lib/server/guru-firebase';
 import { firstZodError, generateExtraSchema, generateRequestSchema } from '@/lib/content/schema';
 import { getJob, startGenerateJob } from '@/lib/server/generate-jobs';
 
+// v7.1.0 — PEMBATASAN LAJU per IP (anti banjir pekerjaan AI):
+// maksimal 12 permintaan generate / 10 menit. Pekerjaan AI berat
+// (30–90 detik per job) — tanpa batas ini satu klien nakal bisa
+// menghabiskan kuota layanan AI untuk seluruh sekolah.
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MAX = 12;
+const rateHits = new Map<string, number[]>();
+
+function rateLimited(ip: string): boolean {
+  const now = Date.now();
+  const arr = (rateHits.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+  // jaga memori: bila peta membengkak, buang catatan IP lama
+  if (rateHits.size > 500) {
+    for (const [k, v] of rateHits) {
+      if (v.every((t) => now - t >= RATE_WINDOW_MS)) rateHits.delete(k);
+    }
+  }
+  if (arr.length >= RATE_MAX) {
+    rateHits.set(ip, arr);
+    return true;
+  }
+  arr.push(now);
+  rateHits.set(ip, arr);
+  return false;
+}
+
 export async function POST(req: Request) {
   try {
+    // v7.1.0 — batasi ukuran body (skema generate kecil; >32 KB pasti janggal)
+    const lenHeader = req.headers.get('content-length');
+    if (lenHeader && Number(lenHeader) > 32_768) {
+      return Response.json({ ok: false, error: 'Permintaan terlalu besar.' }, { status: 413 });
+    }
+    // v7.1.0 — batasi laju per IP (di belakang proksi, IP klien ada di x-forwarded-for)
+    const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'local';
+    if (rateLimited(ip)) {
+      return Response.json(
+        { ok: false, error: 'Terlalu banyak permintaan — tunggu beberapa menit lalu coba lagi.' },
+        { status: 429 },
+      );
+    }
     const guru = await requireGuru(req);
     if (!guru) return unauthorized();
 
@@ -47,7 +86,7 @@ export async function POST(req: Request) {
     if (!parsed.success) {
       return Response.json({ ok: false, error: firstZodError(parsed.error) }, { status: 400 });
     }
-    const { kelas, topic, notes, count, target, difficulty } = parsed.data;
+    const { kelas, topic, notes, count, target, difficulty, materiHint } = parsed.data;
     const jobId = startGenerateJob({
       kind: parsed.data.kind,
       kelas,
@@ -56,6 +95,7 @@ export async function POST(req: Request) {
       count,
       target,
       difficulty,
+      materiHint,
     });
     return Response.json({ ok: true, jobId });
   } catch {

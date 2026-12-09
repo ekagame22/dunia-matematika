@@ -2703,3 +2703,25 @@ Work Log:
 
 Stage Summary:
 - SITUS LIVE: https://dunia-matematika-fqmt.zai-ai.site (v7.0.3, health 200, 0 galat konsol, verifikasi VLM lolos); README.md menarik + 3 tangkapan layar terbaru; keduanya di-push ke GitHub main.
+
+---
+Task ID: 31
+Agent: Main Agent (Super Z)
+Task: Rilis 7.1.0 — 12 permintaan pemilik (2026-12-09): gabung tombol latihan/ulangan, progres bar dobel → satu, Generate AI lebih pintar, alur kuis baru (jawab bebas → kirim sekali → pembahasan tanpa bocor kunci), desain dobel efisiensikan, status Firestore kedip realtime, keamanan diperkuat, login lebih menarik + geometri, situs lebih fresh, teks diperpendek, update versi + push.
+
+Work Log:
+- ALUR KUIS BARU (QuizGameplay + QuizOptionGrid + QuestionNav + Result + BriefingScreen + draft): fase 'answered' dihapus — siswa menjawab SEMUA soal bebas (loncat nomor, UBAH jawaban kapan pun), pilihan ditandai sapphire netral (tidak ada hijau/merah saat ujian); tombol "Kirim Jawaban" + dialog konfirmasi (peringatan bila ada soal kosong); timer tetap auto-kirim. Layar hasil menambah panel "Pembahasan Jawabanmu" (judul soal + jawaban siswa + chip Benar/Salah) — kunci jawaban TIDAK ditampilkan untuk jawaban salah. LevelResult.questions ditambahkan (data soal untuk pembahasan; records yang dikirim ke guru tetap lengkap).
+- PANEL GURU: tombol "Ulangan Baru" + "Latihan Baru" digabung jadi SATU "Latihan / Ulangan Baru" (jenis dipilih di formulir); teks keadaan kosong disesuaikan.
+- PROGRES DOBEL: bilah kemajuan lokal di kartu daftar isi CustomMateri dihapus (var progressPct dihapus) — kini hanya ProgresBaca di puncak layar (satu bilah untuk semua halaman panjang).
+- GENERATE AI LEBIH PINTAR: materiHint baru (ringkasan judul + sub-materi + rumus kunci materi tujuan) dikirim klien → schema → route → pipeline; prompt menambah KISI-KISI sebaran sub-topik, pengecoh wajib dari miskonsepsi bernama, larangan opsi "semua jawaban benar"; top-up juga menerima materi acuan.
+- FIRESTORE REALTIME: CloudStatus kini hijau BERKEDIP saat terhubung / merah saat putus; sonde ulang tiap 30 dtk + saat window focus/online (refreshCloud).
+- LOGIN GURU: geometri baru — SeniLatarGuru (jaring heksagon) di panel kiri + SeniHeroPrisma di belakang kartu; teks diperpendek ("Kelola seluruh kelasmu dalam satu panel", "Masuk untuk mengelola materi, soal, dan nilai.").
+- KEAMANAN: CSP ketat (script/img/style/font/connect/frame dibatasi ke origin aplikasi + YouTube + GTM analitik), HSTS, Cross-Origin-Resource-Policy; rate-limit 12 generate/10 menit per IP + batas body 32 KB pada /api/guru/generate. firestore.rules TIDAK disentuh.
+- EFISIENSI BUILD: skrip build diperbaiki idempoten (rm -rf static/public standalone sebelum cp — mencegah chunk basi bercampur); bug ChunkLoadError akibat server lama masih memegang port didiagnosis & diselesaikan.
+- PERBAIKAN HARNESS: audit-lib kredensialUji mengarah ke archive/skrip-usang/uji-audit-v500.mjs (path rusak akibat regrouping Task 28); uji-alur-kuis-v710.mjs BARU (12 pemeriksaan E2E alur ujian, kode akses dibaca otomatis dari dialog Bagikan panel guru); data uji "Siswa Uji" dibersihkan dari Firestore (1 attempt + 2 penghitung).
+- VERSI 7.1.0: 5 sumber sinkron (package.json, versi-app, app-settings CHANGELOG, sw.js, versi.json) — cek-versi OK.
+- UJI: tsc 0 · eslint 0 · build sukses · fitur 50/50 · perilaku v7 27/27 · asap 26/26 · E2E alur kuis 12/12 · audit matriks 56 layar: kontras gagal 0, overflow 0, a11y 0 (1 galat chunk transient di guru-login — verifikasi ulang 4x bersih).
+- firestore.rules, fungsi, API (selain hardening route generate), routing — tak tersentuh.
+
+Stage Summary:
+- v7.1.0: ujian sungguhan tanpa bocor kunci + panel guru rapi + AI selaras materi + keamanan CSP/HSTS/rate-limit + status Firestore realtime + login bergeometri; seluruh uji hijau (50/50 · 27/27 · 26/26 · 12/12 · audit 56 layar bersih).

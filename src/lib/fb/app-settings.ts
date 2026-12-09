@@ -45,6 +45,28 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    versi: '7.1.0',
+    tanggal: '2026-12-09',
+    judul: 'Ujian sungguhan: jawab bebas dulu, nilai & pembahasan baru muncul setelah dikirim',
+    fitur: [
+      "ALUR UJIAN BARU: siswa menjawab semua soal secara bebas — boleh loncat antar nomor dan MENGUBAH jawaban — lalu menekan Kirim Jawaban satu kali (dengan konfirmasi). Nilai dan pembahasan langsung muncul di layar hasil.",
+      "PEMBAHASAN TANPA BOCOR: jawaban yang salah hanya ditandai 'Salah' — jawaban yang benar TIDAK ditampilkan. Siswa terdorong mempelajari ulang, bukan menyalin kunci.",
+      "PANEL GURU RAPI: tombol 'Latihan Baru' & 'Ulangan Baru' digabung jadi SATU tombol 'Latihan / Ulangan Baru' — jenisnya dipilih di dalam formulir (fungsi ganda disatukan).",
+      "STATUS FIRESTORE REALTIME: ikon di navbar guru berkedip HIJAU saat terhubung dan MERAH saat putus — diperbarui tiap 30 detik serta saat jendela fokus / jaringan pulih.",
+      "GENERATE AI LEBIH PINTAR: soal kini selaras dengan MATERI ACUAN (sub-materi + rumus kunci materi tujuan dikirim ke AI), sebaran merata ke seluruh sub-topik, pengecoh wajib dari miskonsepsi bernama, dan opsi 'semua jawaban benar' dilarang.",
+      "LOGIN GURU LEBIH MENARIK: geometri prisma sapphire-emas + jaring heksagon pendidik, tata letak lebih segar, teks lebih ringkas.",
+    ],
+    perbaikan: [
+      "KEAMANAN DIPERKUAT: Content-Security-Policy (skrip/gambar/koneksi dibatasi ke origin aplikasi + YouTube untuk video materi), HSTS, Cross-Origin-Resource-Policy, pembatasan laju 12 generate/10 menit per IP, dan batas ukuran body API.",
+      "Progres membaca DOBEL di halaman materi disatukan — kini hanya satu bilah di puncak layar (bilah lokal di kartu daftar isi dihapus).",
+      "Teks di layar kuis, hasil, dan login diperingkas agar lebih cepat dibaca.",
+      "Data nilai yang dikirim ke guru tetap lengkap (jawaban per soal + kunci untuk arsip) — pembatasan hanya di tampilan siswa.",
+    ],
+    dihapus: [
+      "Umpan balik benar/salah instan per soal saat pengerjaan (diganti alur kirim sekali di akhir).",
+    ],
+  },
+  {
     versi: '7.0.3',
     tanggal: '2026-12-08',
     judul: "Latar seni khas di SETIAP halaman: motif geometri berbeda tiap layar — Panel Guru, kuis, hasil, materi, sampai halaman 404",

@@ -26,6 +26,7 @@ import {
   cloudMode,
   onCloudModeChange,
   pendingHint,
+  refreshCloud,
   retryCloud,
   type CloudMode,
 } from '@/lib/fb/cloud';
@@ -50,25 +51,40 @@ export default function CloudStatus() {
       }
       prev = m;
     });
-    return stop;
+    // v7.1.0 — REALTIME: sonda ulang tiap 30 detik + saat jendela kembali
+    // fokus / jaringan online lagi, sehingga ikon langsung menyesuaikan
+    // saat koneksi Firestore putus atau pulih (tanpa muat ulang halaman).
+    const reprobe = () => {
+      if (cloudMode() !== 'checking') void refreshCloud();
+    };
+    const t = setInterval(reprobe, 30_000);
+    window.addEventListener('online', reprobe);
+    window.addEventListener('focus', reprobe);
+    return () => {
+      stop();
+      clearInterval(t);
+      window.removeEventListener('online', reprobe);
+      window.removeEventListener('focus', reprobe);
+    };
   }, []);
 
   if (mode === 'checking') return null;
 
   const tersambung = mode === 'cloud';
 
-  // ---------- IKON di navbar: hijau = sudah terhubung & aman · merah = putus ----------
+  // ---------- IKON di navbar: HIJAU BERKEDIP = terhubung & aman (live)
+  //              · MERAH = putus (v7.1.0 — mengikuti status realtime) ----------
   return (
     <>
       <button
         type="button"
         onClick={() => setDetailOpen(true)}
-        aria-label={tersambung ? 'Sudah terhubung ke Firestore dan aman — data tersimpan permanen' : 'Firestore belum terhubung — ketuk untuk detail'}
-        title={tersambung ? 'Sudah terhubung ke Firestore dan aman' : 'Firestore belum terhubung — ketuk untuk info & sambungkan ulang'}
+        aria-label={tersambung ? 'Firestore terhubung — data tersimpan realtime' : 'Firestore belum terhubung — ketuk untuk detail'}
+        title={tersambung ? 'Firestore terhubung — data tersimpan realtime' : 'Firestore belum terhubung — ketuk untuk info & sambungkan ulang'}
         className={`flex h-9 w-9 items-center justify-center rounded-xl transition-colors ${
           tersambung
-            ? 'text-emerald-700 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/60'
-            : 'animate-pulse text-rose-700 hover:bg-rose-50 dark:text-rose-500 dark:hover:bg-rose-950/60'
+            ? 'animate-pulse text-emerald-700 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/60'
+            : 'text-rose-700 hover:bg-rose-50 dark:text-rose-500 dark:hover:bg-rose-950/60'
         }`}
       >
         {tersambung ? <CloudCheck className="h-5.5 w-5.5" aria-hidden /> : <CloudSlash className="h-5.5 w-5.5" aria-hidden />}
@@ -92,9 +108,8 @@ export default function CloudStatus() {
             <DialogDescription className="pt-1">
               {tersambung ? (
                 <>
-                  <b>Sudah terhubung ke Firestore dan aman.</b> Semua data tersimpan permanen dan tetap
-                  utuh saat web di-update: materi, latihan, nilai siswa, KKM, pengaturan kelas, dan
-                  identitas sekolah.
+                  <b>Firestore terhubung.</b> Data materi, latihan, dan nilai siswa tersimpan
+                  realtime di cloud proyek Anda.
                 </>
               ) : (
                 <>

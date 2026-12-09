@@ -12,7 +12,9 @@ export const ROOT = path.resolve(new URL('../../', import.meta.url).pathname);
 // saat jalan dari skrip uji yang sudah ada (satu-satunya tempatnya di repo).
 // Jangan pernah mencetak nilai yang dikembalikan fungsi ini.
 export function kredensilUji() {
-  const src = fs.readFileSync(path.join(ROOT, 'scripts/verifikasi/uji-audit-v500.mjs'), 'utf8');
+  // v7.1.0 — skrip uji-audit-v500 dipindah ke archive/skrip-usang/ saat
+  // regrouping (Task 28); kredensial uji tetap dibaca dari sana.
+  const src = fs.readFileSync(path.join(ROOT, 'archive/skrip-usang/uji-audit-v500.mjs'), 'utf8');
   const u = src.match(/#guru-username',\s*'([^']+)'/);
   const p = src.match(/#guru-password',\s*'([^']+)'/);
   return { user: u?.[1] ?? '', pass: p?.[1] ?? '' };

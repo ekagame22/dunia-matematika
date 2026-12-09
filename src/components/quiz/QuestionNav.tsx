@@ -4,8 +4,8 @@
 // DUNIA MATEMATIKA — Navigator nomor soal (mode Latihan)
 // Siswa bebas memilih nomor mana pun: lompat ke soal yang belum
 // dijawab, atau buka kembali soal yang sudah dijawab (jawaban
-// terkunci — hanya bisa dilihat). Status tiap nomor terlihat
-// dari warnanya: biru = benar, merah = salah.
+// MASIH BISA DIUBAH — v7.1.0: penilaian baru terjadi saat semua
+// dijawab lalu dikirim). Warna chip: biru = sudah dijawab.
 //
 // DUA BENTUK (v5.0 — strip nomor HP dibuat SANGAT RINGKAS):
 // · variant="scroll" (ponsel): SATU baris chip kecil (36px) bergulir
@@ -54,13 +54,11 @@ export default function QuestionNav({ total, current, answers, enabled, onJump, 
     row.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
   }, [current, variant]);
 
-  /** kelas tombol nomor per status jawaban */
+  /** kelas tombol nomor per status jawaban (v7.1.0: biru = sudah
+  * dijawab — benar/salah BELUM ditampilkan sampai dikirim) */
   function chipCls(ans: (AnswerRecord | null) | undefined, i: number): string {
     if (ans) {
-      // biru = benar, merah = salah
-      return ans.outcome === 'correct'
-        ? 'bg-emerald-600 text-white border-emerald-600'
-        : 'bg-rose-600 text-white border-rose-600';
+      return 'border-emerald-600 bg-emerald-600 text-white';
     }
     if (i === current) {
       return 'bg-surface text-emerald-700 border-emerald-600 ring-2 ring-emerald-500 dark:bg-slate-900 dark:text-emerald-300';
@@ -113,7 +111,7 @@ export default function QuestionNav({ total, current, answers, enabled, onJump, 
                   isCurrent
                     ? `Soal ${i + 1} (sedang dikerjakan)`
                     : ans
-                      ? `Buka kembali Soal ${i + 1} (${ans.outcome === 'correct' ? 'benar' : 'salah'})`
+                      ? `Buka kembali Soal ${i + 1} (sudah dijawab)`
                       : `Kerjakan Soal ${i + 1}`
                 }
                 aria-current={isCurrent ? 'true' : undefined}
@@ -152,7 +150,7 @@ export default function QuestionNav({ total, current, answers, enabled, onJump, 
                   isCurrent
                     ? `Soal ${i + 1} (sedang dikerjakan)`
                     : ans
-                      ? `Buka kembali Soal ${i + 1} (${ans.outcome === 'correct' ? 'benar' : 'salah'})`
+                      ? `Buka kembali Soal ${i + 1} (sudah dijawab)`
                       : `Kerjakan Soal ${i + 1}`
                 }
                 aria-current={isCurrent ? 'true' : undefined}

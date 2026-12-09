@@ -7,12 +7,14 @@
 // (jawab) → answered → [tombol Selanjutnya/Sebelumnya oleh
 // SISWA] → … → kirim → hasil.
 //
-// MODE PENILAIAN:
-// - TIDAK ADA AUTO-LANJUT — setelah menjawab, siswa diam di soal
-//   itu dan SENDIRI menekan tombol "Selanjutnya"/"Sebelumnya".
-// - Umpan balik TANPA TEKS: pilihan siswa berubah HIJAU bila
-//   benar / MERAH bila salah — jawaban benar tidak ditunjukkan,
-//   tanpa pembahasan. Jawaban terkunci tidak bisa diubah.
+// MODE PENILAIAN (v7.1.0 — UJIAN SUNGGUHAN):
+// - Siswa menjawab SEMUA soal dulu, bebas loncat antar nomor dan
+//   MENGUBAH jawaban kapan pun sebelum mengirim. Tidak ada warna
+//   benar/salah saat pengerjaan — pilihan ditandai biru netral.
+// - Siswa menekan "Kirim Jawaban" (dengan konfirmasi) → nilai +
+//   pembahasan muncul di layar hasil.
+// - Jawaban SALAH: siswa hanya diberi tahu "jawabanmu salah" —
+//   jawaban yang benar TIDAK ditunjukkan (tidak dibocorkan).
 // - TIMER (bila guru memasangnya): hitung mundur berdasarkan
 //   TENGGAT (jam dinding) — waktu TETAP BERJALAN meski siswa
 //   keluar dari web / menutup tab. Timer TAMPIL TERUS di header
@@ -38,8 +40,6 @@ import { SeniLatarKuis } from '@/components/ui/SeniPrisma';
 import { ChevronLeft, ChevronRight, Eye, Repeat, Send, Timer, X } from '@/lib/icons';
 import { loadQuizDraft, saveQuizDraft } from '@/lib/quiz/draft';
 import type { AnswerRecord, LevelResult, Outcome, QuizQuestion } from '@/lib/quiz/types';
-
-type Phase = 'asking' | 'answered';
 
 /** Latihan soal latihan/ulangan yang sedang dikerjakan */
 export interface QuizPreset {
@@ -125,12 +125,12 @@ export default function QuizGameplay({
   // eslint-disable-next-line react-hooks/refs -- lihat catatan inisialisasi malas di atas: dibaca sekali saat state pertama dibuat
   const [qi, setQi] = useState(() => restoredRef.current?.qi ?? 0);
   const q = questions[qi];
-
-  // eslint-disable-next-line react-hooks/refs -- lihat catatan inisialisasi malas di atas: dibaca sekali saat state pertama dibuat
-  const [phase, setPhase] = useState<Phase>(() => (restoredRef.current && answers[restoredRef.current.qi] ? 'answered' : 'asking'));
-  const [chosenIndex, setChosenIndex] = useState<number | null>(null);
-  const [outcome, setOutcome] = useState<Outcome | null>(null);
+  /** pilihan siswa pada soal aktif (indeks opsi) — bebas diubah
+  *  sampai jawaban dikirim (v7.1.0) */
+  const chosenIndex = answers[qi] && q ? q.options.indexOf(String(answers[qi]!.chosen)) : null;
   const [exitOpen, setExitOpen] = useState(false);
+  /** dialog konfirmasi "Kirim Jawaban" (v7.1.0 — kirim SEKALI di akhir) */
+  const [submitOpen, setSubmitOpen] = useState(false);
   /** elemen <main> yang bisa digulir — direset ke ATAS tiap pindah
    *  soal supaya soal baru (apalagi soal cerita panjang) langsung
    *  terlihat, bukan tertinggal di posisi gulir soal lama */
@@ -138,16 +138,6 @@ export default function QuizGameplay({
   /** strip info "draf dipulihkan" — hilang saat ditutup siswa */
   // eslint-disable-next-line react-hooks/refs -- lihat catatan inisialisasi malas di atas: dibaca sekali saat state pertama dibuat
   const [resumedNote, setResumedNote] = useState(restoredRef.current !== null);
-
-  // set state soal awal sesuai jawaban yang dipulihkan (SEKALI)
-  const restoreOnceRef = useRef(false);
-  useEffect(() => {
-    if (restoreOnceRef.current || !restoredRef.current) return;
-    restoreOnceRef.current = true;
-    const rec = answers[qi];
-    setChosenIndex(rec && rec.chosen !== null ? questions[qi].options.indexOf(String(rec.chosen)) : null);
-    setOutcome(rec ? rec.outcome : null);
-  });
 
   // ---------- TIMER berbasis TENGGAT (jam dinding) ----------
   /** tenggat (epoch ms) — null bila tanpa timer */
@@ -208,7 +198,7 @@ export default function QuizGameplay({
   const allAnswered = questions.length > 0 && answeredCount >= questions.length;
 
   const tip =
-    'Jawab tiap soal — kamu langsung tahu BENAR atau SALAH dari warna pilihannya, tapi jawaban yang benar tidak ditunjukkan. Pindah soal dengan tombol Selanjutnya/Sebelumnya; jawaban yang sudah dikunci tidak bisa diubah.';
+    'Jawab semua soal dengan bebas — boleh loncat antar nomor dan mengubah jawaban. Setelah semua siap, tekan Kirim Jawaban: nilai dan pembahasanmu langsung muncul.';
 
   // v4: identitas STABIL untuk komponen memo (kartu soal & kisi opsi)
   const cardCfg = useMemo(() => ({ name: preset.title, ops: '', tip }), [preset.title, tip]);
@@ -235,15 +225,14 @@ export default function QuizGameplay({
     return () => clearTimeout(t);
   }, [answers, qi, latihanId, studentName, deadline]);
 
-  // ---------- Menjawab ----------
+  // ---------- Menjawab (v7.1.0: bebas, bisa diubah sampai dikirim) ----------
   function applyAnswer(idx: number) {
-    if (phase !== 'asking' || !q) return;
+    if (!q) return;
     const isCorrect = idx === q.answerIndex;
     const out: Outcome = isCorrect ? 'correct' : 'wrong';
-
-    // siswa LANGSUNG tahu benar/salah dari WARNA pilihan (hijau/merah)
-    // — tanpa teks, tanpa pembahasan, tanpa menunjukkan jawaban benar.
-    // Jawaban langsung TERKUNCI (tidak bisa diubah) supaya penilaian adil.
+    // benar/salah dihitung DIAM-DIAM (untuk nilai akhir & arsip guru) —
+    // TIDAK ditampilkan selama pengerjaan. Siswa bebas mengganti
+    // pilihan kapan pun sebelum menekan Kirim Jawaban.
     const weight = Math.round((100 / questions.length) * 100) / 100;
     const record: AnswerRecord = {
       outcome: out,
@@ -251,40 +240,27 @@ export default function QuizGameplay({
       correct: q.options[q.answerIndex],
       points: isCorrect ? weight : 0,
     };
-    setChosenIndex(idx);
-    setOutcome(out);
     setAnswers((prev) => {
       const next = [...prev];
       next[qi] = record;
       return next;
     });
-    setPhase('answered');
   }
 
-  // ---------- Lompat ke nomor soal tertentu ----------
+  // ---------- Lompat ke nomor soal tertentu (bebas) ----------
   function jumpTo(i: number) {
     if (i < 0 || i >= questions.length || i === qi) return;
-    const nq = questions[i];
-    const rec = answers[i];
     setQi(i);
-    // soal yang sudah dijawab bisa DIBUKA KEMBALI untuk dilihat
-    // hasilnya (hijau/merah) — tapi jawabannya TERKUNCI, tidak bisa
-    // diubah; belum dijawab → kerjakan sekarang
-    setChosenIndex(rec && rec.chosen !== null ? nq.options.indexOf(String(rec.chosen)) : null);
-    setOutcome(rec ? rec.outcome : null);
-    setPhase(rec ? 'answered' : 'asking');
   }
 
-  // ---------- Lanjut / selesai (HANYA via tombol/Enter) ----------
+  // ---------- Lanjut / kirim (HANYA via tombol/Enter) ----------
   function advance() {
     if (!q) return;
-    // SISWA yang menentukan kapan pindah (tombol Selanjutnya/Sebelumnya);
-    // di soal terakhir tombol ini menjadi "Kirim & Lihat Nilai" bila
-    // semua sudah dijawab
     if (qi < questions.length - 1) {
       jumpTo(qi + 1);
-    } else if (allAnswered) {
-      finishRef.current();
+    } else {
+      // di soal terakhir: konfirmasi kirim (bisa memeriksa ulang dulu)
+      setSubmitOpen(true);
     }
   }
 
@@ -308,6 +284,7 @@ export default function QuizGameplay({
     // kemudian menghasilkan durasi dinding >600 yang DITOLAK skema server
     // (jawaban jadi gagal terkirim); klem menjaga pengiriman selalu sah.
     const durasi = Math.min(600, Math.max(0, Math.round(((Date.now() - startRef.current) / 60000) * 10) / 10));
+    // kirim data lengkap untuk layar pembahasan (v7.1.0)
     onFinish({
       topic: 'custom',
       customTitle: preset.title,
@@ -319,6 +296,7 @@ export default function QuizGameplay({
       bestStreak: 0,
       gameOver: false,
       records,
+      questions,
     });
   }
 
@@ -340,25 +318,27 @@ export default function QuizGameplay({
     mainRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
   }, [qi]);
 
-  // ---------- Dukungan keyboard (A–D & Enter; 1–4 lama tetap) ----------
+  // ---------- Dukungan keyboard (A–D & 1–4 memilih jawaban; Enter = lanjut) ----------
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      // v3.15.0: dialog terbuka (keluar/pengingat waktu) → keyboard nonaktif;
-      // dulu menekan A–D masih MENJAWAB soal di balik modal & Enter melonjak.
-      if (exitOpen || warnOpen !== null) return;
-      if (phase === 'asking' && q) {
-        // opsi berlabel huruf A–D — tombol a/b/c/d (atau 1–4 lama)
+      // dialog terbuka (keluar/pengingat waktu/konfirmasi kirim) → keyboard nonaktif
+      if (exitOpen || warnOpen !== null || submitOpen) return;
+      if (q) {
         const key = e.key.toLowerCase();
         const idx = ['a', 'b', 'c', 'd', '1', '2', '3', '4'].indexOf(key) % 4;
-        if (idx >= 0 && q.options[idx] !== undefined) answerRef.current(idx);
-      } else if (phase === 'answered' && (e.key === 'Enter' || e.key === ' ')) {
-        e.preventDefault();
-        advanceRef.current();
+        if (idx >= 0 && q.options[idx] !== undefined) {
+          answerRef.current(idx);
+          return;
+        }
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          advanceRef.current();
+        }
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [phase, q, exitOpen, warnOpen]);
+  }, [q, exitOpen, warnOpen, submitOpen]);
 
   // ---------- Render ----------
   if (!q) return null;
@@ -444,24 +424,22 @@ export default function QuizGameplay({
                 versi SIDEBAR kanan yang tampil. */}
             <QuestionNav className="lg:hidden" variant="scroll" total={questions.length} current={qi} answers={answers} enabled onJump={(i) => jumpTo(i)} />
 
-            <QuizQuestionCard q={q} no={qi + 1} total={questions.length} cfg={cardCfg} answered={phase === 'answered'} />
+            <QuizQuestionCard q={q} no={qi + 1} total={questions.length} cfg={cardCfg} answered={answers[qi] !== null} />
 
-            {/* opsi: tampil saat bertanya, DAN saat sudah terjawab
-                (terkunci — pilihan siswa berwarna biru/merah, TANPA TEKS) */}
+            {/* opsi: pilihan siswa ditandai biru (bisa diubah kapan
+                pun — v7.1.0); tidak ada warna benar/salah saat ujian */}
             <QuizOptionGrid
               options={q.options}
               optionImages={q.optionImages}
               chosenIndex={chosenIndex}
               answerIndex={q.answerIndex}
-              locked={phase !== 'asking'}
+              locked={false}
               preview={previewMode}
               onChoose={handleChoose}
             />
 
-            {/* semua soal terjawab → panel kirim & lihat nilai
-                (tombol kirim hanya bila sedang BUKAN di soal terakhir —
-                di soal terakhir tombol kirim sudah ada di bar navigasi.
-                lg:hidden: di layar lebar versi SIDEBAR kanan yang tampil) */}
+            {/* semua soal terjawab → ajakan kirim jawaban (ponsel & tablet;
+                di layar lebar versi sidebar kanan yang tampil) */}
             {allAnswered && !isLast && (
               <div className="anim-fade-in flex-none rounded-2xl border-2 border-emerald-300 bg-surface p-3.5 md:p-4 lg:hidden dark:border-emerald-700 dark:bg-slate-900">
                 <div className="flex flex-col items-center gap-2 text-center">
@@ -469,10 +447,10 @@ export default function QuizGameplay({
                     Semua {questions.length} soal sudah dijawab
                   </p>
                   <p className="max-w-sm text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                    Masih bisa membuka kembali nomor mana pun untuk melihat jawabanmu — setelah dikirim, nilaimu langsung tercatat{typeof kkm === 'number' ? ` dan dibandingkan dengan KKM ${kkm}` : ''}.
+                    Periksa lagi kalau perlu — setelah dikirim, nilaimu langsung terlihat{typeof kkm === 'number' ? ` dan dibandingkan dengan KKM ${kkm}` : ''}.
                   </p>
-                  <Button size="lg" className="mt-1 h-12 w-full text-base font-bold" onClick={() => finishRef.current()}>
-                    <Send className="h-5 w-5" aria-hidden /> Kirim &amp; Lihat Nilai
+                  <Button size="lg" className="mt-1 h-12 w-full text-base font-bold" onClick={() => setSubmitOpen(true)}>
+                    <Send className="h-5 w-5" aria-hidden /> Kirim Jawaban
                   </Button>
                 </div>
               </div>
@@ -501,11 +479,10 @@ export default function QuizGameplay({
               {isLast ? (
                 <Button
                   className="h-12 flex-[1.6] rounded-xl text-sm font-semibold"
-                  disabled={!allAnswered && !previewMode}
-                  onClick={() => finishRef.current()}
+                  onClick={() => (previewMode ? finishRef.current() : setSubmitOpen(true))}
                 >
                   <Send className="h-5 w-5" aria-hidden />
-                  {previewMode ? 'Selesai Pratinjau' : 'Kirim & Lihat Nilai'}
+                  {previewMode ? 'Selesai Pratinjau' : 'Kirim Jawaban'}
                 </Button>
               ) : (
                 <Button
@@ -530,10 +507,10 @@ export default function QuizGameplay({
                     Semua {questions.length} soal sudah dijawab
                   </p>
                   <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                    Setelah dikirim, nilaimu langsung tercatat{typeof kkm === 'number' ? ` dan dibandingkan dengan KKM ${kkm}` : ''}.
+                    Periksa lagi kalau perlu, lalu kirim — nilai langsung terlihat{typeof kkm === 'number' ? ` (KKM ${kkm})` : ''}.
                   </p>
-                  <Button size="lg" className="mt-1 h-11 w-full text-sm font-semibold" onClick={() => finishRef.current()}>
-                    <Send className="h-4.5 w-4.5" aria-hidden /> Kirim &amp; Lihat Nilai
+                  <Button size="lg" className="mt-1 h-11 w-full text-sm font-semibold" onClick={() => setSubmitOpen(true)}>
+                    <Send className="h-4.5 w-4.5" aria-hidden /> Kirim Jawaban
                   </Button>
                 </div>
               </div>
@@ -562,11 +539,10 @@ export default function QuizGameplay({
           {isLast ? (
             <Button
               className="h-12 flex-[1.6] rounded-xl text-sm font-semibold"
-              disabled={!allAnswered && !previewMode}
-              onClick={() => finishRef.current()}
+              onClick={() => (previewMode ? finishRef.current() : setSubmitOpen(true))}
             >
               <Send className="h-5 w-5" aria-hidden />
-              {previewMode ? 'Selesai Pratinjau' : 'Kirim & Lihat Nilai'}
+              {previewMode ? 'Selesai Pratinjau' : 'Kirim Jawaban'}
             </Button>
           ) : (
             <Button
@@ -579,6 +555,35 @@ export default function QuizGameplay({
           )}
         </div>
       </footer>
+
+      {/* dialog konfirmasi kirim (v7.1.0) — jawaban terkunci setelah dikirim */}
+      <Dialog open={submitOpen} onOpenChange={setSubmitOpen}>
+        <DialogContent className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle>Kirim jawaban sekarang?</DialogTitle>
+            <DialogDescription>
+              {sisa > 0
+                ? `Masih ada ${sisa} nomor belum dijawab — soal kosong dihitung salah. `
+                : `Kamu sudah menjawab semua ${questions.length} soal. `}
+              Setelah dikirim, jawaban tidak bisa diubah dan nilaimu langsung terlihat.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="gap-2">
+            <Button variant="outline" onClick={() => setSubmitOpen(false)}>
+              Periksa Lagi
+            </Button>
+            <Button
+              className="font-bold"
+              onClick={() => {
+                setSubmitOpen(false);
+                finishRef.current();
+              }}
+            >
+              <Send className="h-4 w-4" aria-hidden /> Ya, Kirim
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {/* dialog keluar: draf TERSIMPAN otomatis — bisa lanjut kapan saja */}
       <Dialog open={exitOpen} onOpenChange={setExitOpen}>

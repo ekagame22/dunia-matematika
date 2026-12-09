@@ -120,6 +120,9 @@ const QUIZ_SYSTEM = [
   '7. Sebarkan tingkat kesulitan sepanjang paket: bagian awal pemanasan, bagian tengah penerapan, bagian akhir tantangan — jangan menumpuk soal sulit di satu bagian.',
   '8. Variasikan redaksi pertanyaan antar soal — jangan mengulang struktur kalimat yang sama persis.',
   '9. Bahasa Indonesia sederhana; notasi unicode biasa (− × ÷ √ ² ³); TANPA LaTeX dan TANPA Markdown. Jangan awali opsi dengan huruf "a.", "b.".',
+  '10. KISI-KISI (v7.1.0): bila diberikan MATERI ACUAN, susun dulu daftar sub-topiknya lalu SEBAR kan soal merata ke seluruh sub-topik — jangan menumpuk soal di satu konsep saja.',
+  '11. MISKONSEPSI (v7.1.0): setiap pengecoh harus berasal dari kesalahan siswa yang BISA DINAMAI (salah tanda, salah operasi, tertukar rumus, salah baca satuan, lupa menyederhanakan) — pengecoh acak dilarang.',
+  '12. JANGAN membuat opsi "Semua jawaban benar", "Tidak ada jawaban", atau opsi yang merujuk opsi lain.',
   '',
   'FORMAT KELUARAN — JSON SAJA, tanpa teks lain, tanpa blok kode:',
   `{
@@ -136,11 +139,14 @@ const QUIZ_SYSTEM = [
 }`,
 ].join('\n');
 
-function quizUserPrompt(kelas: number, topic: string, count: number, notes?: string, difficulty?: QuizDifficulty): string {
+function quizUserPrompt(kelas: number, topic: string, count: number, notes?: string, difficulty?: QuizDifficulty, materiHint?: string): string {
   const lines = [
     `Buatkan TEPAT ${count} soal untuk siswa SMP KELAS ${kelas} tentang: "${topic}".`,
     DIFFICULTY_NOTE[difficulty ?? 'seimbang'],
   ];
+  // v7.1.0 — materi acuan: bila guru memilih materi tujuan, soal WAJIB
+  // selaras dengan sub-materi & rumus yang benar-benar diajarkan
+  if (materiHint) lines.push(`MATERI ACUAN (soal harus mencakup dan selaras dengan isi berikut):\n${materiHint}`);
   if (notes) lines.push(`Permintaan khusus dari guru: ${notes}`);
   lines.push('Kembalikan JSON saja sesuai format yang ditentukan.');
   return lines.join('\n');
@@ -165,16 +171,22 @@ function quizTopupUserPrompt(
   count: number,
   existingPrompts: string[],
   difficulty?: QuizDifficulty,
+  materiHint?: string,
 ): string {
   const lines = [
     `Materi: "${topic}" untuk siswa SMP KELAS ${kelas}.`,
     DIFFICULTY_NOTE[difficulty ?? 'seimbang'],
-    existingPrompts.length > 0
-      ? `Soal yang SUDAH ADA (jangan dibuat mirip/berulang):\n${existingPrompts.map((p, i) => `${i + 1}. ${p}`).join('\n')}`
-      : 'Paket masih kosong.',
-    `Tambahkan TEPAT ${count} soal BARU yang melengkapi paket itu (perhatikan juga kesulitan & posisinya dalam paket).`,
-    'Kembalikan JSON saja sesuai format yang ditentukan.',
   ];
+  if (materiHint) lines.push(`MATERI ACUAN (soal baru harus selaras dengan isi berikut):\n${materiHint}`);
+  if (existingPrompts.length > 0)
+    lines.push(
+      `Soal yang SUDAH ADA (jangan dibuat mirip/berulang):\n${existingPrompts.map((p, i) => `${i + 1}. ${p}`).join('\n')}`,
+    );
+  else lines.push('Paket masih kosong.');
+  lines.push(
+    `Tambahkan TEPAT ${count} soal BARU yang melengkapi paket itu (perhatikan juga kesulitan & posisinya dalam paket).`,
+  );
+  lines.push('Kembalikan JSON saja sesuai format yang ditentukan.');
   return lines.join('\n');
 }
 
@@ -326,10 +338,11 @@ export function quizMessages(
   count: number,
   notes?: string,
   difficulty?: QuizDifficulty,
+  materiHint?: string,
 ): ZaiMessage[] {
   return [
     { role: 'assistant', content: QUIZ_SYSTEM },
-    { role: 'user', content: quizUserPrompt(kelas, topic, count, notes, difficulty) },
+    { role: 'user', content: quizUserPrompt(kelas, topic, count, notes, difficulty, materiHint) },
   ];
 }
 
@@ -341,10 +354,11 @@ export function quizTopupMessages(
   count: number,
   existingPrompts: string[],
   difficulty?: QuizDifficulty,
+  materiHint?: string,
 ): ZaiMessage[] {
   return [
     { role: 'assistant', content: QUIZ_TOPUP_SYSTEM },
-    { role: 'user', content: quizTopupUserPrompt(kelas, topic, count, existingPrompts, difficulty) },
+    { role: 'user', content: quizTopupUserPrompt(kelas, topic, count, existingPrompts, difficulty, materiHint) },
   ];
 }
 

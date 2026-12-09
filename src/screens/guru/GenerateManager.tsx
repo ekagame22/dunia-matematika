@@ -32,6 +32,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import SegmentedTabs, { type SegmentedOption } from '@/components/ui/SegmentedTabs';
 import { fetchKelasContent } from '@/lib/kelas';
+import { getGuruData } from '@/lib/fb/guru-data';
 import { kelasTersimpanGuru } from '@/components/guru/KelasTabs';
 import { TARGET_UMUM, type CustomMateriSummary, type KelasId, type LatihanDraft, type MateriDraft } from '@/lib/content/types';
 import { getGuruIdToken } from '@/lib/fb/guru';
@@ -109,6 +110,10 @@ export default function GenerateManager({
    *  TARGET_UMUM = mandiri tanpa materi; atau materi guru kelas terpilih */
   const [target, setTarget] = useState(TARGET_UMUM);
   const [guruMateri, setGuruMateri] = useState<CustomMateriSummary[]>([]);
+  /** v7.1.0 — ringkasan materi acuan (judul + sub-materi + rumus) untuk
+   *  materi tujuan terpilih: membuat soal AI selaras isi materi guru */
+  const [materiHint, setMateriHint] = useState<{ id: string; text: string } | null>(null);
+  const materiHintCache = useRef<Map<string, string>>(new Map());
   const [busy, setBusy] = useState(false);
   const [stepIdx, setStepIdx] = useState(0);
   const [error, setError] = useState('');
@@ -132,6 +137,39 @@ export default function GenerateManager({
       cancelled = true;
     };
   }, [kelas]);
+
+  // v7.1.0 — bangun MATERI ACUAN saat guru memilih materi tujuan:
+  // sub-materi + rumus kunci dikirim ke AI agar soal mencakup seluruh isi
+  useEffect(() => {
+    const id = target.startsWith('custom:') ? target.slice('custom:'.length) : '';
+    if (!id) return; // tanpa materi tujuan → tanpa acuan (dijaga saat pemakaian)
+    const cached = materiHintCache.current.get(id);
+    if (cached) {
+      setMateriHint({ id, text: cached });
+      return;
+    }
+    let cancelled = false;
+    void getGuruData().then((r) => {
+      if (cancelled || !r.ok || !r.materi) return;
+      const m = r.materi.find((x) => x.id === id);
+      if (!m) return;
+      const bagian = m.sections
+        .map((s, i) => `${i + 1}. ${s.judul}`)
+        .slice(0, 12)
+        .join('\n');
+      const rumus = m.sections
+        .flatMap((s) => s.rumus ?? [])
+        .slice(0, 10)
+        .map((x) => `- ${x}`)
+        .join('\n');
+      const text = `Judul materi: ${m.title}\nSub-materi:\n${bagian}${rumus ? `\nRumus kunci:\n${rumus}` : ''}`.slice(0, 1800);
+      materiHintCache.current.set(id, text);
+      setMateriHint({ id, text });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [target]);
 
   // ganti status "sedang mengerjakan apa" + majukan progress halus selama menunggu AI
   useEffect(() => {
@@ -209,6 +247,12 @@ export default function GenerateManager({
           count: kind === 'materi' ? undefined : count,
           difficulty: kind === 'materi' ? undefined : difficulty,
           target: kind === 'materi' ? undefined : target,
+          materiHint:
+            kind === 'materi' || !target.startsWith('custom:')
+              ? undefined
+              : materiHint?.id === target.slice('custom:'.length)
+                ? materiHint.text || undefined
+                : undefined,
         }),
       });
       const startJson = (await start.json()) as { ok: boolean; jobId?: string; error?: string };

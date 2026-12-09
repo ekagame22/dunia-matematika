@@ -35,7 +35,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { BrandLoader } from '@/components/ui/BrandLoader';
 import SiteFooter from '@/components/ui/SiteFooter';
-import { SeniLatarGuru } from '@/components/ui/SeniPrisma';
+import { SeniLatarGuru, SeniHeroPrisma } from '@/components/ui/SeniPrisma';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -522,6 +522,9 @@ function GuruLogin({
       >
         {/* grid kertas milimeter — identitas matematika */}
         <div className="bg-blueprint-light absolute inset-0" />
+        {/* v7.1.0 — GEOMETRI: jaring heksagon sel-saraf pendidik + node emas
+            (motif khas panel guru) di atas gradien sapphire */}
+        <SeniLatarGuru className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.18]" />
 
         {/* brand — logo + nama web */}
         <div className="relative z-10 p-10 xl:p-14">
@@ -540,10 +543,10 @@ function GuruLogin({
             </div>
           </div>
           <h2 className="mt-10 max-w-md text-3xl font-extrabold leading-tight tracking-tight text-white xl:text-4xl">
-            Satu panel untuk <span className="text-emerald-200">mengelola</span> seluruh kelasmu.
+            Kelola <span className="text-emerald-200">seluruh kelasmu</span> dalam satu panel.
           </h2>
           <p className="mt-3 max-w-md text-15 leading-relaxed text-emerald-100/90">
-            Susun materi, terbitkan latihan &amp; ulangan, dan pantau perkembangan siswa — semua dinilai otomatis.
+            Materi, latihan, nilai, dan analisa butir — semua dinilai otomatis.
           </p>
         </div>
 
@@ -572,6 +575,10 @@ function GuruLogin({
       <div className="relative flex flex-col bg-gradient-to-b from-emerald-50 via-page to-page dark:from-slate-900 dark:via-slate-950 dark:to-slate-950">
         {/* dekorasi blob lembut (mobile & tablet) */}
         <div className="pointer-events-none absolute -top-24 right-0 h-64 w-64 rounded-full bg-emerald-200/40 blur-3xl lg:hidden dark:bg-emerald-500/10" aria-hidden />
+        {/* v7.1.0 — GEOMETRI prisma sapphire-emas di belakang kartu login */}
+        <div className="pointer-events-none absolute inset-x-0 top-14 z-0 flex justify-center opacity-[0.14] lg:opacity-[0.18]" aria-hidden>
+          <SeniHeroPrisma className="h-72 w-72 md:h-80 md:w-80" />
+        </div>
 
         <header className="relative z-10 flex items-center justify-between px-3 py-3 md:px-6">
           <Button variant="ghost" size="icon" onClick={onExit} aria-label="Kembali ke beranda">
@@ -610,7 +617,7 @@ function GuruLogin({
           <div className="relative isolate overflow-hidden rounded-2xl border border-slate-200/80 bg-surface/95 p-7 shadow-lg dark:border-slate-800 dark:bg-slate-900/95">
             <h1 className="text-center text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Login Guru</h1>
             <p className="mt-1 text-center text-13 leading-relaxed text-slate-500 dark:text-slate-400">
-              Kelola materi, soal, dan nilai siswa-siswimu.
+              Masuk untuk mengelola materi, soal, dan nilai.
             </p>
 
             <div className="mt-6 flex flex-col gap-4">

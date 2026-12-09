@@ -54,6 +54,8 @@ export interface GenerateJobRequest {
   target?: string;
   /** v4.18 — tingkat kesulitan paket soal (latihan/ulangan) */
   difficulty?: QuizDifficulty;
+  /** v7.1.0 — ringkasan materi acuan (judul + sub-materi + rumus) */
+  materiHint?: string;
   /** generate selektif: judul sub-materi tujuan (kind='contoh') */
   sectionJudul?: string;
   /** generate selektif: penjelasan sub-materi tujuan (kind='contoh') */
@@ -246,7 +248,7 @@ async function runJob(id: string, req: GenerateJobRequest): Promise<void> {
     const gen = await callAndExtract(
       wantMateri
         ? materiMessages(kelas, topic, notes)
-        : quizMessages(kelas, topic, count ?? 8, diffNote, req.difficulty),
+        : quizMessages(kelas, topic, count ?? 8, diffNote, req.difficulty, req.materiHint),
       { thinking: false },
     );
     if (!gen.ok) {
@@ -271,7 +273,7 @@ async function runJob(id: string, req: GenerateJobRequest): Promise<void> {
       const kurang = (count ?? 8) - quizDraft.items.length;
       setStage(id, 40, `Menambah ${kurang} soal agar paket lengkap…`);
       const topup = await callAndExtract(
-        quizTopupMessages(kelas, topic, kurang, quizDraft.items.map((it) => it.prompt), req.difficulty),
+        quizTopupMessages(kelas, topic, kurang, quizDraft.items.map((it) => it.prompt), req.difficulty, req.materiHint),
         { thinking: false },
       );
       if (topup.ok) {

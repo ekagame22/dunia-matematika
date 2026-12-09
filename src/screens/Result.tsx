@@ -81,7 +81,7 @@ function tingkatNilai(score: number): 'merah' | 'oren' | 'hijau' | 'emas' {
 }
 
 export default function Result({ res, onBackToMateri, onBackToKelas, onRetry }: ResultProps) {
-  const isUlangan = res.latihanInfo?.kind === 'ulangan';
+  const [showReview, setShowReview] = useState(false);
   // v3.3 — nilai ber-HITUNG NAIK HALUS dari 0 → skor akhir (kurva
   // ease-out 900ms); gerakan pegas kecil pada panel nilai membuat
   // momen "membuka hasil" terasa seperti membuka hadiah
@@ -99,9 +99,9 @@ export default function Result({ res, onBackToMateri, onBackToKelas, onRetry }: 
   // guru). Dulu soal yang tak sempat dijawab saat waktu habis juga membuat
   // "belum tuntas" — nilai 90 vs KKM 70 ditampilkan "masih di bawah KKM",
   // kontradiksi yang membingungkan siswa.
+  const isUlangan = res.latihanInfo?.kind === 'ulangan';
   const passed = isTuntas(res.score, kkm) && res.total > 0;
   const belumDijawab = Math.max(0, res.total - res.records.length);
-
 
   // Judul: lulus = pujian singkat · di bawah KKM = jujur & memotivasi
   // ulang ("Belum Optimal, Ayo Coba Lagi!") — bukan teks manis.
@@ -261,6 +261,76 @@ export default function Result({ res, onBackToMateri, onBackToKelas, onRetry }: 
                       — nilai tertinggi dari {attemptsUsed}x percobaanmu yang terkirim ke guru
                     </span>
                   )}
+                </p>
+              )}
+            </div>
+          )}
+
+          {/* PEMBAHASAN (v7.1.0) — daftar soal + jawabanmu + status
+              benar/salah. Kunci jawaban TIDAK ditampilkan untuk jawaban
+              yang salah (siswa hanya diberi tahu salah). */}
+          {res.questions && res.questions.length > 0 && (
+            <div className="mt-4 rounded-2xl border border-slate-200 bg-surface dark:border-slate-800 dark:bg-slate-900">
+              <button
+                type="button"
+                onClick={() => setShowReview((v) => !v)}
+                aria-expanded={showReview}
+                className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left"
+              >
+                <span className="flex items-center gap-2 text-sm font-bold text-slate-800 dark:text-slate-100">
+                  <BookOpen className="h-4.5 w-4.5 text-emerald-700 dark:text-emerald-400" aria-hidden />
+                  Pembahasan Jawabanmu
+                </span>
+                <span className="text-xs font-semibold text-slate-400">{showReview ? 'Sembunyikan' : 'Lihat'}</span>
+              </button>
+              {showReview && (
+                <ol className="anim-fade-in divide-y divide-slate-100 border-t border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+                  {res.questions.map((qq, i) => {
+                    const rec = res.records[i];
+                    const benar = rec?.outcome === 'correct';
+                    return (
+                      <li key={qq.id ?? i} className="px-4 py-3">
+                        <div className="flex items-start gap-2.5">
+                          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-inset text-xs font-bold tabular-nums text-slate-500 dark:bg-slate-800 dark:text-slate-300">
+                            {i + 1}
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-13 font-semibold leading-snug text-slate-800 dark:text-slate-100">
+                              {qq.prompt}
+                            </p>
+                            <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+                              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                                Jawabanmu:{' '}
+                                <b className="text-slate-700 dark:text-slate-200">
+                                  {rec?.chosen != null ? String(rec.chosen) : '—'}
+                                </b>
+                              </span>
+                              {rec ? (
+                                <span
+                                  className={`rounded-full px-2 py-0.5 text-xs font-bold ${
+                                    benar
+                                      ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                                      : 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
+                                  }`}
+                                >
+                                  {benar ? 'Benar' : 'Salah'}
+                                </span>
+                              ) : (
+                                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-300">
+                                  Tidak dijawab
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
+              )}
+              {showReview && (
+                <p className="border-t border-slate-100 px-4 py-2.5 text-xs leading-relaxed text-slate-400 dark:border-slate-800 dark:text-slate-500">
+                  Kunci jawaban untuk soal yang salah tidak ditampilkan — pelajari lagi materinya, lalu kerjakan ulang bila masih ada kesempatan.
                 </p>
               )}
             </div>

@@ -20,10 +20,9 @@ const OPSI_HURUF = ['A', 'B', 'C', 'D'];
 // · tinggi tombol = MINIMUM (min-h) → otomatis MEMANJANG bila teks
 //   lebih panjang, jadi tidak pernah terpotong/keluar tombol.
 //
-// MODE PENILAIAN: saat sudah menjawab, pilihan siswa ditandai
-// BIRU (benar — warna aksen aplikasi) atau MERAH (salah) — TANPA
-// teks/ikon; jawaban yang benar TIDAK ditunjukkan bila salah, dan
-// jawaban langsung terkunci (tidak bisa diubah).
+// MODE PENILAIAN (v7.1.0): saat pengerjaan, pilihan siswa ditandai
+// BIRU SAPPHIRE (bisa diubah kapan pun). Tidak ada warna benar/salah
+// sampai jawaban dikirim — penilaian terjadi di akhir.
 // v4: komponen di-memo — dialog/pita info di layar pengerjaan tidak
 // lagi mendongkrak diff 4 tombol opsi.
 // ============================================================
@@ -122,10 +121,15 @@ function QuizOptionGridBase({ options, optionImages, chosenIndex, answerIndex, l
           cls =
             'border-slate-200 bg-surface text-slate-500 hover:border-emerald-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400';
         }
+        if (!locked && isChosen && !preview) {
+          // v7.1.0: pilihan siswa SAAT UJIAN — ditandai biru sapphire,
+          // masih BISA DIGANTI kapan pun sebelum kirim
+          cls =
+            'border-emerald-600 bg-emerald-50 text-emerald-900 ring-2 ring-emerald-500/40 dark:border-emerald-500 dark:bg-emerald-950/50 dark:text-emerald-100';
+        }
         if (locked) {
-          // hanya pilihan SISWA yang berwarna — hijau bila benar, merah
-          // bila salah; opsi lain seragam netral sehingga jawaban benar
-          // tidak terbocorkan. TANPA teks & ikon — warna saja.
+          // (tidak dipakai lagi di ujian siswa — dipertahankan untuk
+          // pemanggil lama: pilihan terkunci hijau bila benar / merah bila salah)
           if (isChosen) {
             cls = isCorrect
               ? 'anim-pop border-emerald-600 bg-emerald-600 text-white'
@@ -142,8 +146,8 @@ function QuizOptionGridBase({ options, optionImages, chosenIndex, answerIndex, l
             disabled={locked}
             onClick={() => onChoose(i)}
             aria-label={
-              locked && isChosen
-                ? `Jawaban ${OPSI_HURUF[i]}: ${v} — jawabanmu ${isCorrect ? 'benar' : 'salah'}`
+              !locked && isChosen
+                ? `Jawaban ${OPSI_HURUF[i]}: ${v} — pilihanmu`
                 : `Jawaban ${OPSI_HURUF[i]}: ${v}`
             }
             className={`relative flex items-center rounded-xl border-2 font-bold tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 disabled:cursor-default ${

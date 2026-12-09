@@ -90,7 +90,10 @@ export default function BriefingScreen({
       : `Latihan ini bisa dikerjakan maksimal ${maxAttempts}x — nilai terbaik yang disimpan.`,
   ];
   peraturan.push(
-    'Jawaban yang sudah terkunci tidak bisa diganti — baca soal sampai selesai sebelum memilih.',
+    'Jawab semua soal dulu, bebas loncat antar nomor — jawaban masih bisa kamu ubah sebelum dikirim.',
+  );
+  peraturan.push(
+    'Tekan Kirim Jawaban di akhir: nilai dan pembahasan langsung muncul. Jawaban yang salah tidak menampilkan kunci jawaban.',
   );
   if (typeof timeLimit === 'number') {
     peraturan.push(
