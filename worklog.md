@@ -2686,3 +2686,20 @@ Work Log:
 
 Stage Summary:
 - Proyek v7.0.3 (472 berkas) kini tersimpan aman di GitHub: ekagame22/dunia-matematika (private, branch main = snapshot satu-commit); .env dan artefak tgz 22 MB sengaja dikecualikan; seluruh verifikasi identitas konten lolos.
+
+---
+Task ID: 30
+Agent: Main Agent (Super Z)
+Task: Publish situs ke ZCode Sites + README menarik + push ke GitHub (permintaan 2026-12-09) — "lanjutkan publish serta tambahkan readme yang menarik lalu push".
+
+Work Log:
+- STAGE DIBANGUN ULANG (`.zcode-site/` sesi lalu sudah terhapus daur-ulang sandbox): bangun-stage-deploy.sh dijalankan dari `.next/standalone` v7.0.3 + `.next/static` + `public/` → 65 MB / 1.528 file / tanpa `.env`.
+- CEK LOKAL: zcode-site check → {"status":"live","httpStatus":200} (Next.js 16.4.6 standalone siap 0 ms).
+- DEPLOY BERHASIL (masalah UNAUTHENTICATED sesi lalu tidak muncul lagi — sandbox didaur ulang, kredensial Sites kini valid): site 2130459690782453760, deployment 2130459692875411456, paket 23.111.351 B terkompresi / 62.986.025 B terpasang / 4 binari linux x64; cloud health check "site responded with 200" → **https://dunia-matematika-fqmt.zai-ai.site**.
+- VERIFIKASI LIVE: beranda 200 (judul benar), versi.json 7.0.3, sw.js + manifest + ikon 200; path langsung /materi /guru 404 = BENAR (SPA ber-hash #/kelas/7 · #/guru — routing AppShell konfirmasi kode); agent-browser: 3 halaman kunci (beranda, #/kelas/7, #/guru) 0 galat konsol & 0 page-error; VLM 3 tangkapan: semua tampil normal.
+- TANGKAPAN UNTUK README: docs/tangkapan/beranda.png · kelas-7.png · panel-guru.png (dari situs live, 1440×900).
+- README.md BARU (root): banner og-image, badge 9 (versi/stack/PWA/uji), situs live, tabel fitur siswa & guru, galeri 3 tangkapan, tabel teknologi, mulai cepat + perintah pendukung, struktur proyek, deployment (tautan + tgz + FIREBASE-SETUP), riwayat verifikasi.
+- .gitignore + `.zcode-site.json` (file tautan deploy lokal, tidak di-repo); firestore.rules, fungsi, API, routing, src/, public/ — tak tersentuh; versi aplikasi TIDAK di-bump (readme/aset saja).
+
+Stage Summary:
+- SITUS LIVE: https://dunia-matematika-fqmt.zai-ai.site (v7.0.3, health 200, 0 galat konsol, verifikasi VLM lolos); README.md menarik + 3 tangkapan layar terbaru; keduanya di-push ke GitHub main.

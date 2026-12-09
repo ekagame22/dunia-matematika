@@ -84,6 +84,7 @@ server.log
 /download/cek-server/
 /download/lainnya/
 .zcode-site/
+.zcode-site.json
 
 # v7.0.3: artefak deploy besar — tidak di-upload ke GitHub
 download/dunia-matematika-stage.tgz
