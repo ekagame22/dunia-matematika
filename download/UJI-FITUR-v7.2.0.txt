@@ -1,0 +1,37 @@
+LAPORAN UJI v7.2.0 — 2026-12-09 (server produksi lokal, port 3000)
+====================================================================
+Rangkaian uji lengkap setelah 8 perbaikan (layar hasil, HUD netral,
+CSP blob PDF, latar SVG layar penuh, KKM sekolah, tombol seragam,
+alur analisa langsung kerja, bahasa desain ditegaskan).
+
+UJI FITUR (scripts/verifikasi/uji-v600-fitur.mjs) — 50/50 lulus
+  - navigasi SPA, 404, materi, PWA, panel guru 7 tab, 375px tanpa luapan,
+    0 console error, dsb. (sama dengan cakupan v7.1.0)
+
+UJI PERILAKU (scripts/redesign-v700/uji-v7.mjs) — 27/27 lulus
+  - kontras, tombol, tata letak layar lebar/ponsel.
+
+UJI ASAP/A11Y (scripts/redesign-v701/asap-701.mjs) — 26/26 lulus
+  - beranda & layar kunci tanpa gulir horizontal, target sentuh, dsb.
+
+E2E ALUR KUIS SUNGGUHAN (scripts/verifikasi/uji-alur-kuis-v710.mjs) — 12/12 lulus
+  - jawab bebas → ubah jawaban → kirim sekali → nilai (progressbar
+    "Nilai akhir") → pembahasan 15 item TERBUKA BAWAAN, kunci jawaban
+    TIDAK dibocorkan, 0 page error. (harness diperbarui utk layout v7.2.0:
+    panel nilai tanpa label teks, pembahasan terbuka bawaan)
+
+AUDIT 56 LAYAR (scripts/verifikasi/audit-v600.mjs) — 56/56 bersih
+  - overflow 0 layar · kontras 0 gagal (termasuk exemption WCAG 1.4.3
+    untuk kontrol disabled — tombol "Analisa" kartu web kini dikecualikan
+    secara benar) · a11y 0 kontrol tanpa nama · 0 console error.
+  - perbaikan audit v7.2.0: chip kunci kosong slate-300→slate-500 (AA),
+    pil Kelas di kartu terlipat kini punya aria-label, tombol "Analisa"
+    disabled netral.
+
+VERIFIKASI VISUAL LAYAR HASIL BARU (VLM)
+  - layout rapi: badge judul → heading hasil → panel nilai besar (skor,
+    progress bar) → chip statistik (benar/bobot/durasi/KKM) → kartu siswa
+    → pembahasan kartu per soal dengan status Benar/Salah berwarna.
+    Tidak ada tumpang tindih/terpotong/kosong.
+
+KESIMPULAN: v7.2.0 lulus semua uji — siap deploy.

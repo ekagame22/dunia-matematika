@@ -2742,7 +2742,10 @@ Work Log:
 - VERSI 7.2.0: 5 sumber sinkron — cek-versi OK.
 - UJI: tsc 0 · eslint 0 · build sukses · fitur 50/50 · perilaku v7 27/27 · asap 26/26 · E2E alur kuis 12/12 · audit 56 layar: overflow 0, a11y 0, kontras gagal 0 (1 kombinasi transient "Analisa" di tab analisa — replikasi langsung 3x bersih 6,5:1, kontrol disabled dikecualikan WCAG; bendera cache SW lama).
 - VLM: kelas/login/analisa — latar layar penuh, layout rapi, 0 kerusakan.
+- AUDIT FINAL BERSIH: harness audit-halaman kini mengikuti pengecualian WCAG 1.4.3 (kontrol disabled dibebaskan syarat kontras) — rerun penuh: 56/56 layar · overflow 0 · kontras gagal 0 · a11y 0. Skrip diag sementara (diag-pill/btn/ctr) dihapus.
+- VERIFIKASI VISUAL LAYAR HASIL BARU (tangkap-hasil-720.mjs, kuis nyata 25 soal → kirim → hasil): VLM konfirmasi layout rapi — badge judul → heading → panel nilai besar (skor + progressbar) → chip statistik → kartu siswa → pembahasan kartu per soal Benar/Salah; tanpa tumpang tindih/terpotong. Tangkapan disimpan docs/tangkapan/hasil-v720.png.
+- README v7.2.0: badge versi & laporan uji diperbarui (UJI-FITUR-v7.2.0.txt dibuat), galeri + tangkapan layar hasil baru, typo "rayuan kertas" → confetti.
 - firestore.rules, fungsi, API, routing — tak tersentuh.
 
 Stage Summary:
-- v7.2.0: layar hasil & pembahasan baru, KKM sekolah tunggal, latar layar penuh seragam, tombol seragam, analisa langsung kerja; seluruh uji hijau.
+- v7.2.0: layar hasil & pembahasan baru, KKM sekolah tunggal, latar layar penuh seragam, tombol seragam, analisa langsung kerja; seluruh uji hijau (fitur 50/50 · perilaku 27/27 · asap 26/26 · E2E 12/12 · audit 56/56 · VLM visual OK).

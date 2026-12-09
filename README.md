@@ -23,8 +23,8 @@ analisa butir soal, sampai ekspor rapor Excel & PDF — semuanya dalam satu PWA 
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.3-38bdf8?style=flat-square&logo=tailwindcss)](package.json)
 [![Firebase](https://img.shields.io/badge/Firebase-13.4-ffa000?style=flat-square&logo=firebase)](package.json)
 [![PWA](https://img.shields.io/badge/PWA-siap--instal-a144ff?style=flat-square&logo=pwa)](public/manifest.webmanifest)
-[![uji fitur](https://img.shields.io/badge/uji%20fitur-50%2F50%20lulus-brightgreen?style=flat-square)](download/UJI-FITUR-v7.0.3.txt)
-[![audit layar](https://img.shields.io/badge/audit%20layar-56%2F56%20bersih-brightgreen?style=flat-square)](download/AUDIT-v7.0.3.txt)
+[![uji fitur](https://img.shields.io/badge/uji%20fitur-50%2F50%20lulus-brightgreen?style=flat-square)](download/UJI-FITUR-v7.2.0.txt)
+[![audit layar](https://img.shields.io/badge/audit%20layar-56%2F56%20bersih-brightgreen?style=flat-square)](download/UJI-FITUR-v7.2.0.txt)
 
 </div>
 
@@ -36,7 +36,7 @@ analisa butir soal, sampai ekspor rapor Excel & PDF — semuanya dalam satu PWA 
 |---|---|
 | 📚 **Materi per kelas** | Rangkaian materi kelas 7, 8, 9 — ringkas, terbaca bertahap, dengan contoh & gambar kontekstual |
 | ✏️ **Latihan & ulangan** | Kerjakan gaya ujian: jawab semua bebas, ubah kapan pun, kirim sekali — nilai & pembahasan langsung muncul (kunci jawaban tidak dibocorkan) |
-| 🏆 **Hasil & prestasi** | Nilai, akurasi, streak, predikat — plus animasi rayuan kertas saat lulus |
+| 🏆 **Hasil & prestasi** | Nilai, akurasi, streak, predikat — plus confetti meriah saat lulus |
 | 🌗 **Mode gelap** | Otomatis mengikuti sistem, tersimpan per perangkat |
 | 📳 **PWA** | Bisa di-*install* ke beranda layar utama seperti aplikasi native |
 
@@ -55,13 +55,17 @@ analisa butir soal, sampai ekspor rapor Excel & PDF — semuanya dalam satu PWA 
 
 ## 📸 Tampilan
 
-Semua tangkapan diambil dari [situs live](https://dunia-matematika-fqmt.zai-ai.site) (v7.0.3).
+Semua tangkapan diambil dari [situs live](https://dunia-matematika-fqmt.zai-ai.site) (v7.2.0).
 
 | Beranda | Hub kelas | Panel Guru |
 |:---:|:---:|:---:|
 | ![Beranda](docs/tangkapan/beranda.png) | ![Kelas 7](docs/tangkapan/kelas-7.png) | ![Login Guru](docs/tangkapan/panel-guru.png) |
 
-Desain "Sapphire & Ink": palet sapphire/emas, latar seni geometri **berbeda tiap halaman** (prisma, sinus bersilang, jaring heksagon, medali) — semua SVG inline 1,5–3 KB, digambar sekali di layer GPU, nol repaint saat menggulir.
+**Layar hasil ujian (baru v7.2.0)** — nilai + ringkasan + pembahasan kartu per soal (tanpa membocorkan kunci jawaban):
+
+![Layar hasil](docs/tangkapan/hasil-v720.png)
+
+Desain "Sapphire & Ink": palet sapphire/emas, latar seni geometri **berbeda tiap halaman** (prisma, sinus bersilang, jaring heksagon, medali) — menutup seluruh layar di semua halaman, SVG inline 1,5–3 KB, digambar sekali di layer GPU, nol repaint saat menggulir.
 
 ---
 

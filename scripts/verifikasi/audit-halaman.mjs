@@ -129,6 +129,10 @@ export function auditHalaman() {
     const tag = el.tagName;
     if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'SVG' || tag === 'TITLE') continue;
     if (el.closest('sr-only, [aria-hidden="true"]') || el.classList.contains('sr-only')) continue;
+    // WCAG 1.4.3 pengecualian: kontrol NONAKTIF (disabled / aria-disabled)
+    // dibebaskan dari syarat kontras — teksnya sengaja pudar sebagai sinyal
+    // "tidak bisa dipakai", bukan cacat desain.
+    if (el.closest('button:disabled, [aria-disabled="true"], input:disabled, select:disabled, textarea:disabled, a[aria-disabled="true"]')) continue;
     const cs = getComputedStyle(el);
     if (!terlihat(cs, el)) continue;
     if ((cs.webkitBackgroundClip === 'text' || cs.backgroundClip === 'text') && cs.color.includes('0, 0, 0, 0)')) continue; // teks bergradasi
