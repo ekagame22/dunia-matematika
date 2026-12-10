@@ -45,6 +45,23 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    versi: '7.3.0',
+    tanggal: '2026-12-10',
+    judul: 'Sentuhan halus menyeluruh: ganti tema, dialog, dropdown, toast, akordeon & pergantian soal kini bergerak mulus — satu bahasa gerak untuk seluruh situs',
+    fitur: [
+      "GANTI TEMA HALUS: mode gelap/terang kini berpindah dengan cross-fade View Transition 200ms (dulu seluruh warna halaman berubah dalam satu frame — terasa mentanglepak). Otomatis langsung tanpa animasi bila perangkat diatur 'kurangi gerak'.",
+      "AKORDEON BERGERAK: Cara Mengerjakan, pembahasan layar hasil, dan daftar isi materi kini membuka/menutup dengan tinggi beranimasi 260ms (grid-rows) — dulu isinya 'mentunglepak'. Pembahasan kini juga muncul beruntun (stagger).",
+      "PERGANTIAN SOAL HALUS: kartu soal + opsi kuis memudar 140ms tiap pindah nomor (opacity saja — klik opsi tidak terganggu); layar kuis, materi, dan 404 kini punya animasi masuk seragam dengan halaman lain.",
+    ],
+    perbaikan: [
+      "SATU BAHASA GERAK: dialog kini 280/190ms dari token gerak (--dur-in/out-apple) — dulu tiga durasi berbeda dalam satu komponen; dropdown Pilih & toast kini memudar keluar 150ms alih-alih hilang mendadak.",
+      "TAB GURU ANTI-SENTAK: kerangka muat (skeleton) yang mengiringi anatomi tab menggantikan spinner kecil — pergantian 7 tab tidak lagi 'kosong→penuh' menyentak.",
+      "HOVER SERAGAM: kartu pintasan beranda memakai .hover-lift resmi (naik 2px, bayangan navy) — dulu dua kedalaman hover berbeda dalam satu halaman.",
+      "HIGIENE CSS: .anim-shake akhirnya DIDEFINISIKAN (dulu dipakai tanpa definisi — diam saja), kelas fantasi .anim-bob & rujukan loader-circle-md dibuang, InfoStrip sejajar rounded-2xl.",
+    ],
+    dihapus: [],
+  },
+  {
     versi: '7.2.0',
     tanggal: '2026-12-09',
     judul: 'Layar hasil dirawat: rombakan layout + pembahasan, KKM sekolah satu angka, dan perataan latar seni seluruh layar',
@@ -82,54 +99,6 @@ export const CHANGELOG: ChangelogEntry[] = [
     dihapus: [
       "Umpan balik benar/salah instan per soal saat pengerjaan (diganti alur kirim sekali di akhir).",
     ],
-  },
-  {
-    versi: '7.0.3',
-    tanggal: '2026-12-08',
-    judul: "Latar seni khas di SETIAP halaman: motif geometri berbeda tiap layar — Panel Guru, kuis, hasil, materi, sampai halaman 404",
-    fitur: [
-      "MOTIF PER HALAMAN: Panel Guru = jaring heksagon \"sel saraf pendidik\"; Kuis/Latihan = dua gelombang sinus bersilang + sumbu koordinat; Hasil = sinar pencapaian + medali segi-enam emas; Materi = sudut siku + busur derajat ala buku geometri; 404 = kubus isometrik \"tersesat\" + tanda tanya gradien. Tiap layar kini punya identitas visual sendiri.",
-      "Semua motif inline SVG HD (1,5–3 KB): tajam di layar berapa pun, NOL berkas gambar & NOL permintaan jaringan baru.",
-    ],
-    perbaikan: [
-      "Performa terjaga: motif dipasang di layer GPU sendiri (.seni-latar — translateZ + contain strict), digambar sekali lalu di-cache; pengukuran FPS sebelum vs sesudah IDENTIK dan 0 long task (>50ms) di semua halaman.",
-      "Mode gelap: seluruh motif otomatis dirapatkan 45% lewat satu aturan — tetap cantik tanpa mengganggu baca.",
-      "Kontras tombol disabled mode gelap diperbaiki (4,32 → 4,77:1, AA) — temuan audit matriks penuh 56 layar.",
-    ],
-    dihapus: [],
-  },
-  {
-    versi: '7.0.2',
-    tanggal: '2026-12-01',
-    judul: "Bahasa desain baru “PRISMA”: seni geometri tajam & HD, kartu bergaris gradien biru-emas, identitas tiga warna yang seragam",
-    fitur: [
-      "SENI VEKTOR BARU (SVG HD): prisma segi enam, kurva fungsi, segitiga siku, lingkaran berjari-jari, dan simbol matematika (π ∑ √ ½ ÷) kini menghiasi beranda dan kepala halaman Kelas/Panduan/Analisa — gambar vektor murni: tajam di semua ukuran layar, tanpa berkas gambar dan tanpa permintaan jaringan.",
-      "KARTU PRISMA: kartu belajar dan kartu pintasan bergaris tepi gradien biru→emas dengan bayangan premium berlapis — tegas sekaligus halus.",
-      "ORNAMEN PENANDA: dua prisma silang biru-emas menandai judul Panduan Belajar & Analisa Butir Soal.",
-      "CHIP KACA: lencana statistik hero berbingkai gradien kaca (mode gelap ikut dirancang).",
-    ],
-    perbaikan: [
-      "IDENTITAS TIGA WARNA: garis biru→langit→emas kini seragam di strip footer dan garis progres baca.",
-      "Semua seni statis (nol animasi berulang), aria-hidden, dan diuji ulang: kontras, overflow, dan error konsol tetap nol.",
-    ],
-    dihapus: [],
-  },
-  {
-    versi: '7.0.1',
-    tanggal: '2026-12-01',
-    judul: "Upgrade teknologi tampilan: perpindahan halaman lebih halus, aplikasi lebih ringan saat pertama dibuka, judul yang menyesuaikan ukuran layar",
-    fitur: [
-      "PERPINDAHAN HALAMAN HALUS: berpindah antarhalaman kini memakai animasi bawaan peramban (View Transitions — Chrome 111+, Firefox 144+, Safari 18+), tanpa pustaka animasi tambahan; otomatis nonaktif bila perangkat diatur “kurangi gerak”.",
-      "GARIS PROGRES BACA: garis tipis 3px di tepi atas menunjukkan sejauh mana halaman panjang (Kelas, Materi, Analisa, Panduan) telah dibaca — digerakkan langsung oleh guliran, dengan cadangan JavaScript untuk peramban lama.",
-      "JUDUL FLUIDA: judul beranda & judul halaman membesar/mengecil mulus mengikuti lebar layar (30 → 36 → 44px), bukan melompat di titik putus.",
-      "PEMUATAN CERDAS: kode halaman Panduan/Analisa baru dimuat saat kursor atau tombol keyboard menunjuk tautannya; kode materi & kuis dimuat saat perangkat senggang; kode hasil dimuat saat kuis dimulai.",
-    ],
-    perbaikan: [
-      "LEBIH RINGAN SAAT DIBUKA: Firebase (±185 KB terkompresi) & modul login tidak lagi dimuat di beranda — hanya saat benar-benar dibutuhkan; permintaan ke server login tidak terjadi lagi saat membuka beranda.",
-      "DEPENDENSI TERBARU: Next.js 16.4.6, React 19.3.1, Tailwind CSS 4.3.5, TypeScript 6.0.3, ESLint 10.16, Firebase 13.4.0.",
-      "LAYOUT: tinggi header seragam 61px di semua halaman pada layar ≥768px; bilah gulir tab disembunyikan rapi (juga di Firefox); footer aman di HP berponi; tombol ikon beranda 40px di desktop (sebelumnya 36px).",
-    ],
-    dihapus: [],
   },
 ];
 

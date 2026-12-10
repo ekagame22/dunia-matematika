@@ -2749,3 +2749,29 @@ Work Log:
 
 Stage Summary:
 - v7.2.0: layar hasil & pembahasan baru, KKM sekolah tunggal, latar layar penuh seragam, tombol seragam, analisa langsung kerja; seluruh uji hijau (fitur 50/50 · perilaku 27/27 · asap 26/26 · E2E 12/12 · audit 56/56 · VLM visual OK).
+
+---
+
+Task ID: 33
+Agent: Main Agent (Super Z)
+Task: Rilis 7.3.0 — upgrade menyeluruh desain & gerak (2026-12-10): "cek keseluruhan website dan audit, upgrade seluruh website dan desain ke versi yang lebih baik, konsisten, cepat, halus, flow enak, tidak kaku".
+
+Work Log:
+- AUDIT MENYELURUH (agent eksplorasi 8 area + ukuran bundle): token easing sudah disiplin (2 kurva Apple), View Transitions sudah dipakai untuk navigasi, reduced-motion lengkap, fonts next/font optimal, tanpa dependensi animasi berat. Kaku tersisa: ganti tema snap, akordeon conditional-render, dropdown/toast hilang mendadak, soal kuis hard-swap, tab guru spinner, 3 layar tanpa entry anim. Bundle sehat (static 3,6MB, chunk terbesar 580K) — tanpa pekerjaan performa besar tersisa.
+- CAKUPAN v7.3.0 (dari top-10 audit; scroll-restoration DIBUANG — konflik asersi uji): (1) tema VT, (2) dialog token, (3) exit Pilih/Toast, (4) akordeon collapse-grid, (5) fade soal kuis, (6) skeleton tab guru, (7) entry anim layar telanjang + stagger pembahasan, (8) hover seragam, (9) higiene CSS.
+- GANTI TEMA: toggleTheme kini document.startViewTransition + flushSync (cross-fade 200ms, guard prefers-reduced-motion) — dulu snap satu frame.
+- DIALOG: overlay & content kini duration-[var(--dur-in/out-apple)] + ease var — 240/170/280/180 campur jadi SATU 280/190.
+- PILIH: state menutup + tutupPanel() (semua jalur penutupan lewat sini, useCallback) — panel memudar 150ms baru lepas dari DOM; buka-ulang cepat membatalkan timer keluar. [BUG ditemukan & diperbaiki saat implementasi: replace massal setBuka(false) sempat membuat tutupPanel memanggil dirinya (rekursi) — ketahuan lewat review langsung, diperbaiki sebelum build.]
+- TOAST: set keluar + fade-out/zoom-out 150ms sebelum lepas DOM; auto-close lewat jalur sama; timer cleanup di unmount.
+- AKORDEON: CaraMengerjakan (Kelas), pembahasan (Result, + anim-stagger per item, catatan kunci ikut dalam wrapper), daftar isi materi (CustomMateri) — pola collapse-grid 0fr→1fr 260ms yang sudah dipakai Panduan. anim-fade-up pada item dalam dihapus (dobel animasi).
+- KUIS: key={qi} + anim-fade-in (opacity-only, non-blocking) pada kartu soal + opsi; main kuis anim-fade-up.
+- ENTRY ANIM: CustomMateri grid konten, TidakDitemukan flex-1, QuizGameplay main.
+- GURU: TabLoader spinner → skeleton anatomi tab (judul+aksi, 4 kartu statistik, panel) — role=status aria-label.
+- HOVER: 2 kartu pintasan beranda transition-all manual → .hover-lift resmi.
+- HIGIENE: .anim-shake DIDEFINISIKAN (dulu dipakai QuizOptionGrid tanpa definisi), .anim-bob dibuang dari kill list (kelas fantasi), BrandLoader loader-circle-md (tak ada di CSS) dibuang, InfoStrip rounded-xl → rounded-2xl sejajar kartu.
+- VERSI 7.3.0: 5 sumber sinkron (cek-versi OK) + CHANGELOG (7.3.0 masuk; 7.0.3/7.0.2/7.0.1 keluar — tetap 3 entri).
+- UJI: tsc 0 · eslint 0 · build sukses · fitur 50/50 · perilaku v7 27/27 · asap 26/26 · E2E alur kuis 12/12 · audit 56 layar bermasalah 0 (dua putaran: pra-bump & final).
+- firestore.rules, fungsi, API, routing, skema data — tak tersentuh.
+
+Stage Summary:
+- v7.3.0: gerak halus menyeluruh (tema/dialog/dropdown/toast/akordeon/soal), tab guru ber-skeleton, entry anim seragam, hover & CSS higiene; seluruh uji hijau.

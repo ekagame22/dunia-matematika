@@ -34,6 +34,7 @@ import {
 } from '@/lib/icons';
 import { Button } from '@/components/ui/button';
 import { BrandLoader } from '@/components/ui/BrandLoader';
+import { Skeleton } from '@/components/ui/Skeleton';
 import SiteFooter from '@/components/ui/SiteFooter';
 import { SeniLatarGuru, SeniHeroPrisma } from '@/components/ui/SeniPrisma';
 import { Input } from '@/components/ui/input';
@@ -42,9 +43,27 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 
 // ---------- tab dimuat malas (chunk JS terpisah per manager) ----------
 
-/** indikator muat singkat saat chunk tab diunduh */
+/** v7.3.0 — kerangka muat saat chunk tab diunduh: MENGIRINGI anatomi
+    tab (judul + kartu statistik + panel) sehingga pergantian tab tidak
+    lagi "kosong→penuh" menyentak (spinner kecil di tengah dulu) */
 function TabLoader() {
-  return <BrandLoader size="sm" label="Memuat…" />;
+  return (
+    <div role="status" aria-label="Memuat tab" className="anim-fade-in space-y-4 py-1">
+      <div className="flex items-center justify-between gap-3">
+        <div className="space-y-2">
+          <Skeleton className="h-6 w-44 rounded-lg" />
+          <Skeleton className="h-4 w-64 rounded" />
+        </div>
+        <Skeleton className="h-9 w-32 rounded-xl" />
+      </div>
+      <div aria-hidden className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        {[0, 1, 2, 3].map((i) => (
+          <Skeleton key={i} className="h-24 rounded-2xl" />
+        ))}
+      </div>
+      <Skeleton className="h-72 rounded-2xl" />
+    </div>
+  );
 }
 
 const MateriManager = dynamic(() => import('@/screens/guru/MateriManager'), { loading: () => <TabLoader /> });

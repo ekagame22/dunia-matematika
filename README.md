@@ -16,15 +16,15 @@ analisa butir soal, sampai ekspor rapor Excel & PDF — semuanya dalam satu PWA 
 <a href="#-struktur-proyek">Struktur</a>
 </p>
 
-[![versi](https://img.shields.io/badge/versi-7.2.0-1976d2?style=flat-square)](public/versi.json)
+[![versi](https://img.shields.io/badge/versi-7.3.0-1976d2?style=flat-square)](public/versi.json)
 [![Next.js](https://img.shields.io/badge/Next.js-16.4-black?style=flat-square&logo=nextdotjs)](package.json)
 [![React](https://img.shields.io/badge/React-19.3-61dafb?style=flat-square&logo=react)](package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178c6?style=flat-square&logo=typescript)](package.json)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.3-38bdf8?style=flat-square&logo=tailwindcss)](package.json)
 [![Firebase](https://img.shields.io/badge/Firebase-13.4-ffa000?style=flat-square&logo=firebase)](package.json)
 [![PWA](https://img.shields.io/badge/PWA-siap--instal-a144ff?style=flat-square&logo=pwa)](public/manifest.webmanifest)
-[![uji fitur](https://img.shields.io/badge/uji%20fitur-50%2F50%20lulus-brightgreen?style=flat-square)](download/UJI-FITUR-v7.2.0.txt)
-[![audit layar](https://img.shields.io/badge/audit%20layar-56%2F56%20bersih-brightgreen?style=flat-square)](download/UJI-FITUR-v7.2.0.txt)
+[![uji fitur](https://img.shields.io/badge/uji%20fitur-50%2F50%20lulus-brightgreen?style=flat-square)](download/UJI-FITUR-v7.3.0.txt)
+[![audit layar](https://img.shields.io/badge/audit%20layar-56%2F56%20bersih-brightgreen?style=flat-square)](download/UJI-FITUR-v7.3.0.txt)
 
 </div>
 
@@ -55,7 +55,7 @@ analisa butir soal, sampai ekspor rapor Excel & PDF — semuanya dalam satu PWA 
 
 ## 📸 Tampilan
 
-Semua tangkapan diambil dari [situs live](https://dunia-matematika-fqmt.zai-ai.site) (v7.2.0).
+Semua tangkapan diambil dari [situs live](https://dunia-matematika-fqmt.zai-ai.site) (v7.3.0).
 
 | Beranda | Hub kelas | Panel Guru |
 |:---:|:---:|:---:|

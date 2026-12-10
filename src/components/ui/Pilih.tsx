@@ -24,6 +24,7 @@
 // ============================================================
 
 import {
+  useCallback,
   useEffect,
   useId,
   useLayoutEffect,
@@ -73,6 +74,10 @@ export default function Pilih({
   panelWidth,
 }: PilihProps) {
   const [buka, setBuka] = useState(false);
+  /** v7.3.0 — panel sedang memudar keluar (masih terpasang ±160ms):
+      dulu panel hilang MENDADAK saat ditutup — dropdown terasa kaku */
+  const [menutup, setMenutup] = useState(false);
+  const timerMenutup = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [fokusIdx, setFokusIdx] = useState(-1);
   const [keAtas, setKeAtas] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -98,8 +103,24 @@ export default function Pilih({
     const idx = options.findIndex((o) => o.value === value);
     setFokusIdx(idx >= 0 ? idx : 0);
     setPos({ position: 'fixed', top: 0, left: -9999, width: w, visibility: 'hidden' });
+    // buka kembali saat panel masih memudar: batalkan animasi keluarnya
+    if (timerMenutup.current) {
+      clearTimeout(timerMenutup.current);
+      timerMenutup.current = null;
+    }
+    setMenutup(false);
     setBuka(true);
   };
+
+  // v7.3.0 — tutup dengan animasi keluar: panel memudar 150ms (fade-out,
+  // kurva apple) BARU dilepas dari DOM — semua jalur penutupan (klik luar,
+  // gulir, resize, Escape, pilih opsi) lewat sini
+  const tutupPanel = useCallback(() => {
+    setBuka(false);
+    setMenutup(true);
+    if (timerMenutup.current) clearTimeout(timerMenutup.current);
+    timerMenutup.current = setTimeout(() => setMenutup(false), 160);
+  }, []);
 
   // ---------- pasang panel: ukur tinggi ASLI lalu tempelkan ----------
   // DOM murni (pola floating-ui) — setState dalam efek dilarang lint
@@ -159,15 +180,15 @@ export default function Pilih({
     if (!buka) return;
     const klikLuar = (e: MouseEvent) => {
       const t = e.target as Node;
-      if (!wrapRef.current?.contains(t) && !panelRef.current?.contains(t)) setBuka(false);
+      if (!wrapRef.current?.contains(t) && !panelRef.current?.contains(t)) tutupPanel();
     };
     const onGulir = (e: Event) => {
       // menggulir DI DALAM panel (rodak/srap bar) dibiarkan hidup;
       // gulir halaman/wadah lain menutup agar panel tak lepas
       if (panelRef.current?.contains(e.target as Node)) return;
-      setBuka(false);
+      tutupPanel();
     };
-    const onResize = () => setBuka(false);
+    const onResize = () => tutupPanel();
     window.addEventListener('mousedown', klikLuar);
     window.addEventListener('scroll', onGulir, { capture: true, passive: true });
     window.addEventListener('resize', onResize);
@@ -180,7 +201,7 @@ export default function Pilih({
 
   const pilihOpsi = (v: string) => {
     onChange(v);
-    setBuka(false);
+    tutupPanel();
     pemicuRef.current?.focus();
   };
 
@@ -194,7 +215,7 @@ export default function Pilih({
     if (!buka) return;
     if (e.key === 'Escape') {
       e.preventDefault();
-      setBuka(false);
+      tutupPanel();
       pemicuRef.current?.focus();
       return;
     }
@@ -226,15 +247,19 @@ export default function Pilih({
   const chevSize = md ? 'h-4 w-4' : 'h-3 w-3';
   const ikonCek = md ? 'h-4 w-4' : 'h-3.5 w-3.5';
 
-  const panel = buka ? (
+  const panel = buka || menutup ? (
     <div
       ref={panelRef}
       id={idPanel}
       role="listbox"
       aria-label={ariaLabel}
       style={pos}
-      className={`nice-scroll z-[60] max-h-64 animate-in fade-in-0 duration-150 overflow-y-auto rounded-xl border-2 border-slate-200 bg-surface p-1.5 ${
+      className={`nice-scroll z-[60] max-h-64 overflow-y-auto rounded-xl border-2 border-slate-200 bg-surface p-1.5 ${
         keAtas ? 'slide-in-from-bottom-1' : 'slide-in-from-top-1'
+      } ${
+        buka
+          ? 'animate-in fade-in-0 duration-150'
+          : 'animate-out fade-out-0 pointer-events-none duration-150'
       } dark:border-slate-700 dark:bg-slate-800 dark:shadow-black/50`}
     >
       {options.length === 0 && (
@@ -298,7 +323,7 @@ export default function Pilih({
         aria-label={ariaLabel}
         onClick={() => {
           if (disabled) return;
-          if (buka) setBuka(false);
+          if (buka) tutupPanel();
           else bukaPanel();
         }}
         onKeyDown={onKeyDown}

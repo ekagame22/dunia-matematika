@@ -319,11 +319,19 @@ export default function CustomMateri({
                   sudah ditampilkan ProgresBaca di puncak layar (satu bilah
                   untuk seluruh halaman panjang — tidak ada lagi dobel) */}
             </button>
-            {tocOpen && (
-              <div className="anim-fade-in max-h-[62dvh] overflow-y-auto nice-scroll px-2 pb-2 md:px-4">
-                <MateriToc items={tocItems} activeId={activeId} onNavigate={() => setTocOpen(false)} variant="inline" />
+            {/* v7.3.0 — buka/tutup dianimasikan (collapse-grid) — dulu
+                daftar isi "mentunglepak"; draf tinggi tetap dibatasi
+                max-h agar panjang tetap menggulir di dalam */}
+            <div
+              className={`collapse-grid grid ${tocOpen ? 'opacity-100' : 'opacity-0'}`}
+              style={{ gridTemplateRows: tocOpen ? '1fr' : '0fr' }}
+            >
+              <div className="overflow-hidden">
+                <div className="max-h-[62dvh] overflow-y-auto nice-scroll px-2 pb-2 md:px-4">
+                  <MateriToc items={tocItems} activeId={activeId} onNavigate={() => setTocOpen(false)} variant="inline" />
+                </div>
               </div>
-            )}
+            </div>
           </div>
         )}
       </div>
@@ -372,8 +380,9 @@ export default function CustomMateri({
             kartu seksi: kepala · paragraf · rumus · contoh soal) */}
         {!error && !data && <SkeletonMateri />}
 
+        {/* v7.3.0 — entry halus saat materi dibuka (dulu langsung pop) */}
         {data && (
-          <div className="lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-6 xl:grid-cols-[260px_minmax(0,1fr)] 2xl:grid-cols-[280px_minmax(0,1fr)]">
+          <div className="anim-fade-up lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-6 xl:grid-cols-[260px_minmax(0,1fr)] 2xl:grid-cols-[280px_minmax(0,1fr)]">
             {/* ---- sidebar daftar sub-materi (desktop) ---- */}
             {tocItems.length > 0 && (
               <aside className="hidden lg:block">

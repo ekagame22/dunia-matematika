@@ -269,8 +269,15 @@ export default function Result({ res, onBackToMateri, onBackToKelas, onRetry }: 
               </span>
               <span className="text-xs font-semibold text-slate-400">{showReview ? 'Sembunyikan' : 'Lihat'}</span>
             </button>
-            {showReview && (
-              <ol className="anim-fade-in grid gap-2 border-t border-slate-200 p-2.5 dark:border-slate-800 md:p-3">
+            {/* v7.3.0 — buka/tutup dianimasikan (collapse-grid) + item
+                pembahasan muncul beruntun (anim-stagger) — dulu daftar
+                "mentunglepak" sekaligus */}
+            <div
+              className={`collapse-grid grid ${showReview ? 'opacity-100' : 'opacity-0'}`}
+              style={{ gridTemplateRows: showReview ? '1fr' : '0fr' }}
+            >
+              <div className="overflow-hidden">
+                <ol className="anim-stagger grid gap-2 border-t border-slate-200 p-2.5 dark:border-slate-800 md:p-3">
                 {res.questions.map((qq, i) => {
                   const rec = res.records[i];
                   const benar = rec?.outcome === 'correct';
@@ -323,13 +330,12 @@ export default function Result({ res, onBackToMateri, onBackToKelas, onRetry }: 
                     </li>
                   );
                 })}
-              </ol>
-            )}
-            {showReview && (
-              <p className="border-t border-slate-100 px-4 py-2.5 text-xs leading-relaxed text-slate-400 dark:border-slate-800 dark:text-slate-500">
-                Kunci jawaban untuk soal yang salah tidak ditampilkan — pelajari lagi materinya, lalu kerjakan ulang bila masih ada kesempatan.
-              </p>
-            )}
+                </ol>
+                <p className="border-t border-slate-100 px-4 py-2.5 text-xs leading-relaxed text-slate-400 dark:border-slate-800 dark:text-slate-500">
+                  Kunci jawaban untuk soal yang salah tidak ditampilkan — pelajari lagi materinya, lalu kerjakan ulang bila masih ada kesempatan.
+                </p>
+              </div>
+            </div>
           </section>
         )}
 

@@ -47,8 +47,10 @@ function DialogOverlay({
       className={cn(
         /* v6.0 — tirai navy + kabut tipis: konten di belakang dialog
            MELEMBUT (bukan sekadar digelapkan) — dialog terasa berada di
-           lapisan atas, dan teks di belakangnya tidak bersaing perhatian */
-        "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-[3px] data-[state=open]:duration-[280ms] data-[state=open]:ease-[cubic-bezier(0.16,1,0.3,1)] data-[state=closed]:duration-[180ms] data-[state=closed]:ease-[cubic-bezier(0.4,0,1,1)]",
+           lapisan atas, dan teks di belakangnya tidak bersaing perhatian.
+           v7.3.0 — durasi & easing dari token gerak (satu bahasa gerak
+           dengan CSS anim-*: --dur-in/out-apple + kurva apple). */
+        "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-[3px] data-[state=open]:duration-[var(--dur-in-apple)] data-[state=open]:ease-[var(--ease-out-apple)] data-[state=closed]:duration-[var(--dur-out-apple)] data-[state=closed]:ease-[var(--ease-in-apple)]",
         className
       )}
       {...props}
@@ -70,8 +72,10 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          /* v4.18 — dialog muncul FADE + ZOOM halus (tanpa slide dari bawah) */
-          "bg-card data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-2xl border shadow-2xl p-5 sm:p-6 data-[state=open]:duration-[240ms] data-[state=open]:ease-[cubic-bezier(0.16,1,0.3,1)] data-[state=closed]:duration-[170ms] data-[state=closed]:ease-[cubic-bezier(0.4,0,1,1)] sm:max-w-lg",
+          /* v4.18 — dialog muncul FADE + ZOOM halus (tanpa slide dari bawah).
+             v7.3.0 — 280/190ms dari token (dulu 240/170ms — tiga durasi
+             berbeda dalam satu komponen kini jadi SATU bahasa gerak). */
+          "bg-card data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-2xl border shadow-2xl p-5 sm:p-6 data-[state=open]:duration-[var(--dur-in-apple)] data-[state=open]:ease-[var(--ease-out-apple)] data-[state=closed]:duration-[var(--dur-out-apple)] data-[state=closed]:ease-[var(--ease-in-apple)] sm:max-w-lg",
           className
         )}
         {...props}

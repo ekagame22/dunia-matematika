@@ -260,7 +260,7 @@ export default function Home({
             <a
               href="#/analisa"
               {...niat('analisa')}
-              className="kartu-prisma group relative isolate flex items-center gap-3.5 overflow-hidden rounded-2xl bg-surface p-4 transition-all hover:-translate-y-0.5 hover:shadow-lg md:p-5 dark:bg-slate-900"
+              className="kartu-prisma group relative isolate flex items-center gap-3.5 overflow-hidden rounded-2xl bg-surface p-4 hover-lift md:p-5 dark:bg-slate-900"
             >
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white">
                 <ClipboardText className="h-6 w-6" weight="fill" aria-hidden />
@@ -281,7 +281,7 @@ export default function Home({
             <a
               href="#/panduan"
               {...niat('panduan')}
-              className="kartu-prisma group relative isolate flex items-center gap-3.5 overflow-hidden rounded-2xl bg-surface p-4 transition-all hover:-translate-y-0.5 hover:shadow-lg md:p-5 dark:bg-slate-900"
+              className="kartu-prisma group relative isolate flex items-center gap-3.5 overflow-hidden rounded-2xl bg-surface p-4 hover-lift md:p-5 dark:bg-slate-900"
             >
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-600 to-blue-600 text-white">
                 <BookMarked className="h-6 w-6" weight="fill" aria-hidden />

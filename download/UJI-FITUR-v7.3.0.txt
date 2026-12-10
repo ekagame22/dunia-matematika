@@ -1,0 +1,33 @@
+LAPORAN UJI v7.3.0 — 2026-12-10 (server produksi lokal, port 3000)
+====================================================================
+Upgrade menyeluruh desain & gerak: ganti tema halus (View Transition),
+dialog ter-token-kan, exit animation dropdown/toast, akordeon
+collapse-grid (Kelas/Hasil/TOC materi), fade pergantian soal kuis,
+skeleton 7 tab guru, entry animation seragam, hover seragam, higiene CSS.
+
+UJI FITUR (scripts/verifikasi/uji-v600-fitur.mjs) — 50/50 lulus
+  (dijalankan dua putaran: pra-bump & final; satu flake timing di
+   putaran pertama tidak reproducible — putaran berikut bersih)
+
+UJI PERILAKU (scripts/redesign-v700/uji-v7.mjs) — 27/27 lulus
+  - termasuk akordeon Cara Mengerjakan: tertutup <120px, terbuka
+    >200px dalam 400ms (animasi 260ms lolos).
+
+UJI ASAP/A11Y (scripts/redesign-v701/asap-701.mjs) — 26/26 lolos
+  - View Transition nav tetap: html.vt ada, startViewTransition ≥1,
+    scrollY=0 setelah nav & Back, reduced-motion tetap tanpa animasi.
+
+E2E ALUR KUIS (scripts/verifikasi/uji-alur-kuis-v710.mjs) — 12/12 lulus
+  - fade pergantian soal opacity-only tidak mengganggu klik opsi;
+    pembahasan stagger tetap terbaca (elemen ada sejak awal).
+
+AUDIT 56 LAYAR (scripts/verifikasi/audit-v600.mjs) — 56/56 bersih
+  - overflow 0 · kontras gagal 0 · kontrol tanpa nama 0 · console 0.
+
+HIGIENE:
+  - .anim-shake kini terdefinisi (dulu kelas dipakai tanpa definisi)
+  - .anim-bob (fantasi) & loader-circle-md dibuang
+  - InfoStrip rounded-2xl, hover beranda → .hover-lift
+  - tsc 0 · eslint 0
+
+KESIMPULAN: v7.3.0 lulus semua uji — siap deploy.

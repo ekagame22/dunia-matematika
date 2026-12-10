@@ -222,27 +222,34 @@ function CaraMengerjakan({
           aria-hidden
         />
       </button>
-      {open && (
-        <div className="grid grid-cols-1 gap-2 px-3 pb-3 sm:grid-cols-2">
-          {items.map((it) => (
-            <div
-              key={it.title}
-              className="anim-fade-up flex items-start gap-2.5 rounded-xl border border-sky-200/70 bg-surface p-2.5 dark:border-sky-800/70 dark:bg-slate-900"
-            >
-              <span
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300"
-                aria-hidden
+      {/* v7.3.0 — buka/tutup dianimasikan (collapse-grid: tinggi grid
+          0fr→1fr 260ms kurva apple) — dulu isi "mentunglepak" saat klik */}
+      <div
+        className={`collapse-grid grid ${open ? 'opacity-100' : 'opacity-0'}`}
+        style={{ gridTemplateRows: open ? '1fr' : '0fr' }}
+      >
+        <div className="overflow-hidden">
+          <div className="grid grid-cols-1 gap-2 px-3 pb-3 sm:grid-cols-2">
+            {items.map((it) => (
+              <div
+                key={it.title}
+                className="flex items-start gap-2.5 rounded-xl border border-sky-200/70 bg-surface p-2.5 dark:border-sky-800/70 dark:bg-slate-900"
               >
-                <it.icon className="h-4.5 w-4.5" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-xs font-semibold text-slate-800 dark:text-slate-100">{it.title}</p>
-                <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{it.desc}</p>
+                <span
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300"
+                  aria-hidden
+                >
+                  <it.icon className="h-4.5 w-4.5" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-slate-800 dark:text-slate-100">{it.title}</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{it.desc}</p>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      )}
+      </div>
     </section>
   );
 }

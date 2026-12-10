@@ -853,6 +853,9 @@ html.vt .anim-screen {
 .anim-drop-in {
   animation: lb-drop 180ms var(--ease-out-apple) both;
 }
+.anim-shake {
+  animation: lb-shake 420ms var(--ease-apple) both;
+}
 
 /* ---------- 10. (v4.12) VARIASI DURASI FLOAT DIHAPUS ----------
    Bersama simbol melayang, kelas .anim-float-d8/d10/d12 juga
@@ -1287,7 +1290,6 @@ button.no-press:not(:disabled):active {
   .anim-tab-in,
   .anim-pulse-soft,
   .anim-blink,
-  .anim-bob,
   .anim-fade-up,
   .anim-stagger > *,
   .anim-screen,

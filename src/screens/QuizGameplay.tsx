@@ -380,7 +380,7 @@ export default function QuizGameplay({
             atas + bilah aksi sticky di bawah (jangkauan jempol). */}
       <main
         ref={mainRef}
-        className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col gap-2 overflow-y-auto p-2 md:max-w-4xl md:gap-3 md:p-4 lg:max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px]"
+        className="anim-fade-up mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col gap-2 overflow-y-auto p-2 md:max-w-4xl md:gap-3 md:p-4 lg:max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px]"
       >
         {/* MODE GURU: banner pratinjau — soal & kunci terlihat, hasil tidak dikirim */}
         {previewMode && (
@@ -424,19 +424,24 @@ export default function QuizGameplay({
                 versi SIDEBAR kanan yang tampil. */}
             <QuestionNav className="lg:hidden" variant="scroll" total={questions.length} current={qi} answers={answers} enabled onJump={(i) => jumpTo(i)} />
 
-            <QuizQuestionCard q={q} no={qi + 1} total={questions.length} cfg={cardCfg} answered={answers[qi] !== null} />
+            {/* v7.3.0 — pergantian soal dianimasikan halus (key={qi} +
+                fade 140ms opacity-only: tidak menghalangi klik opsi) —
+                dulu teks soal & opsi "mentunglepak" tiap pindah nomor */}
+            <div key={qi} className="anim-fade-in flex flex-col gap-2 md:gap-3">
+              <QuizQuestionCard q={q} no={qi + 1} total={questions.length} cfg={cardCfg} answered={answers[qi] !== null} />
 
-            {/* opsi: pilihan siswa ditandai biru (bisa diubah kapan
-                pun — v7.1.0); tidak ada warna benar/salah saat ujian */}
-            <QuizOptionGrid
-              options={q.options}
-              optionImages={q.optionImages}
-              chosenIndex={chosenIndex}
-              answerIndex={q.answerIndex}
-              locked={false}
-              preview={previewMode}
-              onChoose={handleChoose}
-            />
+              {/* opsi: pilihan siswa ditandai biru (bisa diubah kapan
+                  pun — v7.1.0); tidak ada warna benar/salah saat ujian */}
+              <QuizOptionGrid
+                options={q.options}
+                optionImages={q.optionImages}
+                chosenIndex={chosenIndex}
+                answerIndex={q.answerIndex}
+                locked={false}
+                preview={previewMode}
+                onChoose={handleChoose}
+              />
+            </div>
 
             {/* semua soal terjawab → ajakan kirim jawaban (ponsel & tablet;
                 di layar lebar versi sidebar kanan yang tampil) */}

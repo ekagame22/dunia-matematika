@@ -25,6 +25,7 @@
 // ============================================================
 
 import { lazy, startTransition, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, ViewTransition } from 'react';
+import { flushSync } from 'react-dom';
 import { AlertCircle, ArrowsClockwise, X } from '@/lib/icons';
 import { APP_VERSION } from '@/lib/versi-app';
 import { Button } from '@/components/ui/button';
@@ -579,13 +580,27 @@ export default function Game() {
 
   const toggleTheme = useCallback(() => {
     const next = !document.documentElement.classList.contains('dark');
-    document.documentElement.classList.toggle('dark', next);
-    try {
-      localStorage.setItem(THEME_KEY, next ? 'dark' : 'light');
-    } catch {
-      // penyimpanan tidak tersedia — cukup ubah tampilan sesi ini
+    const terapkan = () => {
+      document.documentElement.classList.toggle('dark', next);
+      try {
+        localStorage.setItem(THEME_KEY, next ? 'dark' : 'light');
+      } catch {
+        // penyimpanan tidak tersedia — cukup ubah tampilan sesi ini
+      }
+      setDark(next);
+    };
+    // v7.3.0 — ganti tema dianimasikan: cross-fade View Transition yang
+    // sama dengan navigasi antarlayar (200ms ease-out-apple) — dulu warna
+    // seluruh halaman "mentunglepak" dalam satu frame (terasa kaku).
+    // prefers-reduced-motion: ganti langsung tanpa animasi, seperti nav.
+    if (
+      typeof document.startViewTransition === 'function' &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      document.startViewTransition(() => flushSync(terapkan));
+    } else {
+      terapkan();
     }
-    setDark(next);
   }, []);
 
   // ---------- Navigasi kelas ----------

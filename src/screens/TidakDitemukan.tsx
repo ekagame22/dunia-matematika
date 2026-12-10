@@ -47,7 +47,7 @@ export default function TidakDitemukan({
         </button>
       </header>
 
-      <div className="flex-1">
+      <div className="anim-fade-up flex-1">
         <HalamanStatus
           kode="404"
           judul="Halaman tidak ditemukan"

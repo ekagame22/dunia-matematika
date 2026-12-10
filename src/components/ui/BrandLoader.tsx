@@ -27,7 +27,7 @@ const SIZE = {
     row: false,
   },
   md: {
-    circle: 'h-10 w-10 loader-circle-md',
+    circle: 'h-10 w-10',
     pad: 'gap-3 py-14',
     title: 'text-xs tracking-[0.12em]',
     label: 'text-xs',
