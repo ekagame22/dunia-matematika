@@ -66,7 +66,7 @@
 //   semua ikon besar sudah dikompresi (86% lebih kecil).
 // ============================================================
 
-const VERSI = 'v7.3.0';
+const VERSI = 'v7.4.0';
 const CACHE_HALAMAN = `dm-halaman-${VERSI}`;
 const CACHE_STATIS = `dm-statis-${VERSI}`;
 

@@ -318,6 +318,16 @@ function ringkasanOf(sections: MateriSection[]): string {
   return clean.length > 160 ? `${clean.slice(0, 157)}…` : clean;
 }
 
+/** v7.4 — ringkasan DARI htmlFull dipangkas ke 1–2 baris pratinjau.
+ *  Dulu teks PENUH materi diteruskan apa adanya: baris materi beranda
+ *  (dengan line-clamp) tetap tampak benar, tetapi seluruh isi materi
+ *  ikut terbawa di DOM & payload daftar — pemborosan besar untuk
+ *  puluhan materi. Satu batas 160 karakter, sama dengan ringkasanOf. */
+function ringkasanFullOf(htmlFull: string): string {
+  const clean = htmlToPlainText(htmlFull).replace(/\s+/g, ' ').trim();
+  return clean.length > 160 ? `${clean.slice(0, 157)}…` : clean;
+}
+
 export async function getBerandaMateri(): Promise<MateriBerandaItem[]> {
   try {
     // mode LOKAL (rules belum terpasang / offline): materi seed tetap tampil
@@ -337,7 +347,7 @@ export async function getBerandaMateri(): Promise<MateriBerandaItem[]> {
           target: `custom:${row.id}`,
           kelas: toKelas(row.kelas),
           title: row.title,
-          ringkasan: htmlFull.length > 0 ? htmlToPlainText(htmlFull) : ringkasanOf(sections),
+          ringkasan: htmlFull.length > 0 ? ringkasanFullOf(htmlFull) : ringkasanOf(sections),
           sectionCount: sections.length,
           createdAt: row.createdAt.toISOString(),
         });
@@ -361,7 +371,7 @@ export async function getBerandaMateri(): Promise<MateriBerandaItem[]> {
         target: `custom:${row.id}`,
         kelas: toKelas(row.kelas),
         title: row.title,
-        ringkasan: htmlFull.length > 0 ? htmlToPlainText(htmlFull) : ringkasanOf(sections),
+        ringkasan: htmlFull.length > 0 ? ringkasanFullOf(htmlFull) : ringkasanOf(sections),
         sectionCount: sections.length,
         createdAt: row.createdAt.toISOString(),
       });

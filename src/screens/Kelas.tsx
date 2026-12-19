@@ -569,7 +569,7 @@ export default function Kelas({
                   <BookOpenText className="h-6 w-6" aria-hidden />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block line-clamp-2 leading-snug text-sm font-semibold text-slate-900 md:text-base dark:text-slate-100">
+                  <span className="line-clamp-2 leading-snug text-sm font-semibold text-slate-900 md:text-base dark:text-slate-100">
                     {m.title}
                   </span>
                 </span>
@@ -732,7 +732,7 @@ export default function Kelas({
                           </span>
                           <LatihanBadges l={l} nowMs={nowMs} />
                         </span>
-                        <span className="mt-0.5 block line-clamp-2 leading-snug text-sm font-semibold text-slate-900 md:text-base dark:text-slate-100">
+                        <span className="mt-0.5 line-clamp-2 leading-snug text-sm font-semibold text-slate-900 md:text-base dark:text-slate-100">
                           {group.target === 'umum' ? l.title : paketTitleInMateri(l.title, group.label)}
                         </span>
                         <span
@@ -915,7 +915,7 @@ export default function Kelas({
                           </span>
                           <LatihanBadges l={l} nowMs={nowMs} />
                         </span>
-                        <span className="mt-0.5 block line-clamp-2 leading-snug text-sm font-semibold text-slate-900 md:text-base dark:text-slate-100">
+                        <span className="mt-0.5 line-clamp-2 leading-snug text-sm font-semibold text-slate-900 md:text-base dark:text-slate-100">
                           {group.target === 'umum' ? l.title : paketTitleInMateri(l.title, group.label)}
                         </span>
                         <span
