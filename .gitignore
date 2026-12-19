@@ -88,3 +88,6 @@ server.log
 
 # v7.0.3: artefak deploy besar — tidak di-upload ke GitHub
 download/dunia-matematika-stage.tgz
+
+# Local Netlify folder
+.netlify

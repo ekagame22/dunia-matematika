@@ -1,6 +1,26 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* v7.1 — SUMBER PEMINDAIAN TAILWIND DIBERASIKAN.
+   Tanpa daftar ini Tailwind memindai SEMUA berkas repo yang tidak
+   di-gitignore — termasuk worklog.md (±586 KB catatan perubahan).
+   Komentar di dalamnya memuat string kelas semu seperti
+   duration-[var(--dur-in/out-apple)]: karakter "/" dalam nilai
+   arbitrary membuat parser CSS gagal → SELURUH stylesheet gagal
+   terkompilasi (halaman 500). Berkas di bawah bukan bagian dari
+   aplikasi, jadi dikecualikan dari pemindaian — CSS kembali valid
+   dan build jauh lebih cepat. */
+@source not "../../worklog.md";
+@source not "../../docs";
+@source not "../../archive";
+@source not "../../download";
+@source not "../../upload";
+@source not "../../scripts";
+@source not "../../mini-services";
+@source not "../../.zscripts";
+@source not "../../firebase.json";
+@source not "../../firestore.rules";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -219,6 +239,7 @@
 }
 
 :root {
+  color-scheme: light;
   --radius: 0.75rem;
   /* v4.16 — rantai font display: judul memakai Plus Jakarta Sans,
      jatuh ke Inter bila var environment belum terpasang. */
@@ -295,6 +316,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   /* v6.0 mode gelap "Sapphire Night": navy berlapis (bukan abu-abu/
      hitam) — latar #0A111F, kartu #121C2E, garis tepi biru-baja.
      Biru sapphire hanya aksen; teks netral terang. */
@@ -354,6 +376,12 @@
   * {
     @apply border-border outline-ring/50;
   }
+  /* v7.3.1 — kontrol bawaan browser (checkbox, radio, progress, tanggal,
+     autocomplete dsb.) ikut warna brand & tema aktif — detail kecil yang
+     membuat seluruh UI terasa satu keluarga. */
+  :root {
+    accent-color: var(--primary);
+  }
   body {
     @apply bg-background text-foreground antialiased;
     overscroll-behavior-y: none;
@@ -369,11 +397,26 @@
     -moz-osx-font-smoothing: grayscale;
     font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
     /* gradiasi sangat ringan: putih → biru es — halus & segar,
-       tidak mengganggu kartu putih di atasnya */
-    background-image: linear-gradient(180deg, #fbfdff 0%, #f4f8fd 55%, #eff4fc 100%);
-    background-attachment: fixed;
+       tidak mengganggu kartu putih di atasnya.
+       v7.3.1 — LANCAR SAAT MENGGEULIR: gradien dipindah ke
+       body::before yang position:fixed — dulu background-attachment:
+       fixed memaksa seluruh latar DIREPAINT ulang di setiap frame
+       gulir (jank di ponsel); lapisan fixed dikompositkan GPU SEKALI
+       saja lalu di-cache, menggulir kini nol biaya. Tampilan identik:
+       gradien tetap memenuhi layar walau halaman digulir jauh. */
+    isolation: isolate;
   }
-  .dark body {
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: #f5f8fd;
+    background-image: linear-gradient(180deg, #fbfdff 0%, #f4f8fd 55%, #eff4fc 100%);
+  }
+  .dark body::before {
+    background-color: #0a111f;
     background-image: linear-gradient(180deg, #0c1424 0%, #0a111f 55%, #080d18 100%);
   }
   /* SMOOTH SCROLL seluruh situs (v3.0): tautan daftar sub-materi,
@@ -1195,6 +1238,44 @@ html.vt .anim-screen {
   background: #3f5273;
 }
 
+/* v7.3.1 — SCROLLBAR HALAMAN IKUT TEMA (sentuhan modern):
+   seluruh halaman memakai scrollbar tipis satu warna brand —
+   bukan scrollbar abu-abu bawaan OS yang tebal & mencolok di
+   desktop. Firefox lewat scrollbar-width/color; Chromium lewat
+   ::-webkit-scrollbar. Gulir sentuh (HP) tidak pernah menampilkan
+   scrollbar — aman di semua perangkat. */
+@layer base {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #aec3dd transparent;
+  }
+  html.dark {
+    scrollbar-color: #3a4a66 transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #b9cbe3;
+    background-clip: padding-box;
+    border: 3px solid transparent;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #9db4d2;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background-color: #3f5273;
+  }
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background-color: #55688a;
+  }
+}
+
 /* ============================================================
    v4.16 — KONTAINER KANONIK `.wrap-app`
    SATU pola pembungkus konten untuk seluruh layar (beranda, kelas,
@@ -1247,7 +1328,11 @@ button.no-press:not(:disabled):active {
 
 /* kartu: hover terangkat halus + kedalaman lembut (v4.16):
    naik 2px, bayangan navy tipis menyertai — kartu terasa "terangkat
-   dari kertas" tanpa norak; tepian membiru tetap penanda utama */
+   dari kertas" tanpa norak; tepian membiru tetap penanda utama.
+   v7.3.1 — kedalaman dua lapis + pendar biru samar: bayangan lg
+   (lembut & luas) di atas garis tepi yang menghangat — kartu yang
+   di-hover tampak melayang lebih dekat ke mata, bahasa visual
+   produk-modern tanpa kehilangan tenangnya. */
 .hover-lift {
   transition:
     transform 240ms var(--ease-apple),
@@ -1256,7 +1341,9 @@ button.no-press:not(:disabled):active {
 }
 .hover-lift:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  box-shadow:
+    var(--shadow-lg),
+    0 0 0 1px rgb(33 150 243 / 0.14);
 }
 
 /* chip kecil: hover hanya warna */
