@@ -45,6 +45,24 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    versi: '7.4.0',
+    tanggal: '2026-12-19',
+    judul: 'Identitas huruf baru & beranda yang lebih hidup: font display Bricolage + aksen tulisan tangan Caveat, pita ringkasan dinamis, dan alur belajar 3 langkah',
+    fitur: [
+      "FONT DISPLAY BARU — BRICOLAGE GROTESQUE: seluruh judul (h1–h4), nama brand di navbar & footer, dan angka statistik kini memakai grotesque berkarakter — judul terasa 'diseusun', bukan sekadar dibold. Beranda juga memakai kombinasi CAVEAT (tulisan tangan) pada subjudul — hangat seperti catatan guru di papan tulis.",
+      "PITA RINGKASAN DINAMIS: pil statistik beranda kini menampilkan ANGKA NYATA (total materi terbit + sebaran per kelas) dari data yang sama dengan kartu belajar — satu pemuatan, tanpa klaim statis.",
+      "SEKSI ALUR BELAJAR: tiga kartu editorial bernomor (baca materi → kerjakan latihan → nilai & analisa otomatis) yang menjelaskan cara kerja platform dalam sekali lirik.",
+      "STRIP SAPAAN PANEL GURU: sapaan hangat + tanggal hari ini (id-ID) di atas konten tab — panel terasa dipersonalisasi, dihitung sekali per sesi agar tidak berkedip saat pindah tab.",
+    ],
+    perbaikan: [
+      "BARIS MATERI LEBIH KAYA: tiap baris di kartu belajar kini menampilkan ringkasan 1 baris dari isi materi — dipangkas 160 karakter (dulu teks PENUH materi ikut terbawa di payload daftar).",
+      "GEULIR LANCAR: gradien latar dipindah ke lapisan tetap (fixed) yang dikompositkan GPU sekali — dulu seluruh latar direpaint tiap frame gulir (jank di ponsel).",
+      "BUILD PULIH: CSS kembali valid — sumber pemindaian Tailwind diberasikan (worklog & dokumen tak lagi dianggap kelas); checkbox/radio/kalender bawaan browser ikut warna brand (accent-color).",
+      "BATAS BARIS MATERI DIBENARKEN: kelas display:block yang menimpa line-clamp-2 dibuang — teks judul panjang kini benar-benar terpotong 2 baris (beranda & kelas).",
+    ],
+    dihapus: [],
+  },
+  {
     versi: '7.3.0',
     tanggal: '2026-12-10',
     judul: 'Sentuhan halus menyeluruh: ganti tema, dialog, dropdown, toast, akordeon & pergantian soal kini bergerak mulus — satu bahasa gerak untuk seluruh situs',
@@ -77,28 +95,6 @@ export const CHANGELOG: ChangelogEntry[] = [
       "Tombol diseragamkan: varian resmi (destructive/outline/ghost) dan tinggi seragam di dialog CloudStatus, pratinjau PDF, dan aksi layar hasil.",
     ],
     dihapus: [],
-  },
-  {
-    versi: '7.1.0',
-    tanggal: '2026-12-09',
-    judul: 'Ujian sungguhan: jawab bebas dulu, nilai & pembahasan baru muncul setelah dikirim',
-    fitur: [
-      "ALUR UJIAN BARU: siswa menjawab semua soal secara bebas — boleh loncat antar nomor dan MENGUBAH jawaban — lalu menekan Kirim Jawaban satu kali (dengan konfirmasi). Nilai dan pembahasan langsung muncul di layar hasil.",
-      "PEMBAHASAN TANPA BOCOR: jawaban yang salah hanya ditandai 'Salah' — jawaban yang benar TIDAK ditampilkan. Siswa terdorong mempelajari ulang, bukan menyalin kunci.",
-      "PANEL GURU RAPI: tombol 'Latihan Baru' & 'Ulangan Baru' digabung jadi SATU tombol 'Latihan / Ulangan Baru' — jenisnya dipilih di dalam formulir (fungsi ganda disatukan).",
-      "STATUS FIRESTORE REALTIME: ikon di navbar guru berkedip HIJAU saat terhubung dan MERAH saat putus — diperbarui tiap 30 detik serta saat jendela fokus / jaringan pulih.",
-      "GENERATE AI LEBIH PINTAR: soal kini selaras dengan MATERI ACUAN (sub-materi + rumus kunci materi tujuan dikirim ke AI), sebaran merata ke seluruh sub-topik, pengecoh wajib dari miskonsepsi bernama, dan opsi 'semua jawaban benar' dilarang.",
-      "LOGIN GURU LEBIH MENARIK: geometri prisma sapphire-emas + jaring heksagon pendidik, tata letak lebih segar, teks lebih ringkas.",
-    ],
-    perbaikan: [
-      "KEAMANAN DIPERKUAT: Content-Security-Policy (skrip/gambar/koneksi dibatasi ke origin aplikasi + YouTube untuk video materi), HSTS, Cross-Origin-Resource-Policy, pembatasan laju 12 generate/10 menit per IP, dan batas ukuran body API.",
-      "Progres membaca DOBEL di halaman materi disatukan — kini hanya satu bilah di puncak layar (bilah lokal di kartu daftar isi dihapus).",
-      "Teks di layar kuis, hasil, dan login diperingkas agar lebih cepat dibaca.",
-      "Data nilai yang dikirim ke guru tetap lengkap (jawaban per soal + kunci untuk arsip) — pembatasan hanya di tampilan siswa.",
-    ],
-    dihapus: [
-      "Umpan balik benar/salah instan per soal saat pengerjaan (diganti alur kirim sekali di akhir).",
-    ],
   },
 ];
 

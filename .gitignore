@@ -91,3 +91,6 @@ download/dunia-matematika-stage.tgz
 
 # Local Netlify folder
 .netlify
+
+# keamanan: rahasia tidak pernah di-upload
+.env

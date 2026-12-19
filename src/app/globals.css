@@ -28,9 +28,12 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  /* v4.16 — font DISPLAY (judul & angka): Plus Jakarta Sans.
+  /* v7.3.0 — font DISPLAY (judul & angka): Bricolage Grotesque.
      Memunculkan utilitas `font-display` di seluruh aplikasi. */
-  --font-display: var(--font-jakarta);
+  --font-display: var(--font-bricolage);
+  /* v7.3.0 — font aksen TULISAN TANGAN: Caveat.
+     Memunculkan utilitas `font-tulis` (subjudul beranda & sorotan). */
+  --font-tulis: var(--font-caveat);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -205,7 +208,7 @@
   --color-cream: #e3f2fd;
 
   /* bobot huruf tertinggi = 800 (font-black jatuh ke 800, bukan 900):
-     Plus Jakarta Sans hanya dibuat sampai 800 — 900 berarti huruf
+     Bricolage Grotesque hanya dibuat sampai 800 — 900 berarti huruf
      "dipaksa tebal" (faux bold) yang menghabisi celah huruf */
   --font-weight-black: 800;
 
@@ -241,9 +244,12 @@
 :root {
   color-scheme: light;
   --radius: 0.75rem;
-  /* v4.16 — rantai font display: judul memakai Plus Jakarta Sans,
+  /* v7.3.0 — rantai font display: judul memakai Bricolage Grotesque,
      jatuh ke Inter bila var environment belum terpasang. */
-  --font-display: var(--font-jakarta), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  /* v7.3.0 — rantai font tulisan tangan: jatuh ke cursive bila
+     var environment belum terpasang. */
+  --font-tulis: var(--font-caveat), ui-rounded, cursive;
   /* ============================================================
      SISTEM GERAK "SELEVEL APPLE" (v2.9)
      Dua kurva khas iOS dipakai konsisten di seluruh situs:
@@ -441,9 +447,9 @@
   .dark ::selection {
     background: rgba(100, 181, 246, 0.3);
   }
-  /* v4.16 — TIPOGRAFI DISPLAY: seluruh judul memakai Plus Jakarta
-     Sans (identitas premium) + tracking rapat & tinggi baris rapat —
-     hierarki judul↔isi terasa tegas, presisi, berkarakter.
+  /* v7.3.0 — TIPOGRAFI DISPLAY: seluruh judul memakai Bricolage
+     Grotesque (identitas berkarakter) + tracking rapat & tinggi baris
+     rapat — hierarki judul↔isi terasa tegas, presisi, berkarakter.
      v6.0 — tracking −2% & tinggi baris 1,15: judul besar terlihat
      lebih padat dan yakin (judul multi-baris tetap lega karena
      text-wrap: balance). */

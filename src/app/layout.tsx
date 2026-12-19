@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Caveat,
+  Inter,
+  Geist_Mono,
+} from "next/font/google";
 import "./globals.css";
 
 // Inter: dirancang khusus untuk LAYAR — tinggi x lebih besar, bentuk
@@ -11,15 +16,26 @@ const interSans = Inter({
   display: "swap",
 });
 
-// v4.16 — PLUS JAKARTA SANS: font DISPLAY (judul & angka statistik).
-// Karya desainer Indonesia (tokotype, untuk identitas Jakarta) —
-// geometris-humanis, sedikit lebih lebar & berkarakter daripada Inter:
-// judul terasa "didesain", bukan sekadar bawaan sistem. Padanan
-// identitas yang kuat untuk platform pendidikan Indonesia.
-const jakartaDisplay = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+// v7.3.0 — BRICOLAGE GROTESQUE: font DISPLAY (judul, angka statistik,
+// nama brand). Grotesque berkarakter tinggi — lekukan huruf unik
+// (asal "bricolage": dirakit dari aneka bentuk), sedikit menyempit di
+// bobot tebal → judul besar terasa DISEUSUN, bukan sekadar dibold.
+// Karakter kuat yang tetap terbaca jernih — pas untuk identitas
+// platform pendidikan yang ingin tampil muda & percaya diri.
+const bricolageDisplay = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["600", "700", "800"],
+  display: "swap",
+});
+
+// v7.3.0 — CAVEAT: font aksen TULISAN TANGAN (subjudul beranda &
+// sorotan kecil). Kontras personal di samping display yang tegas —
+// memberi kesan "catatan guru di papan tulis" yang hangat & ramah.
+const caveatTulis = Caveat({
+  variable: "--font-caveat",
+  subsets: ["latin"],
+  weight: ["600", "700"],
   display: "swap",
 });
 
@@ -155,7 +171,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com" />
       </head>
       <body
-        className={`${interSans.variable} ${jakartaDisplay.variable} ${geistMono.variable} font-sans antialiased bg-page text-foreground dark:bg-slate-950`}
+        className={`${interSans.variable} ${bricolageDisplay.variable} ${caveatTulis.variable} ${geistMono.variable} font-sans antialiased bg-page text-foreground dark:bg-slate-950`}
       >
         {children}
       </body>

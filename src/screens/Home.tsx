@@ -202,10 +202,12 @@ export default function Home({
                   </svg>
                 </span>
               </h1>
-              {/* v3.13 — subjudul & paragraf hero lebih besar dan lebih
-                  gelap: baris pertama yang dibaca pengunjung kini jelas
-                  & tegas, bukan pudar di latar terang */}
-              <p className="anim-blur-in anim-d2 mx-auto mt-4 max-w-lg text-lg font-bold text-slate-700 md:text-xl xl:mx-0 dark:text-slate-200">
+              {/* v7.3.0 — GABUNGAN FONT BERANDA: subjudul memakai Caveat
+                  (tulisan tangan) — kontras personal & hangat di samping
+                  judul Bricolage yang tegas, seperti catatan guru di
+                  papan tulis. Ukuran dinaikkan karena x-height Caveat
+                  kecil (24–30px agar tetap terbaca sekali lirik). */}
+              <p className="font-tulis anim-blur-in anim-d2 mx-auto mt-4 max-w-lg text-[1.65rem] font-bold leading-none text-emerald-800 md:text-[1.9rem] xl:mx-0 dark:text-emerald-300">
                 Belajar matematika SMP · Kelas 7–9
               </p>
               <p className="anim-blur-in anim-d2 mx-auto mt-2.5 max-w-lg text-15 leading-relaxed text-slate-600 md:text-base xl:mx-0 dark:text-slate-300">
@@ -319,7 +321,7 @@ export default function Home({
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-2">
-                  <span className="text-15 font-bold text-slate-900 dark:text-slate-100">Analisa Butir Soal</span>
+                  <span className="text-15 font-display font-bold text-slate-900 dark:text-slate-100">Analisa Butir Soal</span>
                   <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
                     Untuk Guru
                   </span>
@@ -340,7 +342,7 @@ export default function Home({
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-2">
-                  <span className="text-15 font-bold text-slate-900 dark:text-slate-100">Panduan Belajar</span>
+                  <span className="text-15 font-display font-bold text-slate-900 dark:text-slate-100">Panduan Belajar</span>
                   <span className="rounded-full bg-sky-100 px-2 py-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-sky-700 dark:bg-sky-950/70 dark:text-sky-300">
                     Untuk Semua
                   </span>
@@ -394,7 +396,7 @@ function SiteNavbar({
             height={36}
             className="h-9 w-9 shrink-0 rounded-xl"
           />
-          <span className="hidden min-w-0 truncate text-sm font-semibold tracking-tight text-slate-900 sm:block dark:text-slate-50">
+          <span className="font-display hidden min-w-0 truncate text-sm font-bold tracking-tight text-slate-900 sm:block dark:text-slate-50">
             DUNIA <span className="text-emerald-700 dark:text-emerald-400">MATEMATIKA</span>
           </span>
         </a>

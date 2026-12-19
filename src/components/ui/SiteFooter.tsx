@@ -20,7 +20,9 @@ export default function SiteFooter() {
       <div className="garis-prisma" aria-hidden />
       <div className="border-t border-slate-200/80 dark:border-slate-800">
         <div className="wrap-app flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pt-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
-          <p className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400">
+          {/* v7.3.0 — nama brand memakai font display (Bricolage) —
+              satu identitas dengan navbar & judul beranda */}
+          <p className="font-display text-xs font-bold tracking-wide text-slate-500 dark:text-slate-400">
             DUNIA <span className="text-emerald-700 dark:text-emerald-400">MATEMATIKA</span>
           </p>
           <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">

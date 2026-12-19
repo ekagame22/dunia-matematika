@@ -2760,7 +2760,7 @@ Work Log:
 - AUDIT MENYELURUH (agent eksplorasi 8 area + ukuran bundle): token easing sudah disiplin (2 kurva Apple), View Transitions sudah dipakai untuk navigasi, reduced-motion lengkap, fonts next/font optimal, tanpa dependensi animasi berat. Kaku tersisa: ganti tema snap, akordeon conditional-render, dropdown/toast hilang mendadak, soal kuis hard-swap, tab guru spinner, 3 layar tanpa entry anim. Bundle sehat (static 3,6MB, chunk terbesar 580K) — tanpa pekerjaan performa besar tersisa.
 - CAKUPAN v7.3.0 (dari top-10 audit; scroll-restoration DIBUANG — konflik asersi uji): (1) tema VT, (2) dialog token, (3) exit Pilih/Toast, (4) akordeon collapse-grid, (5) fade soal kuis, (6) skeleton tab guru, (7) entry anim layar telanjang + stagger pembahasan, (8) hover seragam, (9) higiene CSS.
 - GANTI TEMA: toggleTheme kini document.startViewTransition + flushSync (cross-fade 200ms, guard prefers-reduced-motion) — dulu snap satu frame.
-- DIALOG: overlay & content kini duration-[var(--dur-in/out-apple)] + ease var — 240/170/280/180 campur jadi SATU 280/190.
+- DIALOG: overlay & content kini memakai durasi dari var token gerak (280 in / 190 out, lihat --dur-in-apple & --dur-out-apple di globals.css) + ease var — 240/170/280/180 campur jadi SATU 280/190. [v7.3.0 catatan: jangan tulis nama kelas literal berformat kurung siku di dokumen ini — scanner Tailwind memindai semua file teks dan bisa menghasilkan CSS invalid.]
 - PILIH: state menutup + tutupPanel() (semua jalur penutupan lewat sini, useCallback) — panel memudar 150ms baru lepas dari DOM; buka-ulang cepat membatalkan timer keluar. [BUG ditemukan & diperbaiki saat implementasi: replace massal setBuka(false) sempat membuat tutupPanel memanggil dirinya (rekursi) — ketahuan lewat review langsung, diperbaiki sebelum build.]
 - TOAST: set keluar + fade-out/zoom-out 150ms sebelum lepas DOM; auto-close lewat jalur sama; timer cleanup di unmount.
 - AKORDEON: CaraMengerjakan (Kelas), pembahasan (Result, + anim-stagger per item, catatan kunci ikut dalam wrapper), daftar isi materi (CustomMateri) — pola collapse-grid 0fr→1fr 260ms yang sudah dipakai Panduan. anim-fade-up pada item dalam dihapus (dobel animasi).
@@ -2772,6 +2772,16 @@ Work Log:
 - VERSI 7.3.0: 5 sumber sinkron (cek-versi OK) + CHANGELOG (7.3.0 masuk; 7.0.3/7.0.2/7.0.1 keluar — tetap 3 entri).
 - UJI: tsc 0 · eslint 0 · build sukses · fitur 50/50 · perilaku v7 27/27 · asap 26/26 · E2E alur kuis 12/12 · audit 56 layar bermasalah 0 (dua putaran: pra-bump & final).
 - firestore.rules, fungsi, API, routing, skema data — tak tersentuh.
+- FONT v7.3.0 (permintaan pengguna: "font menarik atau gabungan di beranda"): display ganti Plus Jakarta Sans → BRICOLAGE GROTESQUE (600/700/800, var --font-bricolage — seluruh h1–h4 & .font-display ikut otomatis lewat rantai --font-display); aksen baru CAVEAT (600/700, var --font-caveat, utilitas font-tulis) untuk subjudul beranda "Belajar matematika SMP · Kelas 7–9" (emerald, 26–30px — x-height Caveat kecil); brand navbar/footer + judul kartu pintasan beranda kini font-display. Inter & Geist Mono tetap (body/mono).
+- FIX SCANNER TAILWIND: worklog.md menulis literal "duration-[var(--dur-in/out-apple)]" → scanner v4 memindai SEMUA file teks, menganggapnya kelas nyata, menghasilkan CSS invalid (PostCSS "Unexpected token Delim('/')", dev 500 — di build produksi hanya warning + rule rusak ikut ter-emit). Worklog ditulis ulang jadi prosa + @source not "../../worklog.md" & "../../.zscripts" di globals.css (dokumen tak boleh jadi sumber kelas). Bundle produksi diverifikasi bersih.
+- UJI FONT: tsc 0 · eslint 0 · build sukses · tangkapan layar beranda desktop+gelap+mobile (Bricolage & Caveat render benar, tidak ada overflow) · CSS produksi bersih dari rule invalid.
 
 Stage Summary:
 - v7.3.0: gerak halus menyeluruh (tema/dialog/dropdown/toast/akordeon/soal), tab guru ber-skeleton, entry anim seragam, hover & CSS higiene; seluruh uji hijau.
+
+## v7.4.0 — Integrasi paralel + sinkronisasi GitHub (2026-12-19)
+- SUMBER: GitHub main maju sendiri lewat PR #1 (agent-and-design-polish) & PR #2 (agent-panel-greeting-strip) — fitur beranda (pita ringkasan dinamis, alur belajar 3 langkah, ringkasan 1 baris per materi), strip sapaan panel guru, fix performa (gradien fixed-layer, ringkasanFullOf 160 karakter), fix line-clamp vs display:block, @source not lengkap 9 sumber, color-scheme + accent-color.
+- INTEGRASI: merge publikasi-font (upgrade font Bricolage+Pembalik... lihat entri v7.3.0 font di atas) ke atas origin/main@280dacb; konflik .gitignore (gabung .netlify + .env) & globals.css (ambil @source not versi remote yang superset) — Home.tsx auto-merge mulus (font aksen + seksi baru berdampingan).
+- CHANGELOG 7.4.0 DITAMBAHKAN (lupa ditambahkan di remote): 4 fitur + 4 perbaikan; aturan 3 entri dijaga (7.1.0 keluar).
+- .gitignore +.env (keamanan; repo lokal lama sempat melacak .env — TIDAK pernah ter-push; branch publikasi-font dibangun dari origin/main supaya rahasia tak pernah masuk riwayat GitHub).
+- UJI: tsc 0 · build produksi sukses (cek-versi 7.4.0 lolos) · tangkapan layar beranda (font Bricolage/Caveat + seksi baru) · deploy ZCode Sites + verifikasi live.
