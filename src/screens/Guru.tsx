@@ -10,12 +10,14 @@
 // manager, panel guru terasa ringan saat berpindah tab.
 // ============================================================
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import {
   ArrowLeft,
+  CalendarBlank,
   ChartNoAxesColumnIncreasing,
+  CloudCheck,
   DoorOpen,
   Exam,
   Eye,
@@ -128,6 +130,54 @@ function activeDefLabel(tab: Tab): string {
 }
 
 const TAB_STORE_KEY = 'materi-mtk-guru-tab-v1';
+
+// ============================================================
+// v7.4 — STRIP SAPAAN PANEL
+// Satu kartu ramping di atas konten tab yang membuat panel
+// terasa "dipersonalisasi": avatar inisial, sapaan, dan tanggal
+// hari ini (id-ID). Dihitung sekali per sesi panel — bukan per
+// pindah tab — supaya tidak berkedip saat guru berpindah bagian.
+// ============================================================
+function SapaanPanel() {
+  const tanggal = useMemo(() => {
+    const kini = new Date();
+    const tgl = new Intl.DateTimeFormat('id-ID', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    }).format(kini);
+    return tgl;
+  }, []);
+
+  return (
+    <div className="wrap-app relative z-10 pb-1 pt-4 md:pt-5">
+      <div className="kartu-prisma anim-fade-in flex items-center gap-3 rounded-2xl bg-surface px-3.5 py-2.5 md:px-4 dark:bg-slate-900">
+        {/* avatar inisial — identitas singkat di ujung kiri */}
+        <span
+          aria-hidden
+          className="bg-gradient-brand font-display flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-base font-extrabold text-white"
+        >
+          G
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-15 font-bold leading-tight text-slate-900 dark:text-slate-50">
+            Halo, <span className="text-gradient-brand">Guru</span> — selamat mengelola kelas.
+          </p>
+          <p className="mt-0.5 flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <CalendarBlank className="h-3.5 w-3.5 shrink-0" aria-hidden />
+            {tanggal}
+          </p>
+        </div>
+        {/* catatan ketenangan kerja: tulisan guru aman tanpa tombol simpan */}
+        <span className="kaca-prisma hidden items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-slate-700 lg:inline-flex dark:text-slate-200">
+          <CloudCheck className="h-3.5 w-3.5 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden />
+          Semua perubahan tersimpan otomatis
+        </span>
+      </div>
+    </div>
+  );
+}
 
 /** Tab terakhir yang dipakai guru — dipulihkan saat kembali ke panel
  *  (mis. setelah pratinjau materi) supaya tidak mendarat di awal.
@@ -414,6 +464,10 @@ export default function Guru({ dark, onToggleTheme, onExit, onJudul, onPreviewMa
             />
           )}
       </nav>
+
+      {/* v7.4 — strip sapaan: kartu ramping di atas konten tab (stabil
+          saat pindah tab — tidak ikut dimount ulang bersama <main>) */}
+      <SapaanPanel />
 
       {/* konten — v4.4 SKALA LEBAR PENUH: tabel nilai & monitoring memakai
           seluruh monitor (xl:max-w-7xl · 2xl:1720px). key=tab: tiap pindah

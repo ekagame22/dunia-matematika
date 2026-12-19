@@ -2,19 +2,23 @@
 
 // ============================================================
 // DUNIA MATEMATIKA — Beranda / Landing Page
-// Desain MINIMALIS MODERN v4.12 — profesional & tegas:
+// Desain MINIMALIS MODERN v7.4 — profesional & tegas:
 //   • LATAR: aurora gradien biru statis (tanpa animasi berulang)
 //     + grid blueprint halus ala buku matematika
 //   • Kartu belajar: segmented control kelas + daftar materi
 //     LANGSUNG KLIKABLE — beranda → baca materi cukup 1 klik
 //     (dulu: masuk kelas dulu → baru pilih materi)
+//   • v7.4 — PITA RINGKASAN DINAMIS: jumlah materi per kelas
+//     dihitung dari data yang sama dengan kartu belajar (satu
+//     pemuatan, dibagikan) — angka nyata, bukan klaim statis
+//   • v7.4 — SEKSI "ALUR BELAJAR": tiga langkah belajar (baca
+//     materi → kerjakan latihan → nilai otomatis) dalam kartu
+//     editorial bernomor — menjelaskan cara kerja platform
+//     dalam sekali lirik
+//   • v7.4 — baris materi di kartu kini menampilkan ringkasan
+//     1 baris (dari isi materi) — kartu terasa lebih kaya
 //   • Footer navy bergradasi
-// SATU KARTU BELAJAR GABUNGAN:
-//   1. Tombol Kelas 7 / 8 / 9 di bagian atas kartu
-//   2. Tombol Masuk Kelas — kelas TERBUKA UNTUK UMUM
-//   3. Daftar materi KELAS TERPILIH — klik judul = langsung
-//      membuka halaman materinya
-// Daftar materi SELALU diambil dari /api/materi (backend yang
+// Daftar materi SELALU diambil dari Firestore (backend yang
 // sama dengan panel guru — tanpa data hard-code). Pindah kelas =
 // ganti state React, tanpa reload halaman.
 // Struktur semantik (header/nav/main/section/footer) untuk SEO.
@@ -37,7 +41,7 @@ import {
   Sun,
   X,
 } from '@/lib/icons';
-import { SkeletonDaftarMateri } from '@/components/ui/Skeleton';
+import { Skeleton, SkeletonDaftarMateri } from '@/components/ui/Skeleton';
 import { OrnamenPrisma, SeniHeroPrisma } from '@/components/ui/SeniPrisma';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -93,6 +97,37 @@ export default function Home({
    *  supaya tombol "Mulai Belajar" di layar lebar masuk ke kelas yang
    *  sama dengan yang terlihat pengguna) */
   const [kelasKartu, setKelasKartu] = useState<KelasId>(storedKelas ?? 7);
+
+  // ---------- v7.4 — SATU PEMUATAN DIBAGIKAN ----------
+  // Daftar materi dimuat SEKALI di level Home: kartu belajar &
+  // pita ringkasan memakai data yang sama (tidak ada dua kali
+  // kueri Firestore). Firestore sendiri tetap diambil malas —
+  // hero & tombol tidak menunggu pustaka Firebase.
+  const [items, setItems] = useState<MateriBerandaItem[] | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+
+  const load = useCallback(async () => {
+    try {
+      const { getBerandaMateri } = await import('@/lib/fb/data');
+      const data = await getBerandaMateri();
+      setItems(data);
+    } catch {
+      setItems([]);
+      setLoadFailed(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- pemuatan data sekali setelah mount (setState hanya setelah await)
+    void load();
+  }, [load]);
+
+  /** ulangi pemuatan daftar materi (dipakai tombol Coba Lagi di kartu) */
+  const retry = useCallback(() => {
+    setItems(null);
+    setLoadFailed(false);
+    void load();
+  }, [load]);
 
   return (
     <div className="relative flex min-h-dvh flex-col overflow-x-clip bg-page-grad dark:bg-slate-950">
@@ -242,12 +277,29 @@ export default function Home({
             {/* kolom kanan (xl): kartu belajar utama berdampingan hero */}
             <LearningCard
               storedKelas={storedKelas}
+              items={items}
+              loadFailed={loadFailed}
+              onRetry={retry}
               onEnterKelas={onEnterKelas}
               onOpenMateri={onOpenMateri}
               onKelasChange={setKelasKartu}
             />
           </div>
         </section>
+
+        {/* ============ v7.4 — PITA RINGKASAN DINAMIS ============
+            Angka nyata dari data yang sama dengan kartu belajar:
+            total materi terbit + sebaran per kelas. Muncul setelah
+            daftar selesai dimuat — selama menunggu, kerangka pil
+            menjaga tinggi blok agar tidak ada lompatan layout. */}
+        <PitaRingkasan items={items} />
+
+        {/* ============ v7.4 — ALUR BELAJAR (3 LANGKAH) ============
+            Kartu editorial bernomor yang menjelaskan cara kerja
+            platform dalam sekali lirik: baca materi → kerjakan
+            latihan → nilai & analisa otomatis. Mengisi celah
+            "beranda hanya menawarkan pintu, tanpa cerita". */}
+        <AlurBelajar />
 
         {/* ============ ALAT GURU & PANDUAN — v4.7 DUO CTA SIMETRIS:
             dua kartu pintasan berdampingan (lg+) dengan anatomi seragam
@@ -440,58 +492,38 @@ function SiteNavbar({
 // ============================================================
 // KARTU BELAJAR GABUNGAN — satu kartu berisi: pemilih kelas
 // (7/8/9) di atas → tombol Masuk Kelas (kelas terbuka untuk
-// umum — tanpa kode) → daftar materi kelas terpilih. v4.12:
+// umum) → daftar materi kelas terpilih. v4.12:
 // tiap materi di daftar LANGSUNG KLIKABLE — membuka halaman
 // materinya dalam 1 klik (tanpa harus masuk hub kelas dulu).
-// Pindah kelas hanya mengubah state React (tanpa reload);
-// daftar materi selalu dimuat dari backend.
+// v7.4 — DATA DIBAGIKAN: daftar materi dimuat sekali di Home
+// lalu dikirim ke sini sebagai props (kartu & pita ringkasan
+// memakai sumber yang sama); pencarian & pindah kelas tetap
+// state lokal di kartu.
 // ============================================================
 function LearningCard({
   storedKelas,
+  items,
+  loadFailed,
+  onRetry,
   onEnterKelas,
   onOpenMateri,
   onKelasChange,
 }: {
   storedKelas: KelasId | null;
+  /** v7.4 — daftar materi dari pemuatan bersama Home (null = masih memuat) */
+  items: MateriBerandaItem[] | null;
+  /** v7.4 — gagal memuat data bersama (tombol Coba Lagi menaikkan ulang) */
+  loadFailed: boolean;
+  /** v7.4 — ulangi pemuatan data bersama */
+  onRetry: () => void;
   onEnterKelas: (kelas: KelasId) => void;
   onOpenMateri: (m: MateriBerandaItem) => void;
   /** v6.0 — kelas di kartu berganti (dipakai hero untuk tombol "Mulai Belajar") */
   onKelasChange?: (kelas: KelasId) => void;
 }) {
   const [kelas, setKelas] = useState<KelasId>(storedKelas ?? 7);
-  const [items, setItems] = useState<MateriBerandaItem[] | null>(null);
-  const [loadFailed, setLoadFailed] = useState(false);
   /** v6.0 — kata kunci pencarian judul materi (dikosongkan = daftar kelas biasa) */
   const [cari, setCari] = useState('');
-
-  // Muat daftar materi dari FIRESTORE (bukan hard-code) setiap beranda
-  // dibuka — materi baru, edit, hapus, dan urutan terbaru dari guru
-  // otomatis tampil di kartu ini.
-  // v7.0.1 — lapisan Firestore diambil malas di sini: hero, tombol & navbar
-  // beranda tidak menunggu pustaka Firebase (±185 KB gzip) untuk hidrasi;
-  // daftar materi mengalir masuk begitu chunk-nya selesai diunduh.
-  const load = useCallback(async () => {
-    try {
-      const { getBerandaMateri } = await import('@/lib/fb/data');
-      const data = await getBerandaMateri();
-      setItems(data);
-    } catch {
-      setItems([]);
-      setLoadFailed(true);
-    }
-  }, []);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- pemuatan data sekali setelah mount (setState hanya setelah await)
-    void load();
-  }, [load]);
-
-  /** ulangi pemuatan daftar materi (dipakai tombol Coba Lagi) */
-  const retry = () => {
-    setItems(null);
-    setLoadFailed(false);
-    void load();
-  };
 
   /** materi kelas yang sedang dipilih saja */
   const kelasItems = useMemo(
@@ -632,7 +664,7 @@ function LearningCard({
             <Button
               variant="outline"
               className="h-12 md:h-10"
-              onClick={retry}
+              onClick={onRetry}
             >
               Coba Lagi
             </Button>
@@ -692,9 +724,23 @@ function LearningCard({
                         Kelas {m.kelas}
                       </span>
                     )}
-                    <span className="block line-clamp-2 text-15 font-semibold leading-snug text-slate-800 group-hover:text-slate-900 dark:text-slate-100 dark:group-hover:text-white">
+                    {/* line-clamp-2 harus sendirian: .block menimpa
+                        display:-webkit-box milik line-clamp (lihat catatan
+                        ringkasan di atas) */}
+                    <span className="line-clamp-2 text-15 font-semibold leading-snug text-slate-800 group-hover:text-slate-900 dark:text-slate-100 dark:group-hover:text-white">
                       {m.title}
                     </span>
+                    {/* v7.4 — ringkasan 1 baris dari isi materi: kartu
+                        belajar terasa lebih kaya (pratinjau singkat sebelum
+                        membuka). CATATAN: line-clamp HARUS sendirian —
+                        .block { display:block } yang ditulis belakangan
+                        menimpa display:-webkit-box milik line-clamp dan
+                        teks panjang bocor tak terpotong. */}
+                    {m.ringkasan && (
+                      <span className="mt-0.5 line-clamp-1 text-13 leading-snug text-slate-500 dark:text-slate-400">
+                        {m.ringkasan}
+                      </span>
+                    )}
                   </span>
                   <BookOpenText
                     className="h-4.5 w-4.5 shrink-0 text-slate-400 transition-colors group-hover:text-emerald-600 dark:text-slate-500 dark:group-hover:text-emerald-400"
@@ -707,6 +753,127 @@ function LearningCard({
           </ul>
         )}
         </div>
+      </div>
+    </section>
+  );
+}
+
+// ============================================================
+// v7.4 — PITA RINGKASAN DINAMIS
+// Pil statistik kecil dengan ANGKA NYATA dari data yang sama
+// dengan kartu belajar: total materi terbit + sebaran per kelas.
+// Selama data belum siap, kerangka pil menjaga tinggi blok —
+// tidak ada lompatan layout saat angka mengalir masuk.
+// ============================================================
+function PitaRingkasan({ items }: { items: MateriBerandaItem[] | null }) {
+  if (items === null) {
+    return (
+      <div className="wrap-app flex flex-wrap gap-2 pt-3 md:pt-4" aria-hidden>
+        {[0, 1, 2, 3].map((i) => (
+          <Skeleton key={i} className="h-8 w-32 rounded-full" />
+        ))}
+      </div>
+    );
+  }
+
+  const perKelas = ([7, 8, 9] as KelasId[]).map((k) => ({
+    kelas: k,
+    n: items.filter((m) => m.kelas === k).length,
+  }));
+
+  return (
+    <section aria-label="Ringkasan konten platform" className="wrap-app pb-1 pt-3 md:pt-4">
+      <div className="anim-stagger flex flex-wrap items-center gap-2">
+        <span className="kaca-prisma inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+          <BookOpenText className="h-3.5 w-3.5 shrink-0 text-emerald-700 dark:text-emerald-400" weight="fill" aria-hidden />
+          <b className="font-display text-sm tabular-nums">{items.length}</b>&nbsp;materi terbit
+        </span>
+        {perKelas.map(({ kelas, n }) => (
+          <span
+            key={kelas}
+            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${KELAS_ACCENT[kelas].chip}`}
+          >
+            Kelas {kelas}
+            <b className="font-display tabular-nums">{n}</b>
+          </span>
+        ))}
+        <span className="kaca-prisma inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+          <Gauge className="h-3.5 w-3.5 shrink-0 text-emerald-700 dark:text-emerald-400" weight="fill" aria-hidden />
+          Semua nilai tercatat otomatis
+        </span>
+      </div>
+    </section>
+  );
+}
+
+// ============================================================
+// v7.4 — ALUR BELAJAR (3 LANGKAH)
+// Kartu editorial bernomor (01·02·03) yang menjelaskan cara
+// kerja platform dalam sekali lirik. Nomor besar memakai huruf
+// display bergradasi; kartu beriak naik halus saat hover.
+// ============================================================
+const LANGKAH_BELAJAR = [
+  {
+    num: '01',
+    Icon: BookOpenText,
+    grad: 'bg-gradient-to-br from-emerald-600 to-teal-600',
+    judul: 'Baca materi & rumus',
+    desc: 'Setiap bab dijelaskan bertahap — penjelasan, rumus penting, contoh soal, sampai video pembelajaran.',
+  },
+  {
+    num: '02',
+    Icon: Exam,
+    grad: 'bg-gradient-to-br from-sky-600 to-blue-600',
+    judul: 'Uji lewat latihan',
+    desc: 'Latihan & ulangan interaktif — pilihan ganda, benar-salah, dan esai, langsung dinilai saat selesai.',
+  },
+  {
+    num: '03',
+    Icon: Gauge,
+    grad: 'bg-gradient-to-br from-amber-500 to-amber-600',
+    judul: 'Nilai & analisa otomatis',
+    desc: 'Nilai tersimpan untuk guru begitu selesai, lengkap dengan analisa kualitas tiap soal.',
+  },
+] as const;
+
+function AlurBelajar() {
+  return (
+    <section aria-label="Alur belajar di Dunia Matematika" className="wrap-app pb-9 pt-6 md:pb-11 md:pt-9">
+      {/* kepala seksi: eyebrow + judul — bahasa editorial yang sama
+          dengan seksi lain, tapi lebih tenang (tanpa lencana) */}
+      <div className="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500">
+            Cara kerjanya
+          </p>
+          <h2 className="mt-1 text-xl font-extrabold tracking-tight text-slate-900 md:text-2xl dark:text-slate-50">
+            Tiga langkah menuju paham
+          </h2>
+        </div>
+        <p className="max-w-xs text-13 leading-relaxed text-slate-500 dark:text-slate-400">
+          Satu putaran belajar yang sama untuk setiap topik — dari baca sampai nilai.
+        </p>
+      </div>
+
+      <div className="anim-stagger mt-4 grid gap-3 md:grid-cols-3 md:gap-4">
+        {LANGKAH_BELAJAR.map(({ num, Icon, grad, judul, desc }) => (
+          <article
+            key={num}
+            className="kartu-prisma hover-lift relative isolate overflow-hidden rounded-2xl bg-surface p-4 md:p-5 dark:bg-slate-900"
+          >
+            {/* nomor urut besar display — tanda tangan seksi editorial */}
+            <div className="flex items-start justify-between gap-3">
+              <span className="font-display text-gradient-brand text-4xl font-extrabold leading-none tracking-tight">
+                {num}
+              </span>
+              <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white ${grad}`}>
+                <Icon className="h-5 w-5" weight="fill" aria-hidden />
+              </span>
+            </div>
+            <h3 className="mt-3 text-15 font-bold text-slate-900 dark:text-slate-100">{judul}</h3>
+            <p className="mt-1 text-13 leading-relaxed text-slate-600 dark:text-slate-300">{desc}</p>
+          </article>
+        ))}
       </div>
     </section>
   );
