@@ -154,7 +154,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" suppressHydrationWarning>
+    <html
+      lang="id"
+      suppressHydrationWarning
+      // v7.4.0 — FIX FONT JUDUL: variabel font next/font dipasang di <html>
+      // (bukan <body>). Sejak v4.16 rantai --font-display menggantikan
+      // var(--font-bricolage/--font-jakarta) di scope :root — sedangkan
+      // variabelnya hanya terdefinisi di kelas <body> (DI BAWAH :root) →
+      // substitusi gagal → --font-display kosong → h1–h4 seluruh situs
+      // diam-diam jatuh ke Inter. Pindah ke <html> = terdefinisi SEJAK
+      // :root → seluruh judul kini benar-benar memakai font display.
+      className={`${interSans.variable} ${bricolageDisplay.variable} ${caveatTulis.variable} ${geistMono.variable}`}
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {/* v4.9 — penanda noindex untuk host staging/preview (lihat
@@ -170,9 +181,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com" />
       </head>
-      <body
-        className={`${interSans.variable} ${bricolageDisplay.variable} ${caveatTulis.variable} ${geistMono.variable} font-sans antialiased bg-page text-foreground dark:bg-slate-950`}
-      >
+      <body className="font-sans antialiased bg-page text-foreground dark:bg-slate-950">
         {children}
       </body>
     </html>
